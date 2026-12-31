@@ -1,0 +1,2548 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenSinalPro — Sala de Sinais Automatizados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+          },
+          colors: {
+            base: '#0B0F14',
+            surface: '#0F172A',
+            card: '#131A24',
+            cardHover: '#16202E',
+            emeraldBrand: '#10B981',
+            emeraldBright: '#22C55E',
+            goldBrand: '#F59E0B',
+            redBrand: '#EF4444',
+            bballBlue: '#3B82F6',
+          },
+          boxShadow: {
+            glow: '0 0 28px -6px rgba(16, 185, 129, 0.35)',
+            goldGlow: '0 0 24px -6px rgba(245, 158, 11, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      background-color: #0B0F14;
+      color: #F1F5F9;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .glass-bar {
+      background: rgba(11, 15, 20, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .signal-card {
+      background: linear-gradient(180deg, #16202E 0%, #131A24 100%);
+      border: 1px solid rgba(148, 163, 184, 0.13);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .signal-card:hover {
+      border-color: rgba(16, 185, 129, 0.38);
+      box-shadow: 0 10px 28px -12px rgba(16, 185, 129, 0.22);
+    }
+    .signal-card.vip-border {
+      border-color: rgba(245, 158, 11, 0.30);
+    }
+    .signal-card.vip-border:hover {
+      border-color: rgba(245, 158, 11, 0.58);
+      box-shadow: 0 10px 28px -12px rgba(245, 158, 11, 0.24);
+    }
+    .signal-card.new-arrival {
+      animation: arrivalPulse 2.4s ease-out;
+    }
+    @keyframes arrivalPulse {
+      0% { transform: translateY(-6px); border-color: #22C55E; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.32); }
+      100% { transform: translateY(0); }
+    }
+    @keyframes pingSlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.42; transform: scale(1.28); }
+    }
+    .pulse-dot { animation: pingSlow 1.8s ease-in-out infinite; }
+    .locked-blur {
+      filter: blur(5.5px);
+      user-select: none;
+      pointer-events: none;
+    }
+    input[type="range"].green-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #1E293B;
+      outline: none;
+    }
+    input[type="range"].green-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #10B981;
+      border: 2px solid #0B0F14;
+      cursor: pointer;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35);
+    }
+    input[type="range"].green-range::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #10B981;
+      border: 2px solid #0B0F14;
+      cursor: pointer;
+    }
+    .wa-bubble {
+      background: #0F2E23;
+      border: 1px solid rgba(34, 197, 94, 0.28);
+    }
+    .tg-bubble {
+      background: #152232;
+      border: 1px solid rgba(59, 130, 246, 0.28);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+<style>
+#gsp-market{--accent:#48e6b2;position:relative;padding:35px 24px 46px;background:radial-gradient(ellipse at 18% 0%,#12392f 0%,#0c1620 38%,#0b0f14 80%);border-bottom:1px solid #23303c;color:#f1f5f9;font-family:Inter,system-ui,sans-serif}
+#gsp-market .gm-wrap{max-width:1240px;margin:auto}
+#gsp-market .gm-kicker{color:#6ee7b7;font-size:11px;font-weight:850;letter-spacing:1.2px;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+#gsp-market .gm-kicker:before{content:"";width:8px;height:8px;border-radius:50%;background:#44dcab;box-shadow:0 0 14px #44dcab}
+#gsp-market .gm-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px;margin:9px 0 20px}
+#gsp-market h1{font-size:clamp(32px,4.9vw,51px);font-weight:850;line-height:1.05;letter-spacing:-2px;margin:0 0 9px}
+#gsp-market h1 span{color:var(--accent)}
+#gsp-market .gm-desc{color:#a5b8cc;font-size:14px;line-height:1.55;max-width:670px;margin:0}
+#gsp-market .gm-meta{text-align:right;font-size:11px;color:#9caebf;line-height:1.5}
+#gsp-market .gm-meta b{color:#ffce79;display:block;font-size:11px;letter-spacing:.4px;text-transform:uppercase}
+#gsp-market .gm-controls{display:flex;gap:8px;margin-bottom:14px;align-items:center;flex-wrap:wrap}
+#gsp-market .gm-tab{cursor:pointer;border:1px solid #344757;color:#a9bccd;background:#111e29;font-weight:700;font-size:12px;border-radius:8px;padding:8px 14px}
+#gsp-market .gm-tab[aria-pressed=true]{color:#d7fff0;background:#174a3a;border-color:#43bb8b}
+#gsp-market .gm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+#gsp-market .gm-card{border:1px solid #2c4050;border-radius:16px;background:linear-gradient(155deg,#172b35,#111b28 40%,#111720);padding:16px;display:flex;flex-direction:column;box-shadow:0 10px 25px #0003}
+#gsp-market .gm-card.derby{background:linear-gradient(155deg,#2d2724,#161e2b 44%,#111720);border-color:#86613c}
+#gsp-market .gm-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:15px}
+#gsp-market .gm-badge{font-size:10px;font-weight:850;letter-spacing:.4px;background:#164436;border:1px solid #36735e;color:#a7f3d0;border-radius:7px;padding:5px 7px;white-space:nowrap}
+#gsp-market .derby .gm-badge{background:#493521;border-color:#8b6637;color:#ffda96}
+#gsp-market .gm-league{font-weight:750;font-size:11px;color:#becbd7;text-align:right}
+#gsp-market .gm-match{display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;text-align:center;gap:4px}
+#gsp-market .gm-team{min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+#gsp-market .gm-crest{width:72px;height:72px;border-radius:50%;background:#e8edf3;display:grid;place-items:center;padding:7px;box-shadow:0 5px 23px #0005;overflow:hidden}
+#gsp-market .gm-crest img{width:100%;height:100%;object-fit:contain}
+#gsp-market .gm-crest span{color:#182330;font-size:17px;font-weight:900}
+#gsp-market .gm-name{font-weight:800;font-size:14px;line-height:1.25;min-height:34px;display:flex;align-items:center;justify-content:center}
+#gsp-market .gm-vs{font-weight:900;font-size:16px;color:#7990a4}
+#gsp-market .gm-kick{margin:13px 0 14px;display:flex;justify-content:space-between;align-items:center;gap:7px;color:#9cadc0;font-size:11px;border-top:1px solid #293d4c;border-bottom:1px solid #293d4c;padding:10px 0}
+#gsp-market .gm-kick strong{font-weight:800;color:white;font-size:14px;margin-left:4px}
+#gsp-market .gm-market-title{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#9eafc2;margin:0 0 7px}
+#gsp-market .gm-three{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#gsp-market .gm-two{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+#gsp-market .gm-quote{background:#0b1520;border:1px solid #2d4151;border-radius:9px;padding:9px 6px;text-align:center;min-width:0}
+#gsp-market .gm-quote span{font-size:10px;color:#9aadc2;font-weight:650;display:block;line-height:1.3}
+#gsp-market .gm-quote strong{font-size:21px;display:block;font-weight:850;color:#eef7f4;margin-top:3px;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+#gsp-market .gm-foot{font-size:10px;line-height:1.5;color:#a1b2c2;margin-top:13px;padding-top:11px;border-top:1px solid #2b3d4b}
+#gsp-market .gm-foot a{color:#95decb;text-decoration:underline}
+#gsp-market .gm-note{font-size:11px;color:#94a7bb;margin:16px 0 0;line-height:1.45}
+#gsp-market .gm-empty{grid-column:1/-1;border:1px dashed #395163;border-radius:14px;padding:36px 20px;text-align:center;color:#bccdde}
+#gsp-legacy-hero{display:none!important}
+@media(max-width:950px){#gsp-market .gm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){#gsp-market{padding:26px 15px}#gsp-market .gm-grid{grid-template-columns:1fr}#gsp-market h1{letter-spacing:-1px}#gsp-market .gm-meta{text-align:left}#gsp-market .gm-card{padding:15px}}
+</style>
+</head>
+<body class="min-h-screen flex flex-col bg-base text-slate-100 antialiased">
+
+  <!-- TOP NAVIGATION & ACCESS SIMULATOR -->
+  <header class="sticky top-0 z-40 glass-bar border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Logo -->
+        <button id="btnLogoHome" type="button" class="flex items-center gap-2.5 text-left group shrink-0">
+          <div class="relative w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center shadow-glow group-hover:border-emerald-400/60 transition">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="2.6" fill="#22C55E" />
+              <path d="M7.5 16.5a6.36 6.36 0 0 1 0-9" stroke="#10B981" stroke-width="2" stroke-linecap="round" />
+              <path d="M16.5 7.5a6.36 6.36 0 0 1 0 9" stroke="#10B981" stroke-width="2" stroke-linecap="round" />
+              <path d="M4.6 19.4a10.46 10.46 0 0 1 0-14.8" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M19.4 4.6a10.46 10.46 0 0 1 0 14.8" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="leading-none">
+            <div class="font-extrabold text-[17px] tracking-tight text-white">
+              Green<span class="text-emerald-400">Sinal</span><span class="text-amber-400">Pro</span>
+            </div>
+            <div class="text-[10px] font-medium uppercase tracking-widest text-slate-400 mt-0.5 hidden sm:block">
+              Protótipo • Dados simulados • +18
+            </div>
+          </div>
+        </button>
+
+        <!-- Center Access Simulator (Desktop) -->
+        <div class="hidden lg:flex items-center gap-1.5 bg-surface/90 border border-slate-700/70 rounded-full p-1">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 pl-2.5 pr-1">Simular acesso:</span>
+          <button type="button" data-role="visitor" class="role-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Visitante (Teste)</button>
+          <button type="button" data-role="free" class="role-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Plano Grátis (1/dia)</button>
+          <button type="button" data-role="vip" class="role-btn px-3 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1">
+            <i data-lucide="crown" class="w-3.5 h-3.5"></i> Plano VIP
+          </button>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="hidden sm:flex items-center bg-surface/90 border border-slate-700/70 rounded-lg p-0.5">
+            <button id="navViewLanding" type="button" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition">Início</button>
+            <button id="navViewApp" type="button" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition">Sala de Sinais</button>
+          </div>
+          <button id="btnOpenAuthModal" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow-glow">
+            <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+            <span id="authBtnLabel">Entrar / VIP</span>
+          </button>
+          <button id="btnMobileMenu" type="button" aria-label="Abrir menu" class="sm:hidden p-2 rounded-lg border border-slate-700/80 text-slate-300 hover:text-white hover:bg-slate-800">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Access Simulator Bar (Tablet & Mobile) -->
+      <div class="lg:hidden pb-2.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+        <div class="flex items-center gap-1 bg-surface/90 border border-slate-700/70 rounded-full p-1 shrink-0">
+          <button type="button" data-role="visitor" class="role-btn px-2.5 py-1 rounded-full text-[11px] font-semibold transition whitespace-nowrap">Visitante</button>
+          <button type="button" data-role="free" class="role-btn px-2.5 py-1 rounded-full text-[11px] font-semibold transition whitespace-nowrap">Grátis (1/d)</button>
+          <button type="button" data-role="vip" class="role-btn px-2.5 py-1 rounded-full text-[11px] font-semibold transition whitespace-nowrap flex items-center gap-1">
+            <i data-lucide="crown" class="w-3 h-3"></i> VIP
+          </button>
+        </div>
+        <div class="text-[10px] font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 rounded-full px-2.5 py-1 whitespace-nowrap">
+          Odd 1,45–1,65 • 1%
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenuDrawer" class="hidden sm:hidden pb-3 pt-1 border-t border-slate-800/80 flex flex-col gap-1.5">
+        <button id="mobileNavLanding" type="button" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-slate-800">Página Inicial (Produto)</button>
+        <button id="mobileNavApp" type="button" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-slate-800">Sala de Sinais (Dashboard)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1">
+
+    <!-- ==================== VIEW 1: LANDING PAGE ==================== -->
+    <section id="viewLanding" class="block">
+
+<section id="gsp-market" aria-labelledby="gm-title">
+ <div class="gm-wrap">
+  <div class="gm-kicker">GreenSinalPro • futebol em destaque</div>
+  <div class="gm-head"><div><h1 id="gm-title">Grandes jogos. <span>Odds do mercado.</span></h1><p class="gm-desc">Confira os confrontos mais relevantes e os preços publicados para os mercados principais. Cotação de referência, não palpite do GreenSinalPro.</p></div><div id="gm-meta" class="gm-meta" aria-live="polite"></div></div>
+  <div class="gm-controls" role="group" aria-label="Filtrar data"><button type="button" class="gm-tab" data-filter="today" aria-pressed="false">Hoje</button><button type="button" class="gm-tab" data-filter="tomorrow" aria-pressed="false">Amanhã</button><button type="button" class="gm-tab" data-filter="next" aria-pressed="true">Próximos jogos</button></div>
+  <div id="gm-grid" class="gm-grid" aria-live="polite"></div>
+  <p class="gm-note">As cotações são referências do mercado e variam por casa, região e momento; não são entradas recomendadas. Confira a cotação disponível no seu operador. +18. A sala de sinais permanece em demonstração até a validação do robô.</p>
+ </div>
+</section>
+
+      <!-- Hero legado (sala demonstrativa preservada) -->
+      <div id="gsp-legacy-hero" class="relative overflow-hidden bg-grid-pattern border-b border-slate-800/70">
+        <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full bg-emerald-500/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute top-40 -right-24 w-[420px] h-[320px] rounded-full bg-amber-500/5 blur-3xl"></div>
+
+        <!-- Eye-catching Featured Matches Promo Banner -->
+        <div class="relative border-b border-emerald-500/20 bg-gradient-to-r from-[#0F241D] via-[#101827] to-[#231B0E]">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="flex flex-col lg:flex-row lg:items-center gap-3">
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-500/45 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">
+                  <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+                  Jogos em Destaque
+                </span>
+                <span class="text-[11px] font-semibold text-slate-300 hidden sm:inline">Análises quentes de hoje (demo)</span>
+              </div>
+              <div class="flex-1 flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0">
+                <button type="button" onclick="setView('app', 'signals')" class="shrink-0 group flex items-center gap-3 px-3.5 py-2 rounded-xl bg-card/95 border border-emerald-500/30 hover:border-emerald-400 transition text-left">
+                  <div>
+                    <div class="flex items-center gap-1.5 text-[10px] font-bold">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span>
+                      <span class="text-emerald-400 uppercase">Ao Vivo • 58' 2T</span>
+                    </div>
+                    <div class="text-xs font-extrabold text-white group-hover:text-emerald-300 transition">São Paulo x Corinthians</div>
+                  </div>
+                  <div class="text-right pl-2 border-l border-slate-700/80">
+                    <div class="text-[10px] text-slate-400">Gols 2ºT</div>
+                    <div class="text-xs font-extrabold text-emerald-400">@1,48</div>
+                  </div>
+                </button>
+
+                <button type="button" onclick="setView('app', 'signals')" class="shrink-0 group flex items-center gap-3 px-3.5 py-2 rounded-xl bg-card/95 border border-amber-500/35 hover:border-amber-400 transition text-left">
+                  <div>
+                    <div class="flex items-center gap-1.5 text-[10px] font-bold">
+                      <span class="text-amber-300 uppercase">Dupla • 10 Ligas</span>
+                    </div>
+                    <div class="text-xs font-extrabold text-white group-hover:text-amber-300 transition">Arsenal + Real Madrid</div>
+                  </div>
+                  <div class="text-right pl-2 border-l border-slate-700/80">
+                    <div class="text-[10px] text-slate-400">Gols+Cantos</div>
+                    <div class="text-xs font-extrabold text-amber-400">@1,56</div>
+                  </div>
+                </button>
+
+                <button type="button" onclick="setView('app', 'signals')" class="shrink-0 group flex items-center gap-3 px-3.5 py-2 rounded-xl bg-card/95 border border-slate-700/90 hover:border-emerald-400/70 transition text-left">
+                  <div>
+                    <div class="flex items-center gap-1.5 text-[10px] font-bold">
+                      <span class="text-slate-300 uppercase">Hoje • 19:00</span>
+                    </div>
+                    <div class="text-xs font-extrabold text-white group-hover:text-emerald-300 transition">Palmeiras x Flamengo</div>
+                  </div>
+                  <div class="text-right pl-2 border-l border-slate-700/80">
+                    <div class="text-[10px] text-slate-400">Escanteios</div>
+                    <div class="text-xs font-extrabold text-emerald-400">@1,52</div>
+                  </div>
+                </button>
+
+                <button type="button" onclick="setView('app', 'signals')" class="shrink-0 group flex items-center gap-3 px-3.5 py-2 rounded-xl bg-card/95 border border-blue-500/30 hover:border-blue-400 transition text-left">
+                  <div>
+                    <div class="flex items-center gap-1.5 text-[10px] font-bold">
+                      <span class="text-blue-400 uppercase">NBA • 21:30</span>
+                    </div>
+                    <div class="text-xs font-extrabold text-white group-hover:text-blue-300 transition">Celtics x Bucks</div>
+                  </div>
+                  <div class="text-right pl-2 border-l border-slate-700/80">
+                    <div class="text-[10px] text-slate-400">Pontos</div>
+                    <div class="text-xs font-extrabold text-blue-300">@1,55</div>
+                  </div>
+                </button>
+              </div>
+              <button type="button" onclick="openAuthModal('vip')" class="shrink-0 hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[11px] font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
+                <i data-lucide="crown" class="w-3.5 h-3.5"></i>
+                VIP R$ 32,99/mês
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+          <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Left Hero Copy -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+                Faixa controlada 1,45–1,65 • Gestão fixa 1% • WhatsApp & Telegram
+              </div>
+
+              <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
+                Sinais automatizados de alta probabilidade em
+                <span class="text-emerald-400">Futebol</span> e
+                <span class="text-blue-400">Basquete</span>.
+              </h1>
+
+              <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                O <strong class="text-white">GreenSinalPro</strong> opera com foco em <strong class="text-emerald-300">gols, cartões e escanteios</strong> (entradas simples ou duplas combinadas na faixa <strong class="text-white">1,45 a 1,65</strong>), separando as <strong class="text-white">2 análises pré-jogo diárias</strong> (10 principais ligas) dos alertas <strong class="text-white">ao vivo do 1º e 2º tempo</strong>.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button id="btnHeroTryNow" type="button" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow-glow">
+                  <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                  Testar Produto Agora
+                </button>
+                <a href="#secaoPlanosLanding" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 transition">
+                  <i data-lucide="crown" class="w-4 h-4"></i>
+                  Ver Planos VIP
+                </a>
+              </div>
+
+              <!-- Highlight Metrics -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
+                <div class="bg-card/90 border border-slate-800 rounded-xl p-3.5">
+                  <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">1,45–1,65</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Faixa alvo de odd</div>
+                </div>
+                <div class="bg-card/90 border border-slate-800 rounded-xl p-3.5">
+                  <div class="text-xl sm:text-2xl font-extrabold text-white">1%</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Gestão fixa / entrada</div>
+                </div>
+                <div class="bg-card/90 border border-slate-800 rounded-xl p-3.5">
+                  <div class="text-xl sm:text-2xl font-extrabold text-amber-400">2/dia</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Pré-jogo (máx. 3/dia)</div>
+                </div>
+                <div class="bg-card/90 border border-slate-800 rounded-xl p-3.5">
+                  <div class="text-xl sm:text-2xl font-extrabold text-slate-100">5 a 8</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Meta saudável VIP/dia</div>
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-500">* Protótipo demonstrativo: todos os sinais, resultados e relatórios são fictícios. Jogo responsável (+18).</p>
+            </div>
+
+            <!-- Right Hero Preview: Dupla Combinada -->
+            <div class="lg:col-span-5">
+              <div class="relative">
+                <div class="absolute -inset-1 rounded-2xl bg-gradient-to-br from-emerald-500/25 via-transparent to-amber-500/20 blur-lg opacity-80"></div>
+                <div class="relative bg-card border border-amber-500/35 rounded-2xl p-5 shadow-2xl space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 rounded-full px-2.5 py-1">
+                      <i data-lucide="layers" class="w-3 h-3"></i>
+                      Dupla Combinada • Pré-jogo
+                    </span>
+                    <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-300 bg-amber-500/15 border border-amber-500/35 rounded-full px-2.5 py-1">
+                      <i data-lucide="crown" class="w-3 h-3"></i> 10 Principais Ligas
+                    </span>
+                  </div>
+
+                  <div class="space-y-2.5">
+                    <div class="bg-surface/90 border border-slate-800 rounded-xl p-3">
+                      <div class="flex items-center justify-between text-[11px] text-slate-400">
+                        <span>Perna 1 • Premier League</span>
+                        <span class="font-mono font-bold text-white">@1,25</span>
+                      </div>
+                      <div class="text-sm font-bold text-white mt-0.5">Arsenal x Liverpool</div>
+                      <div class="text-xs font-semibold text-emerald-400 mt-0.5">Mais de 1,5 Gols na partida</div>
+                    </div>
+                    <div class="bg-surface/90 border border-slate-800 rounded-xl p-3">
+                      <div class="flex items-center justify-between text-[11px] text-slate-400">
+                        <span>Perna 2 • La Liga</span>
+                        <span class="font-mono font-bold text-white">@1,25</span>
+                      </div>
+                      <div class="text-sm font-bold text-white mt-0.5">Real Madrid x Sevilla</div>
+                      <div class="text-xs font-semibold text-emerald-400 mt-0.5">Mais de 7,5 Escanteios totais</div>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-2">
+                    <div class="bg-surface rounded-lg p-2 text-center border border-slate-800">
+                      <div class="text-[10px] text-slate-400 uppercase">Odd Final</div>
+                      <div class="text-sm font-extrabold text-emerald-400">1,56</div>
+                    </div>
+                    <div class="bg-surface rounded-lg p-2 text-center border border-slate-800">
+                      <div class="text-[10px] text-slate-400 uppercase">Gestão</div>
+                      <div class="text-sm font-bold text-white">1% banca</div>
+                    </div>
+                    <div class="bg-surface rounded-lg p-2 text-center border border-slate-800">
+                      <div class="text-[10px] text-slate-400 uppercase">Confiança</div>
+                      <div class="text-sm font-bold text-amber-300">84%</div>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <button id="btnCopyHeroPreview" type="button" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
+                      <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                      <span>Copiar dupla exemplo</span>
+                    </button>
+                    <button id="btnHeroGoLive" type="button" class="py-2.5 px-3.5 rounded-xl text-xs font-semibold bg-surface hover:bg-slate-800 border border-slate-700 text-slate-200 transition">
+                      Abrir sala
+                    </button>
+                  </div>
+                  <div class="text-[10px] text-center text-slate-500">
+                    +18 • Gestão sugerida: 1% da banca • Jogue com responsabilidade
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How Automation & Rules Work -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="max-w-2xl mb-9">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Regras do método</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Menos volume, mais critério e transparência diária</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2">Separação clara entre análises pré-jogo e oportunidades ao vivo, com entrega no site, WhatsApp e Telegram.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-card border border-slate-800/90 rounded-2xl p-5 hover:border-emerald-500/35 transition">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-4">
+              <i data-lucide="target" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-white text-base">Odd 1,45 a 1,65</h3>
+            <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">Aceita entrada simples ou dupla combinada (ex.: 1,25 × 1,25 = 1,56) com foco em probabilidade de green.</p>
+          </div>
+          <div class="bg-card border border-slate-800/90 rounded-2xl p-5 hover:border-emerald-500/35 transition">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center mb-4">
+              <i data-lucide="calendar-check-2" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-white text-base">Pré-jogo (10 ligas)</h3>
+            <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">2 análises pré-jogo enviadas/dia no WhatsApp e Telegram (teto máx. de 3/dia). Extras seguem listadas no site.</p>
+          </div>
+          <div class="bg-card border border-slate-800/90 rounded-2xl p-5 hover:border-emerald-500/35 transition">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center mb-4">
+              <i data-lucide="radio" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-white text-base">Ao vivo (1º e 2ºT)</h3>
+            <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">Alertas em gols, cartões e escanteios apenas quando há oportunidade real na faixa definida (5 a 8 envios/dia no VIP).</p>
+          </div>
+          <div class="bg-card border border-slate-800/90 rounded-2xl p-5 hover:border-emerald-500/35 transition">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-4">
+              <i data-lucide="file-bar-chart-2" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-white text-base">Relatório diário</h3>
+            <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">Fechamento automático no fim do dia com Greens, Reds, taxa de acerto (%) e saldo em % da banca (gestão 1%).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plans Comparison -->
+      <div id="secaoPlanosLanding" class="border-t border-slate-800/80 bg-surface/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Acesso fechado & planos</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Grátis com 1 sinal/dia ou VIP completo</h2>
+              <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+                Experimente o simulador no topo da página para comparar a visualização de Visitante, Plano Grátis e Plano VIP em tempo real.
+              </p>
+            </div>
+            <button id="btnLandingOpenDemo" type="button" class="self-start md:self-auto px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-700 bg-card hover:bg-cardHover text-slate-200 transition">
+              Abrir sala de sinais →
+            </button>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <!-- Free Plan -->
+            <div class="bg-card border border-slate-800 rounded-2xl p-7 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between">
+                  <h3 class="text-xl font-bold text-white">Plano Grátis</h3>
+                  <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">1 sinal/dia</span>
+                </div>
+                <p class="text-sm text-slate-400 mt-1.5">Acesso limitado para validar a consistência e o formato dos sinais.</p>
+                <div class="mt-5 flex items-baseline gap-1">
+                  <span class="text-4xl font-extrabold text-white">R$ 0</span>
+                  <span class="text-sm text-slate-400">/mês</span>
+                </div>
+                <ul class="mt-6 space-y-3 text-sm text-slate-300">
+                  <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span><strong>1 sinal liberado por dia</strong> (faixa 1,45–1,65)</span></li>
+                  <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Gestão fixa 1% da banca e aviso (+18)</span></li>
+                  <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Acesso ao Relatório de Fechamento do Dia</span></li>
+                  <li class="flex items-start gap-2.5 text-slate-500"><i data-lucide="lock" class="w-4 h-4 shrink-0 mt-0.5"></i><span>Demais sinais pré-jogo e ao vivo bloqueados</span></li>
+                  <li class="flex items-start gap-2.5 text-slate-500"><i data-lucide="lock" class="w-4 h-4 shrink-0 mt-0.5"></i><span>Envios automáticos no WhatsApp e Telegram VIP</span></li>
+                </ul>
+              </div>
+              <button type="button" data-select-plan="free" class="mt-8 w-full py-3 rounded-xl text-sm font-bold border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10 transition">
+                Testar como Plano Grátis (1/dia)
+              </button>
+            </div>
+
+            <!-- VIP Plan -->
+            <div class="relative bg-card border-2 border-amber-500/60 rounded-2xl p-7 shadow-goldGlow flex flex-col justify-between">
+              <div class="absolute -top-3 right-6 px-3 py-1 rounded-full bg-amber-500 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider">
+                Acesso Total • WhatsApp + Telegram
+              </div>
+              <div>
+                <div class="flex items-center justify-between">
+                  <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                    <i data-lucide="crown" class="w-5 h-5 text-amber-400"></i> Plano VIP
+                  </h3>
+                  <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">5–8/dia</span>
+                </div>
+                <p class="text-sm text-slate-300 mt-1.5">Tudo liberado no site + disparos diretos no WhatsApp e Telegram.</p>
+                <div class="mt-5 flex items-baseline gap-1">
+                  <span class="text-4xl font-extrabold text-amber-400">R$ 32,99</span>
+                  <span class="text-sm text-slate-400">/mês (simulado)</span>
+                </div>
+                <ul class="mt-6 space-y-3 text-sm text-slate-200">
+                  <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span><strong>2 pré-jogo/dia</strong> (máx. 3/dia) das 10 principais ligas + extras no site</span></li>
+                  <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Sinais <strong>ao vivo (1º e 2ºT)</strong> em gols, cartões e escanteios</span></li>
+                  <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Entradas <strong>Simples</strong> e <strong>Duplas Combinadas</strong> (1,45–1,65)</span></li>
+                  <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Basquete (NBA/NBB) como cobertura secundária</span></li>
+                  <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Envios e Relatório Diário via WhatsApp e Telegram (demo)</span></li>
+                </ul>
+              </div>
+              <button type="button" data-select-plan="vip" class="mt-8 w-full py-3 rounded-xl text-sm font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
+                Testar como Plano VIP
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: DASHBOARD / SALA DE SINAIS ==================== -->
+    <section id="viewApp" class="hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid lg:grid-cols-12 gap-6">
+          <!-- Sidebar Navigation (Desktop) -->
+          <aside class="lg:col-span-3 xl:col-span-2">
+            <div class="lg:sticky lg:top-24 space-y-4">
+              <nav class="flex lg:flex-col gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+                <button type="button" data-tab="overview" class="app-tab-btn shrink-0 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+                  <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                  <span>Visão Geral</span>
+                </button>
+                <button type="button" data-tab="signals" class="app-tab-btn shrink-0 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+                  <i data-lucide="radio" class="w-4 h-4"></i>
+                  <span>Sinais</span>
+                  <span id="liveCountBadge" class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">0</span>
+                </button>
+                <button type="button" data-tab="history" class="app-tab-btn shrink-0 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+                  <i data-lucide="line-chart" class="w-4 h-4"></i>
+                  <span>Histórico & Relatório</span>
+                </button>
+                <button type="button" data-tab="automation" class="app-tab-btn shrink-0 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+                  <i data-lucide="bot" class="w-4 h-4"></i>
+                  <span>Automação</span>
+                </button>
+                <button type="button" data-tab="plans" class="app-tab-btn shrink-0 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+                  <i data-lucide="crown" class="w-4 h-4"></i>
+                  <span>Planos</span>
+                </button>
+              </nav>
+
+              <!-- Active Plan Status Card (Desktop) -->
+              <div id="sidebarPlanCard" class="hidden lg:block bg-card border border-slate-800 rounded-2xl p-4 space-y-3"></div>
+
+              <!-- Quick Bot Rules Card (Desktop) -->
+              <div class="hidden lg:block bg-card border border-slate-800 rounded-2xl p-4 space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-semibold">
+                  <span class="text-slate-300">Motor GreenSinal</span>
+                  <span class="inline-flex items-center gap-1.5 text-emerald-400">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span> Online
+                  </span>
+                </div>
+                <div class="text-[11px] text-slate-400">
+                  Faixa <strong class="text-slate-200">1,45–1,65</strong> • Gestão <strong class="text-emerald-400">1%</strong>
+                </div>
+                <div class="text-[11px] text-slate-400">
+                  WhatsApp + Telegram ativos (demo)
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main App Workspace -->
+          <div class="lg:col-span-9 xl:col-span-10 space-y-6 min-w-0">
+
+            <!-- Access Level Context Banner -->
+            <div id="accessBanner" class="rounded-2xl p-4 sm:p-5 border flex flex-col sm:flex-row sm:items-center justify-between gap-4"></div>
+
+            <!-- TAB 1: VISÃO GERAL -->
+            <div id="tab-overview" class="app-tab-panel space-y-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h2 class="text-xl sm:text-2xl font-extrabold text-white">Visão Geral da Sala</h2>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Meta saudável VIP: ~5 a 8 sinais/dia (faixa 1,45–1,65 • gestão fixa 1% da banca).</p>
+                </div>
+                <button id="btnSimulateSignalOverview" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow-glow">
+                  <i data-lucide="bell-ring" class="w-4 h-4"></i>
+                  Simular Novo Sinal (1,45–1,65)
+                </button>
+              </div>
+
+              <!-- KPI Row -->
+              <div id="overviewKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+              <!-- Highlights: 1 Pre-match + 1 Live Preview -->
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+                    Destaques do Dia (Pré-jogo & Ao Vivo)
+                  </h3>
+                  <button id="btnGoToSignalsTab" type="button" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                    Ver separação completa →
+                  </button>
+                </div>
+                <div id="overviewSignalsGrid" class="grid md:grid-cols-2 gap-4"></div>
+              </div>
+
+              <!-- Mini Chart & Daily Report Snapshot -->
+              <div class="grid lg:grid-cols-3 gap-4">
+                <div class="lg:col-span-2 bg-card border border-slate-800 rounded-2xl p-5">
+                  <div class="flex items-center justify-between mb-3">
+                    <div>
+                      <h3 class="text-sm font-bold text-white">Evolução acumulada (% da banca)</h3>
+                      <p class="text-[11px] text-slate-400">Simulação baseada em gestão fixa de 1% por entrada (1u = 1%)</p>
+                    </div>
+                    <button id="btnGoToHistoryTab" type="button" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300">Relatório Diário →</button>
+                  </div>
+                  <div class="relative h-56">
+                    <canvas id="overviewMiniChart"></canvas>
+                  </div>
+                </div>
+                <div class="bg-card border border-slate-800 rounded-2xl p-5 flex flex-col justify-between gap-4">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <h3 class="text-sm font-bold text-white">Regras Ativas do Bot</h3>
+                      <span class="text-[11px] font-semibold text-emerald-400 bg-emerald-500/15 px-2 py-0.5 rounded-full">Ativa</span>
+                    </div>
+                    <div id="overviewBotSummary" class="mt-4 space-y-2 text-xs"></div>
+                  </div>
+                  <button id="btnGoToAutomationTab" type="button" class="w-full py-2.5 rounded-xl text-xs font-semibold bg-surface hover:bg-slate-800 border border-slate-700 text-slate-200 transition">
+                    Ver prévias WhatsApp / Telegram
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: SINAIS (SEPARAÇÃO CLARA PRÉ-JOGO vs AO VIVO) -->
+            <div id="tab-signals" class="app-tab-panel hidden space-y-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h2 class="text-xl sm:text-2xl font-extrabold text-white">Sala de Sinais — Pré-jogo & Ao Vivo</h2>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Todas as entradas na faixa <strong class="text-emerald-400">1,45–1,65</strong> com gestão fixa de <strong class="text-white">1% da banca</strong>.</p>
+                </div>
+                <button id="btnSimulateSignalFeed" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow-glow">
+                  <i data-lucide="zap" class="w-4 h-4"></i>
+                  Simular Novo Sinal
+                </button>
+              </div>
+
+              <!-- Filter Bar -->
+              <div class="bg-card border border-slate-800 rounded-2xl p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <!-- Sport Filter -->
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">Esporte:</span>
+                    <button type="button" data-sport="all" class="signal-sport-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Todos</button>
+                    <button type="button" data-sport="Futebol" class="signal-sport-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">⚽ Futebol</button>
+                    <button type="button" data-sport="Basquete" class="signal-sport-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">🏀 Basquete</button>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">Tipo:</span>
+                    <button type="button" data-entry="all" class="signal-entry-btn px-2.5 py-1 rounded-md text-xs font-semibold transition">Todas</button>
+                    <button type="button" data-entry="Simples" class="signal-entry-btn px-2.5 py-1 rounded-md text-xs font-semibold transition">Simples</button>
+                    <button type="button" data-entry="Dupla" class="signal-entry-btn px-2.5 py-1 rounded-md text-xs font-semibold transition">Dupla Combinada</button>
+                  </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-2 border-t border-slate-800/80">
+                  <!-- Status Filter -->
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">Status:</span>
+                    <button type="button" data-status="all" class="signal-status-btn px-2.5 py-1 rounded-md text-xs font-semibold transition">Todos</button>
+                    <button type="button" data-status="Ao Vivo" class="signal-status-btn px-2.5 py-1 rounded-md text-xs font-semibold transition">Ao Vivo</button>
+                    <button type="button" data-status="Pré-jogo" class="signal-status-btn px-2.5 py-1 rounded-md text-xs font-semibold transition">Pré-jogo</button>
+                    <button type="button" data-status="Green" class="signal-status-btn px-2.5 py-1 rounded-md text-xs font-semibold transition">Green</button>
+                    <button type="button" data-status="Red" class="signal-status-btn px-2.5 py-1 rounded-md text-xs font-semibold transition">Red</button>
+                  </div>
+                  <!-- Market Select -->
+                  <div class="sm:ml-auto flex items-center gap-2">
+                    <label for="signalMarketSelect" class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Mercado:</label>
+                    <select id="signalMarketSelect" class="bg-surface border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-emerald-500">
+                      <option value="all">Todos os mercados</option>
+                      <option value="Gols">Gols (1º/2ºT e FT)</option>
+                      <option value="Cartões">Cartões</option>
+                      <option value="Escanteios">Escanteios</option>
+                      <option value="Pontos/Rebotes">Pontos/Rebotes (Basquete)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SECTION A: PRÉ-JOGO (10 PRINCIPAIS LIGAS) -->
+              <div class="space-y-3">
+                <div class="bg-surface/80 border border-amber-500/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-300 uppercase tracking-wider">
+                        <i data-lucide="calendar-check-2" class="w-4 h-4"></i>
+                        Pré-jogo • 10 Principais Ligas do Mundo
+                      </span>
+                      <span id="preMatchDispatchBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-500/35">
+                        2/2 enviados no WhatsApp & Telegram (teto máx. 3/dia)
+                      </span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-1">
+                      Os <strong>2 palpites oficiais</strong> do dia vão direto para WhatsApp/Telegram. Outras <strong>oportunidades extras</strong> continuam listadas normalmente aqui no site.
+                    </p>
+                  </div>
+                  <div class="text-xs text-slate-300 font-semibold shrink-0">
+                    <span id="preMatchCount">0</span> pré-jogo
+                  </div>
+                </div>
+                <div id="preMatchGrid" class="grid md:grid-cols-2 gap-4"></div>
+              </div>
+
+              <!-- SECTION B: AO VIVO (1º E 2º TEMPO) -->
+              <div class="space-y-3 pt-2">
+                <div class="bg-surface/80 border border-emerald-500/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-300 uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+                        Ao Vivo • Oportunidades Reais (1º e 2º Tempo)
+                      </span>
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                        Meta VIP: 5–8 sinais totais/dia
+                      </span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-1">
+                      Separado do pré-jogo: alertas disparados em gols, cartões e escanteios quando a leitura ao vivo confirma valor na faixa <strong>1,45–1,65</strong>.
+                    </p>
+                  </div>
+                  <div class="text-xs text-slate-300 font-semibold shrink-0">
+                    <span id="liveSignalsCount">0</span> ao vivo / encerrados
+                  </div>
+                </div>
+                <div id="liveSignalsGrid" class="grid md:grid-cols-2 gap-4"></div>
+              </div>
+            </div>
+
+            <!-- TAB 3: HISTÓRICO & RELATÓRIO DE FECHAMENTO DO DIA -->
+            <div id="tab-history" class="app-tab-panel hidden space-y-6">
+              <!-- NEW HIGHLIGHT: RELATÓRIO DE FECHAMENTO DO DIA -->
+              <div class="bg-card border border-emerald-500/35 rounded-2xl overflow-hidden shadow-lg">
+                <div class="bg-gradient-to-r from-emerald-500/15 via-card to-amber-500/10 px-5 py-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <i data-lucide="file-check-2" class="w-5 h-5 text-emerald-400"></i>
+                      <h2 class="text-lg font-extrabold text-white">Relatório Diário de Acerto — Fechamento</h2>
+                    </div>
+                    <p class="text-xs text-slate-300 mt-0.5">Enviado automaticamente no fim do dia via <strong>WhatsApp</strong> e <strong>Telegram</strong> (100% transparente, incluindo dias negativos).</p>
+                  </div>
+                  <button id="btnCopyDailyReport" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shrink-0">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>Copiar Relatório (WhatsApp/Telegram)</span>
+                  </button>
+                </div>
+
+                <div class="p-5 space-y-5">
+                  <!-- Today's Summary KPIs -->
+                  <div id="dailyReportSummary" class="grid grid-cols-2 lg:grid-cols-5 gap-3"></div>
+
+                  <!-- Last 5 Days Transparent List (Including Red Day!) -->
+                  <div class="space-y-2.5">
+                    <div class="flex items-center justify-between">
+                      <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Últimos 5 fechamentos diários (dados simulados)</h3>
+                      <span class="text-[11px] text-slate-500">Inclui dias de Red</span>
+                    </div>
+                    <div id="dailyClosingsList" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-800 text-[11px] text-slate-400">
+                    <span class="flex items-center gap-1.5">
+                      <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-bold text-[10px]">+18</span>
+                      <strong>Resultados passados não garantem lucros futuros.</strong> Gestão fixa recomendada: 1% da banca por sinal.
+                    </span>
+                    <span class="text-slate-500">Dados fictícios de demonstração</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Period & Sport Statistics -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                <div>
+                  <h3 class="text-lg font-extrabold text-white">Estatísticas Consolidadas</h3>
+                  <p class="text-xs text-slate-400">Filtre por esporte e período (todas as entradas na faixa 1,45–1,65).</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <div class="flex items-center bg-card border border-slate-800 rounded-lg p-0.5">
+                    <button type="button" data-hsport="all" class="history-sport-btn px-2.5 py-1.5 rounded-md text-xs font-semibold transition">Todos</button>
+                    <button type="button" data-hsport="Futebol" class="history-sport-btn px-2.5 py-1.5 rounded-md text-xs font-semibold transition">Futebol</button>
+                    <button type="button" data-hsport="Basquete" class="history-sport-btn px-2.5 py-1.5 rounded-md text-xs font-semibold transition">Basquete</button>
+                  </div>
+                  <div class="flex items-center bg-card border border-slate-800 rounded-lg p-0.5">
+                    <button type="button" data-period="7d" class="history-period-btn px-2.5 py-1.5 rounded-md text-xs font-semibold transition">7 dias</button>
+                    <button type="button" data-period="30d" class="history-period-btn px-2.5 py-1.5 rounded-md text-xs font-semibold transition">30 dias</button>
+                    <button type="button" data-period="all" class="history-period-btn px-2.5 py-1.5 rounded-md text-xs font-semibold transition">Geral</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dynamic KPIs -->
+              <div id="historyKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+              <!-- Equity Curve Chart -->
+              <div class="bg-card border border-slate-800 rounded-2xl p-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                  <div>
+                    <h3 class="text-base font-bold text-white">Evolução em % da Banca (Lucro Acumulado)</h3>
+                    <p id="historyChartSubtitle" class="text-xs text-slate-400">Dados simulados atualizados conforme filtro selecionado</p>
+                  </div>
+                  <span class="text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-full self-start sm:self-auto">
+                    Gestão fixa: 1% = 1u
+                  </span>
+                </div>
+                <div class="relative h-72">
+                  <canvas id="historyEvolutionChart"></canvas>
+                </div>
+              </div>
+
+              <!-- Settled Signals Table -->
+              <div class="bg-card border border-slate-800 rounded-2xl overflow-hidden">
+                <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                  <h3 class="text-sm font-bold text-white">Sinais Encerrados (Demonstração)</h3>
+                  <span id="historyTableCount" class="text-xs text-slate-400">0 registros</span>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left text-xs">
+                    <thead class="bg-surface/90 text-slate-400 uppercase tracking-wider text-[10px]">
+                      <tr>
+                        <th class="px-4 py-3 font-semibold">Data</th>
+                        <th class="px-4 py-3 font-semibold">Esporte / Fase</th>
+                        <th class="px-4 py-3 font-semibold">Confronto / Tipo</th>
+                        <th class="px-4 py-3 font-semibold">Entrada / Mercado</th>
+                        <th class="px-4 py-3 font-semibold text-right">Odd</th>
+                        <th class="px-4 py-3 font-semibold text-right">Gestão</th>
+                        <th class="px-4 py-3 font-semibold text-center">Status</th>
+                        <th class="px-4 py-3 font-semibold text-right">Saldo (%)</th>
+                      </tr>
+                    </thead>
+                    <tbody id="historyTableBody" class="divide-y divide-slate-800/70"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 4: AUTOMAÇÃO & PRÉVIAS WHATSAPP / TELEGRAM -->
+            <div id="tab-automation" class="app-tab-panel hidden space-y-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h2 class="text-xl sm:text-2xl font-extrabold text-white">Automação & Canais (WhatsApp + Telegram)</h2>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Configure a faixa 1,45–1,65, o teto pré-jogo diário e veja como as mensagens chegam nos canais.</p>
+                </div>
+                <button id="btnTestBotConnection" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-surface hover:bg-slate-800 border border-emerald-500/40 text-emerald-300 transition">
+                  <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                  Testar Conexão API
+                </button>
+              </div>
+
+              <!-- API Status Row -->
+              <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-card border border-emerald-500/30 rounded-2xl p-4">
+                  <div class="flex items-center justify-between text-xs text-slate-400">
+                    <span>Status da API</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 pulse-dot"></span>
+                  </div>
+                  <div class="text-lg font-extrabold text-emerald-400 mt-2">Conectada (Demo)</div>
+                  <div class="text-[11px] text-slate-400 mt-1">WhatsApp + Telegram ativos</div>
+                </div>
+                <div class="bg-card border border-slate-800 rounded-2xl p-4">
+                  <div class="text-xs text-slate-400">Faixa configurada</div>
+                  <div id="apiRangeText" class="text-lg font-extrabold text-white mt-2">1,45 – 1,65</div>
+                  <div class="text-[11px] text-slate-400 mt-1">Simples ou Dupla Combinada</div>
+                </div>
+                <div class="bg-card border border-slate-800 rounded-2xl p-4">
+                  <div class="text-xs text-slate-400">Latência média</div>
+                  <div id="apiLatencyText" class="text-lg font-extrabold text-amber-400 mt-2">1,1s</div>
+                  <div class="text-[11px] text-slate-400 mt-1">Leitura → disparo</div>
+                </div>
+                <div class="bg-card border border-slate-800 rounded-2xl p-4">
+                  <div class="text-xs text-slate-400">Teto Pré-jogo/dia</div>
+                  <div id="apiPreCapText" class="text-lg font-extrabold text-white mt-2">2 enviados (máx. 3)</div>
+                  <div class="text-[11px] text-slate-400 mt-1">10 principais ligas</div>
+                </div>
+              </div>
+
+              <!-- MESSAGE PREVIEWS: WHATSAPP & TELEGRAM -->
+              <div class="bg-card border border-slate-800 rounded-2xl p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <h3 class="text-base font-bold text-white">Pré-visualização das Mensagens (WhatsApp & Telegram)</h3>
+                    <p class="text-xs text-slate-400">Alterne o tipo de mensagem para inspecionar como os assinantes VIP recebem os disparos.</p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1 bg-surface border border-slate-700/80 rounded-lg p-1">
+                    <button type="button" data-msg="live" class="msg-preview-btn px-2.5 py-1.5 rounded-md text-[11px] font-semibold transition">Sinal Ao Vivo</button>
+                    <button type="button" data-msg="dupla" class="msg-preview-btn px-2.5 py-1.5 rounded-md text-[11px] font-semibold transition">Dupla Pré-jogo</button>
+                    <button type="button" data-msg="report" class="msg-preview-btn px-2.5 py-1.5 rounded-md text-[11px] font-semibold transition">Relatório Diário</button>
+                  </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                  <!-- WhatsApp Mock -->
+                  <div class="rounded-2xl overflow-hidden border border-emerald-500/25 bg-[#0A1813]">
+                    <div class="px-4 py-2.5 bg-[#0E241C] border-b border-emerald-500/20 flex items-center justify-between">
+                      <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xs font-extrabold">W</span>
+                        <div>
+                          <div class="text-xs font-bold text-white">GreenSinalPro VIP • WhatsApp</div>
+                          <div class="text-[10px] text-emerald-400">canal oficial (simulado)</div>
+                        </div>
+                      </div>
+                      <button type="button" id="btnCopyWaPreview" class="text-[11px] font-semibold text-emerald-300 hover:text-emerald-200 flex items-center gap-1">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar
+                      </button>
+                    </div>
+                    <div class="p-4">
+                      <pre id="waPreviewBody" class="wa-bubble rounded-xl rounded-tl-sm p-3.5 text-xs leading-relaxed text-slate-100 whitespace-pre-wrap font-sans"></pre>
+                      <div class="text-[10px] text-slate-500 text-right mt-1.5">20:42 ✓✓</div>
+                    </div>
+                  </div>
+
+                  <!-- Telegram Mock -->
+                  <div class="rounded-2xl overflow-hidden border border-blue-500/25 bg-[#0D1622]">
+                    <div class="px-4 py-2.5 bg-[#122033] border-b border-blue-500/20 flex items-center justify-between">
+                      <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-full bg-blue-500/20 text-blue-300 flex items-center justify-center text-xs font-extrabold">T</span>
+                        <div>
+                          <div class="text-xs font-bold text-white">@GreenSinalProBot • Telegram</div>
+                          <div class="text-[10px] text-blue-300">disparo automático (simulado)</div>
+                        </div>
+                      </div>
+                      <button type="button" id="btnCopyTgPreview" class="text-[11px] font-semibold text-blue-300 hover:text-blue-200 flex items-center gap-1">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar
+                      </button>
+                    </div>
+                    <div class="p-4">
+                      <pre id="tgPreviewBody" class="tg-bubble rounded-xl rounded-tl-sm p-3.5 text-xs leading-relaxed text-slate-100 whitespace-pre-wrap font-sans"></pre>
+                      <div class="text-[10px] text-slate-500 text-right mt-1.5">20:42 • visualizações simuladas</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Configurable Rules + Channels & Log -->
+              <div class="grid lg:grid-cols-2 gap-5">
+                <div class="bg-card border border-slate-800 rounded-2xl p-5 space-y-5">
+                  <div class="flex items-center justify-between">
+                    <h3 class="text-base font-bold text-white">Regras Configuráveis do Bot</h3>
+                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">VIP</span>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                      <div class="flex items-center justify-between text-xs">
+                        <label for="botMinOdd" class="font-semibold text-slate-300">Odd mínima</label>
+                        <span id="botMinOddVal" class="font-mono font-bold text-emerald-400">1,45</span>
+                      </div>
+                      <input id="botMinOdd" type="range" min="1.40" max="1.60" step="0.01" value="1.45" class="w-full green-range" />
+                    </div>
+                    <div class="space-y-1.5">
+                      <div class="flex items-center justify-between text-xs">
+                        <label for="botMaxOdd" class="font-semibold text-slate-300">Odd máxima</label>
+                        <span id="botMaxOddVal" class="font-mono font-bold text-emerald-400">1,65</span>
+                      </div>
+                      <input id="botMaxOdd" type="range" min="1.50" max="1.75" step="0.01" value="1.65" class="w-full green-range" />
+                    </div>
+                  </div>
+
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between text-xs">
+                      <label for="botPreCap" class="font-semibold text-slate-300">Teto de pré-jogo enviado/dia (WhatsApp/Telegram)</label>
+                      <span id="botPreCapVal" class="font-mono font-bold text-amber-400">2 / dia</span>
+                    </div>
+                    <input id="botPreCap" type="range" min="1" max="3" step="1" value="2" class="w-full green-range" />
+                    <div class="flex justify-between text-[10px] text-slate-500"><span>1/dia</span><span>2/dia (padrão)</span><span>3/dia (teto máx.)</span></div>
+                  </div>
+
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between text-xs">
+                      <label for="botMinConf" class="font-semibold text-slate-300">Confiança mínima (%)</label>
+                      <span id="botMinConfVal" class="font-mono font-bold text-emerald-400">74%</span>
+                    </div>
+                    <input id="botMinConf" type="range" min="65" max="90" step="1" value="74" class="w-full green-range" />
+                  </div>
+
+                  <div class="pt-2 border-t border-slate-800/80 space-y-2.5">
+                    <div class="text-xs font-semibold text-slate-300">Esportes e extras</div>
+                    <label class="flex items-center justify-between p-3 rounded-xl bg-surface border border-slate-800 cursor-pointer">
+                      <span class="text-sm font-medium text-white">⚽ Futebol <span class="text-[11px] text-emerald-400 ml-1">(Gols, Cartões, Escanteios)</span></span>
+                      <input id="toggleBotFootball" type="checkbox" checked class="sr-only peer" />
+                      <span class="w-10 h-5 rounded-full bg-slate-700 peer-checked:bg-emerald-500 relative transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-5"></span>
+                    </label>
+                    <label class="flex items-center justify-between p-3 rounded-xl bg-surface border border-slate-800 cursor-pointer">
+                      <span class="text-sm font-medium text-white">🏀 Basquete <span class="text-[11px] text-blue-400 ml-1">(Secundário)</span></span>
+                      <input id="toggleBotBasketball" type="checkbox" checked class="sr-only peer" />
+                      <span class="w-10 h-5 rounded-full bg-slate-700 peer-checked:bg-blue-500 relative transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-5"></span>
+                    </label>
+                    <label class="flex items-center justify-between p-3 rounded-xl bg-surface border border-slate-800 cursor-pointer">
+                      <span class="text-sm font-medium text-white">Permitir Dupla Combinada <span class="text-[11px] text-amber-300 ml-1">(ex.: 1,25 × 1,25)</span></span>
+                      <input id="toggleAllowDouble" type="checkbox" checked class="sr-only peer" />
+                      <span class="w-10 h-5 rounded-full bg-slate-700 peer-checked:bg-amber-500 relative transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-5"></span>
+                    </label>
+                  </div>
+
+                  <button id="btnSaveBotSettings" type="button" class="w-full py-2.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
+                    Salvar regras da automação (simulado)
+                  </button>
+                </div>
+
+                <!-- Channels & Recent Log -->
+                <div class="space-y-5">
+                  <div class="bg-card border border-slate-800 rounded-2xl p-5 space-y-3">
+                    <h3 class="text-base font-bold text-white">Canais de Envio & Relatório Diário</h3>
+                    <p class="text-xs text-slate-400">Todos os toggles abaixo são simulados para demonstrar a entrega automática.</p>
+                    <label class="flex items-center justify-between p-3 rounded-xl bg-surface border border-slate-800 cursor-pointer">
+                      <div>
+                        <div class="text-sm font-semibold text-white">WhatsApp (Alertas VIP)</div>
+                        <div class="text-[11px] text-slate-400">Pré-jogo (até 3/dia) + Ao vivo (1º/2ºT)</div>
+                      </div>
+                      <input id="notifWhatsapp" type="checkbox" checked class="sr-only peer" />
+                      <span class="w-10 h-5 rounded-full bg-slate-700 peer-checked:bg-emerald-500 relative transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-5"></span>
+                    </label>
+                    <label class="flex items-center justify-between p-3 rounded-xl bg-surface border border-slate-800 cursor-pointer">
+                      <div>
+                        <div class="text-sm font-semibold text-white">Telegram Bot</div>
+                        <div class="text-[11px] text-slate-400">Canal privado simulado @GreenSinalProBot</div>
+                      </div>
+                      <input id="notifTelegram" type="checkbox" checked class="sr-only peer" />
+                      <span class="w-10 h-5 rounded-full bg-slate-700 peer-checked:bg-blue-500 relative transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-5"></span>
+                    </label>
+                    <label class="flex items-center justify-between p-3 rounded-xl bg-surface border border-amber-500/30 cursor-pointer">
+                      <div>
+                        <div class="text-sm font-semibold text-amber-300">Relatório Automático de Fechamento</div>
+                        <div class="text-[11px] text-slate-400">Envio diário às 23:55 (Greens, Reds, % e saldo)</div>
+                      </div>
+                      <input id="notifDailyReport" type="checkbox" checked class="sr-only peer" />
+                      <span class="w-10 h-5 rounded-full bg-slate-700 peer-checked:bg-amber-500 relative transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-5"></span>
+                    </label>
+                  </div>
+
+                  <div class="bg-card border border-slate-800 rounded-2xl p-5">
+                    <h3 class="text-sm font-bold text-white mb-3">Log recente do robô (Demo)</h3>
+                    <div id="botActivityLog" class="space-y-2 text-xs font-mono"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 5: PLANOS -->
+            <div id="tab-plans" class="app-tab-panel hidden space-y-5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h2 class="text-xl sm:text-2xl font-extrabold text-white">Planos & Níveis de Acesso</h2>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Comparação entre Plano Grátis (1 sinal/dia) e VIP completo. Sem cobrança real neste protótipo.</p>
+                </div>
+                <div class="inline-flex items-center gap-1 bg-card border border-slate-800 rounded-lg p-1 self-start sm:self-auto">
+                  <button type="button" data-billing="monthly" class="billing-btn px-3 py-1.5 rounded-md text-xs font-semibold transition">Mensal</button>
+                  <button type="button" data-billing="quarterly" class="billing-btn px-3 py-1.5 rounded-md text-xs font-semibold transition">Trimestral (-20%)</button>
+                </div>
+              </div>
+
+              <div id="dashboardPlansGrid" class="grid md:grid-cols-2 gap-6"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800/80 bg-base mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="space-y-1">
+        <div class="font-bold text-slate-200 flex items-center gap-2">
+          <span>GreenSinalPro</span>
+          <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-bold">+18</span>
+          <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-semibold border border-emerald-500/20">Protótipo demonstrativo</span>
+        </div>
+        <p class="max-w-2xl leading-relaxed">
+          Aviso de jogo responsável (+18): apostas esportivas envolvem risco financeiro e não garantem lucro. Gestão fixa sugerida: 1% da banca por entrada. Todos os sinais, odds, relatórios e valores exibidos nesta aplicação são <strong class="text-slate-300">simulados exclusivamente para demonstração</strong>.
+        </p>
+      </div>
+      <div class="text-slate-500 shrink-0">© 2026 GreenSinalPro • Demo pt-BR</div>
+    </div>
+  </footer>
+
+  <!-- ACCESS / LOGIN / UPGRADE MODAL -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-card border border-slate-700/90 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i>
+          <h3 class="font-bold text-white text-base">Acesso Fechado • GreenSinalPro</h3>
+        </div>
+        <button id="btnCloseAuthModal" type="button" aria-label="Fechar modal" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-1 p-2 bg-surface/80 border-b border-slate-800 text-xs font-semibold">
+        <button type="button" data-mtab="login" class="modal-tab-btn py-2 rounded-lg transition">Entrar</button>
+        <button type="button" data-mtab="free" class="modal-tab-btn py-2 rounded-lg transition">Grátis (1/d)</button>
+        <button type="button" data-mtab="vip" class="modal-tab-btn py-2 rounded-lg transition flex items-center justify-center gap-1">
+          <i data-lucide="crown" class="w-3.5 h-3.5"></i> Upgrade VIP
+        </button>
+      </div>
+
+      <div class="p-5">
+        <form id="formLogin" class="modal-panel space-y-4">
+          <p class="text-xs text-slate-400">Simulação de login para membros cadastrados no acesso fechado.</p>
+          <div>
+            <label for="loginEmail" class="block text-xs font-semibold text-slate-300 mb-1">E-mail</label>
+            <input id="loginEmail" type="email" value="membro@greensinalpro.demo" required class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label for="loginPass" class="block text-xs font-semibold text-slate-300 mb-1">Senha</label>
+            <input id="loginPass" type="password" value="••••••••" required class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl text-sm font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
+            Entrar no painel (Demo)
+          </button>
+        </form>
+
+        <form id="formFree" class="modal-panel hidden space-y-4">
+          <p class="text-xs text-slate-400">Ative o Plano Grátis demonstrativo: libera <strong>1 sinal/dia</strong> na faixa 1,45–1,65.</p>
+          <div>
+            <label for="freeName" class="block text-xs font-semibold text-slate-300 mb-1">Nome</label>
+            <input id="freeName" type="text" value="Lucas Demo" required class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label for="freeEmail" class="block text-xs font-semibold text-slate-300 mb-1">E-mail</label>
+            <input id="freeEmail" type="email" value="lucas@greensinalpro.demo" required class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl text-sm font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
+            Ativar Plano Grátis (Demo)
+          </button>
+        </form>
+
+        <form id="formVip" class="modal-panel hidden space-y-4">
+          <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/35 text-xs text-amber-200 flex items-start gap-2.5">
+            <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5 text-amber-400"></i>
+            <span><strong>Sem pagamento real:</strong> esta etapa apenas simula a liberação VIP com todos os sinais e envios WhatsApp/Telegram.</span>
+          </div>
+          <div class="bg-surface border border-slate-800 rounded-xl p-3.5 flex items-center justify-between">
+            <div>
+              <div class="text-sm font-bold text-white flex items-center gap-1.5">
+                <i data-lucide="crown" class="w-4 h-4 text-amber-400"></i> Assinatura VIP
+              </div>
+              <div class="text-[11px] text-slate-400">Odd 1,45–1,65 • Gestão 1% • WhatsApp + Telegram</div>
+            </div>
+            <div class="text-right">
+              <div id="modalVipPrice" class="text-lg font-extrabold text-amber-400">R$ 32,99/mês</div>
+              <div class="text-[10px] text-slate-500">valor simulado</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-surface border border-slate-700 cursor-pointer">
+              <input type="radio" name="payMethod" value="pix" checked class="accent-amber-500" />
+              <span class="font-semibold text-slate-200">PIX (Demo)</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-surface border border-slate-700 cursor-pointer">
+              <input type="radio" name="payMethod" value="card" class="accent-amber-500" />
+              <span class="font-semibold text-slate-200">Cartão (Demo)</span>
+            </label>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl text-sm font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition shadow-goldGlow">
+            Simular Liberação VIP Agora
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <script>
+    // ==================== STATE & MOCK DATA (STRICTLY 1,45–1,65 • GESTÃO 1%) ====================
+    const state = {
+      view: 'landing', // 'landing' | 'app'
+      role: 'visitor', // 'visitor' | 'free' | 'vip'
+      tab: 'overview', // 'overview' | 'signals' | 'history' | 'automation' | 'plans'
+      billing: 'monthly',
+      msgPreview: 'live', // 'live' | 'dupla' | 'report'
+      signalFilters: { sport: 'all', status: 'all', market: 'all', entry: 'all' },
+      historyFilters: { sport: 'all', period: '30d' },
+      bot: {
+        minOdd: 1.45,
+        maxOdd: 1.65,
+        preCap: 2,
+        minConf: 74,
+        football: true,
+        basketball: true,
+        allowDouble: true,
+        notifWhatsapp: true,
+        notifTelegram: true,
+        notifDailyReport: true,
+      },
+      newArrivalIds: new Set(),
+      simCounter: 0,
+    };
+
+    const signalsData = [
+      // ---- PRÉ-JOGO (10 PRINCIPAIS LIGAS + EXTRAS DO SITE) ----
+      {
+        id: 'sig-pre-1',
+        phase: 'Pré-jogo',
+        sentToChannels: true,
+        topLeague: true,
+        entryType: 'Dupla',
+        sport: 'Futebol',
+        league: 'Premier League + La Liga',
+        match: 'Dupla Combinada • 10 Principais Ligas',
+        pick: '2 seleções seguras (Odd combinada 1,56)',
+        legs: [
+          { league: 'Premier League', match: 'Arsenal x Liverpool', pick: 'Mais de 1,5 Gols na partida', odd: 1.25 },
+          { league: 'La Liga', match: 'Real Madrid x Sevilla', pick: 'Mais de 7,5 Escanteios totais', odd: 1.25 },
+        ],
+        market: 'Gols',
+        odd: 1.56,
+        stake: '1% da banca',
+        confidence: 84,
+        time: '16:30',
+        status: 'Pré-jogo',
+        freeDaily: true, // Único sinal/dia liberado no Plano Grátis
+        demoVisibleForVisitor: true,
+        context: '1ª análise pré-jogo enviada hoje no WhatsApp e Telegram (teto máx. 3/dia).'
+      },
+      {
+        id: 'sig-pre-2',
+        phase: 'Pré-jogo',
+        sentToChannels: true,
+        topLeague: true,
+        entryType: 'Dupla',
+        sport: 'Futebol',
+        league: 'Serie A + Bundesliga',
+        match: 'Dupla Combinada • 10 Principais Ligas',
+        pick: '2 seleções de cartões/gols (Odd combinada 1,65)',
+        legs: [
+          { league: 'Serie A Itália', match: 'Inter de Milão x Napoli', pick: 'Mais de 3,5 Cartões na partida', odd: 1.25 },
+          { league: 'Bundesliga', match: 'Bayern x Leverkusen', pick: 'Mais de 1,5 Gols na partida', odd: 1.32 },
+        ],
+        market: 'Cartões',
+        odd: 1.65,
+        stake: '1% da banca',
+        confidence: 81,
+        time: '15:45',
+        status: 'Pré-jogo',
+        freeDaily: false,
+        demoVisibleForVisitor: false,
+        context: '2ª análise pré-jogo enviada hoje no WhatsApp e Telegram.'
+      },
+      {
+        id: 'sig-pre-3',
+        phase: 'Pré-jogo',
+        sentToChannels: false, // Extra listada no site
+        topLeague: true,
+        entryType: 'Simples',
+        sport: 'Futebol',
+        league: 'Brasileirão Série A',
+        match: 'Palmeiras x Flamengo',
+        pick: 'Mais de 8,5 Escanteios na partida',
+        market: 'Escanteios',
+        odd: 1.52,
+        stake: '1% da banca',
+        confidence: 78,
+        time: '19:00',
+        status: 'Pré-jogo',
+        freeDaily: false,
+        demoVisibleForVisitor: false,
+        context: 'Oportunidade extra listada no site (fora do teto de 2 disparos pré-jogo).'
+      },
+      {
+        id: 'sig-pre-4',
+        phase: 'Pré-jogo',
+        sentToChannels: false,
+        topLeague: false,
+        entryType: 'Simples',
+        sport: 'Basquete',
+        league: 'NBA',
+        match: 'Boston Celtics x Milwaukee Bucks',
+        pick: 'Mais de 218,5 Pontos (Linha alternativa)',
+        market: 'Pontos/Rebotes',
+        odd: 1.55,
+        stake: '1% da banca',
+        confidence: 76,
+        time: '21:30',
+        status: 'Pré-jogo',
+        freeDaily: false,
+        demoVisibleForVisitor: false,
+        context: 'Extra de Basquete disponível no site para membros VIP.'
+      },
+
+      // ---- AO VIVO (1º E 2º TEMPO) ----
+      {
+        id: 'sig-live-1',
+        phase: 'Ao vivo',
+        sentToChannels: true,
+        topLeague: true,
+        entryType: 'Simples',
+        sport: 'Futebol',
+        league: 'Brasileirão Série A',
+        match: 'São Paulo x Corinthians',
+        pick: 'Mais de 0,5 Gol no 2º Tempo',
+        market: 'Gols',
+        odd: 1.48,
+        stake: '1% da banca',
+        confidence: 86,
+        time: "58' 2T",
+        status: 'Ao Vivo',
+        freeDaily: false,
+        demoVisibleForVisitor: true,
+        context: 'Pressão forte no 2º tempo: 8 finalizações e 4 escanteios nos últimos 15 min.'
+      },
+      {
+        id: 'sig-live-2',
+        phase: 'Ao vivo',
+        sentToChannels: true,
+        topLeague: true,
+        entryType: 'Simples',
+        sport: 'Futebol',
+        league: 'La Liga',
+        match: 'Atlético Madrid x Betis',
+        pick: 'Mais de 2,5 Cartões no 2º Tempo',
+        market: 'Cartões',
+        odd: 1.58,
+        stake: '1% da banca',
+        confidence: 82,
+        time: "52' 2T",
+        status: 'Ao Vivo',
+        freeDaily: false,
+        demoVisibleForVisitor: false,
+        context: 'Jogo truncado com 11 faltas em 22 min e árbitro de média 5,6 cartões/jogo.'
+      },
+      {
+        id: 'sig-live-3',
+        phase: 'Ao vivo',
+        sentToChannels: true,
+        topLeague: true,
+        entryType: 'Simples',
+        sport: 'Futebol',
+        league: 'Ligue 1',
+        match: 'PSG x Lyon',
+        pick: 'Mais de 4,5 Escanteios no 1º Tempo',
+        market: 'Escanteios',
+        odd: 1.50,
+        stake: '1% da banca',
+        confidence: 80,
+        time: "27' 1T",
+        status: 'Ao Vivo',
+        freeDaily: false,
+        demoVisibleForVisitor: false,
+        context: 'PSG pressionando pelos lados com 3 escanteios já cobrados no 1º tempo.'
+      },
+      {
+        id: 'sig-live-4',
+        phase: 'Ao vivo',
+        sentToChannels: true,
+        topLeague: false,
+        entryType: 'Simples',
+        sport: 'Basquete',
+        league: 'NBA',
+        match: 'Lakers x Nuggets',
+        pick: 'Nikola Jokic Mais de 9,5 Rebotes',
+        market: 'Pontos/Rebotes',
+        odd: 1.49,
+        stake: '1% da banca',
+        confidence: 77,
+        time: 'Encerrado',
+        status: 'Red',
+        freeDaily: false,
+        demoVisibleForVisitor: false,
+        context: 'Encerrou com 9 rebotes. Red registrado com transparência no relatório.'
+      },
+      {
+        id: 'sig-live-5',
+        phase: 'Ao vivo',
+        sentToChannels: true,
+        topLeague: true,
+        entryType: 'Simples',
+        sport: 'Futebol',
+        league: 'Premier League',
+        match: 'Chelsea x Tottenham',
+        pick: 'Mais de 1,5 Gols no 2º Tempo',
+        market: 'Gols',
+        odd: 1.62,
+        stake: '1% da banca',
+        confidence: 83,
+        time: 'Encerrado',
+        status: 'Green',
+        freeDaily: false,
+        demoVisibleForVisitor: false,
+        context: '3 gols na etapa final. Entrada liquidada em +0,62% da banca.'
+      }
+    ];
+
+    const simulatedIncomingPool = [
+      {
+        phase: 'Ao vivo',
+        sentToChannels: true,
+        topLeague: true,
+        entryType: 'Simples',
+        sport: 'Futebol',
+        league: 'Serie A Itália',
+        match: 'Milan x Juventus',
+        pick: 'Mais de 0,5 Gol no 1º Tempo',
+        market: 'Gols',
+        odd: 1.54,
+        stake: '1% da banca',
+        confidence: 83,
+        time: "19' 1T",
+        status: 'Ao Vivo',
+        freeDaily: false,
+        context: 'Pressão inicial alta com xG de 0,88 e 2 bolas na trave.'
+      },
+      {
+        phase: 'Ao vivo',
+        sentToChannels: true,
+        topLeague: true,
+        entryType: 'Simples',
+        sport: 'Futebol',
+        league: 'Premier League',
+        match: 'Manchester City x Aston Villa',
+        pick: 'Mais de 9,5 Escanteios totais',
+        market: 'Escanteios',
+        odd: 1.46,
+        stake: '1% da banca',
+        confidence: 81,
+        time: "61' 2T",
+        status: 'Ao Vivo',
+        freeDaily: false,
+        context: 'Ritmo vertical intenso nos últimos 12 minutos.'
+      },
+      {
+        phase: 'Ao vivo',
+        sentToChannels: true,
+        topLeague: true,
+        entryType: 'Simples',
+        sport: 'Futebol',
+        league: 'La Liga',
+        match: 'Barcelona x Valencia',
+        pick: 'Mais de 4,5 Cartões na partida',
+        market: 'Cartões',
+        odd: 1.60,
+        stake: '1% da banca',
+        confidence: 79,
+        time: "64' 2T",
+        status: 'Ao Vivo',
+        freeDaily: false,
+        context: 'Disputa acirrada no meio-campo com 3 cartões já aplicados.'
+      }
+    ];
+
+    // Daily closing report history (includes red days for 100% transparency!)
+    const dailyClosings = [
+      { date: '28/12 (Hoje)', preCount: 2, liveCount: 4, greens: 5, reds: 1, balancePct: 1.85 },
+      { date: '27/12', preCount: 2, liveCount: 5, greens: 4, reds: 3, balancePct: -0.78 },
+      { date: '26/12', preCount: 2, liveCount: 3, greens: 4, reds: 1, balancePct: 1.24 },
+      { date: '25/12', preCount: 2, liveCount: 4, greens: 5, reds: 1, balancePct: 1.72 },
+      { date: '24/12', preCount: 2, liveCount: 3, greens: 2, reds: 3, balancePct: -1.86 },
+    ];
+
+    // Historical settled entries (strictly 1.45–1.65 and 1% bankroll management)
+    const historyData = [
+      { date: '28/12', daysAgo: 0, sport: 'Futebol', phase: 'Ao vivo', entryType: 'Simples', match: 'Chelsea x Tottenham', pick: 'Over 1,5 Gols 2ºT', market: 'Gols', odd: 1.62, profitPct: 0.62, status: 'Green' },
+      { date: '28/12', daysAgo: 0, sport: 'Basquete', phase: 'Ao vivo', entryType: 'Simples', match: 'Lakers x Nuggets', pick: 'Jokic Over 9,5 Reb.', market: 'Pontos/Rebotes', odd: 1.49, profitPct: -1.00, status: 'Red' },
+      { date: '28/12', daysAgo: 0, sport: 'Futebol', phase: 'Pré-jogo', entryType: 'Dupla', match: 'Arsenal/Real (Dupla)', pick: 'Gols + Escanteios (1,25×1,25)', market: 'Gols', odd: 1.56, profitPct: 0.56, status: 'Green' },
+      { date: '28/12', daysAgo: 0, sport: 'Futebol', phase: 'Ao vivo', entryType: 'Simples', match: 'PSG x Lyon', pick: 'Over 4,5 Escanteios 1ºT', market: 'Escanteios', odd: 1.50, profitPct: 0.50, status: 'Green' },
+      { date: '28/12', daysAgo: 0, sport: 'Futebol', phase: 'Ao vivo', entryType: 'Simples', match: 'Atlético x Betis', pick: 'Over 2,5 Cartões 2ºT', market: 'Cartões', odd: 1.58, profitPct: 0.58, status: 'Green' },
+      { date: '28/12', daysAgo: 0, sport: 'Futebol', phase: 'Pré-jogo', entryType: 'Dupla', match: 'Inter/Bayern (Dupla)', pick: 'Cartões + Gols (1,25×1,27)', market: 'Cartões', odd: 1.59, profitPct: 0.59, status: 'Green' },
+      { date: '27/12', daysAgo: 1, sport: 'Futebol', phase: 'Pré-jogo', entryType: 'Simples', match: 'Liverpool x Everton', pick: 'Over 4,5 Cartões FT', market: 'Cartões', odd: 1.54, profitPct: 0.54, status: 'Green' },
+      { date: '27/12', daysAgo: 1, sport: 'Futebol', phase: 'Ao vivo', entryType: 'Simples', match: 'Milan x Roma', pick: 'Over 0,5 Gol 1ºT', market: 'Gols', odd: 1.48, profitPct: -1.00, status: 'Red' },
+      { date: '27/12', daysAgo: 1, sport: 'Basquete', phase: 'Pré-jogo', entryType: 'Simples', match: 'Bucks x Heat', pick: 'Over 214,5 Pontos', market: 'Pontos/Rebotes', odd: 1.55, profitPct: 0.55, status: 'Green' },
+      { date: '27/12', daysAgo: 1, sport: 'Futebol', phase: 'Ao vivo', entryType: 'Simples', match: 'Benfica x Porto', pick: 'Over 8,5 Escanteios', market: 'Escanteios', odd: 1.52, profitPct: -1.00, status: 'Red' },
+      { date: '26/12', daysAgo: 2, sport: 'Futebol', phase: 'Pré-jogo', entryType: 'Dupla', match: 'City/Barça (Dupla)', pick: 'Gols + Gols (1,25×1,26)', market: 'Gols', odd: 1.58, profitPct: 0.58, status: 'Green' },
+      { date: '26/12', daysAgo: 2, sport: 'Futebol', phase: 'Ao vivo', entryType: 'Simples', match: 'Palmeiras x Santos', pick: 'Over 0,5 Gol 2ºT', market: 'Gols', odd: 1.46, profitPct: 0.46, status: 'Green' },
+      { date: '24/12', daysAgo: 4, sport: 'Futebol', phase: 'Ao vivo', entryType: 'Simples', match: 'Flamengo x Flu', pick: 'Over 3,5 Cartões 2ºT', market: 'Cartões', odd: 1.60, profitPct: -1.00, status: 'Red' },
+      { date: '24/12', daysAgo: 4, sport: 'Basquete', phase: 'Ao vivo', entryType: 'Simples', match: 'Warriors x Suns', pick: 'Curry Over 2,5 Bola 3', market: 'Pontos/Rebotes', odd: 1.48, profitPct: 0.48, status: 'Green' },
+      { date: '20/12', daysAgo: 8, sport: 'Futebol', phase: 'Pré-jogo', entryType: 'Dupla', match: 'Bayern/Inter (Dupla)', pick: 'Escanteios + Gols (1,25×1,32)', market: 'Escanteios', odd: 1.65, profitPct: 0.65, status: 'Green' },
+      { date: '15/12', daysAgo: 13, sport: 'Futebol', phase: 'Ao vivo', entryType: 'Simples', match: 'Arsenal x Wolves', pick: 'Over 8,5 Escanteios', market: 'Escanteios', odd: 1.51, profitPct: 0.51, status: 'Green' },
+      { date: '10/12', daysAgo: 18, sport: 'Basquete', phase: 'Pré-jogo', entryType: 'Simples', match: 'Celtics x Knicks', pick: 'Celtics Linha Alternativa', market: 'Pontos/Rebotes', odd: 1.53, profitPct: 0.53, status: 'Green' },
+      { date: '22/11', daysAgo: 36, sport: 'Futebol', phase: 'Pré-jogo', entryType: 'Dupla', match: 'PSG/Milan (Dupla)', pick: 'Gols + Cartões (1,25×1,28)', market: 'Gols', odd: 1.60, profitPct: -1.00, status: 'Red' },
+      { date: '12/11', daysAgo: 46, sport: 'Futebol', phase: 'Ao vivo', entryType: 'Simples', match: 'Real x Atlético', pick: 'Over 4,5 Cartões FT', market: 'Cartões', odd: 1.57, profitPct: 0.57, status: 'Green' },
+    ];
+
+    const botLogs = [
+      { time: '20:45:12', msg: 'Pré-jogo OK • 2/2 análises enviadas (10 principais ligas).', type: 'ok' },
+      { time: '20:42:05', msg: 'WhatsApp + Telegram: São Paulo x Corinthians (Over 0,5 2ºT @1,48)', type: 'signal' },
+      { time: '20:36:40', msg: 'Descartado: jogo fora da faixa 1,45–1,65 (odd 1,82)', type: 'skip' },
+      { time: '20:28:11', msg: 'Dupla enviada: Arsenal + Real Madrid (@1,56 • 1% da banca)', type: 'signal' },
+    ];
+
+    let overviewChartInstance = null;
+    let historyChartInstance = null;
+
+    // ==================== HELPERS ====================
+    function formatPt(num, dec = 2) {
+      return Number(num).toFixed(dec).replace('.', ',');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function copyText(text, label = 'Copiado!') {
+      const done = () => showToast(label, 'success');
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        cb();
+      } catch (e) {
+        showToast('Não foi possível copiar automaticamente.', 'error');
+      }
+    }
+
+    function showToast(message, variant = 'success') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const styles = {
+        success: 'bg-card border-emerald-500/50 text-emerald-100',
+        vip: 'bg-card border-amber-500/60 text-amber-100',
+        info: 'bg-card border-blue-500/50 text-blue-100',
+        error: 'bg-card border-red-500/50 text-red-100',
+      };
+      const iconName = variant === 'vip' ? 'crown' : variant === 'error' ? 'alert-circle' : variant === 'info' ? 'radio' : 'check-circle-2';
+      const iconColor = variant === 'vip' ? 'text-amber-400' : variant === 'error' ? 'text-red-400' : variant === 'info' ? 'text-blue-400' : 'text-emerald-400';
+      el.className = `pointer-events-auto flex items-start gap-2.5 p-3.5 rounded-xl border shadow-2xl text-xs font-medium transition-all duration-300 ${styles[variant] || styles.success}`;
+      el.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 shrink-0 mt-0.5 ${iconColor}"></i><span class="leading-snug">${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 260);
+      }, 3600);
+    }
+
+    function isSignalUnlocked(sig) {
+      if (state.role === 'vip') return true;
+      if (state.role === 'free') return Boolean(sig.freeDaily);
+      return Boolean(sig.demoVisibleForVisitor);
+    }
+
+    function buildSignalCopyText(sig) {
+      if (sig.entryType === 'Dupla' && sig.legs) {
+        const legsTxt = sig.legs.map((l, i) => `Perna ${i + 1}: ${l.match} (${l.league}) — ${l.pick} @${formatPt(l.odd)}`).join('\n');
+        return `GreenSinalPro • DUPLA COMBINADA (${sig.phase})\n${legsTxt}\nOdd Final: ${formatPt(sig.odd)} | Gestão: 1% da banca | Confiança: ${sig.confidence}%\n+18 Jogue com responsabilidade • Dados simulados (demo)`;
+      }
+      return `GreenSinalPro • ${sig.phase.toUpperCase()} (${sig.sport})\n${sig.league} • ${sig.match}\nEntrada: ${sig.pick} (${sig.market})\nOdd: ${formatPt(sig.odd)} | Gestão: 1% da banca | Confiança: ${sig.confidence}%\n+18 Jogue com responsabilidade • Dados simulados (demo)`;
+    }
+
+    function buildDailyReportText() {
+      const today = dailyClosings[0];
+      const total = today.greens + today.reds;
+      const pct = total > 0 ? (today.greens / total) * 100 : 0;
+      const sign = today.balancePct >= 0 ? '+' : '';
+      return `📊 *RELATÓRIO DE FECHAMENTO — GREENSINALPRO*
+📅 ${today.date} (Demonstração)
+
+• Total enviados: *${total} sinais*
+  ↳ Pré-jogo (10 ligas): ${today.preCount}
+  ↳ Ao vivo (1º/2ºT): ${today.liveCount}
+
+✅ Greens: *${today.greens}*
+❌ Reds: *${today.reds}*
+🎯 Taxa de acerto: *${formatPt(pct, 1)}%*
+💰 Saldo do dia (gestão 1%): *${sign}${formatPt(today.balancePct)}% da banca*
+
+⚠️ +18 | Jogue com responsabilidade.
+Resultados passados não garantem lucros futuros.`;
+    }
+
+    function getMessageTemplates(kind) {
+      if (kind === 'dupla') {
+        const txt = `🏆 *DUPLA COMBINADA — PRÉ-JOGO (10 LIGAS)*
+1️⃣ Arsenal x Liverpool (Premier League)
+   ↳ Mais de 1,5 Gols • @1,25
+2️⃣ Real Madrid x Sevilla (La Liga)
+   ↳ Mais de 7,5 Escanteios • @1,25
+
+🎯 Odd Final: *1,56* (faixa 1,45–1,65)
+💼 Gestão sugerida: *1% da banca*
+📊 Confiança: 84% | Envio 1/2 do dia
+
+⚠️ +18 | Jogue com responsabilidade.`;
+        return { wa: txt, tg: txt.replace(/\*/g, '') };
+      }
+      if (kind === 'report') {
+        const r = buildDailyReportText();
+        return { wa: r, tg: r.replace(/\*/g, '') };
+      }
+      const liveTxt = `🟢 *SINAL AO VIVO — 2º TEMPO*
+⚽ Brasileirão Série A
+São Paulo x Corinthians (58' 2T)
+
+🎯 Entrada: *Mais de 0,5 Gol no 2º Tempo*
+📈 Mercado: Gols | Entrada Simples
+🔥 Odd: *1,48* (faixa 1,45–1,65)
+💼 Gestão sugerida: *1% da banca*
+📊 Confiança: 86%
+
+⚠️ +18 | Jogue com responsabilidade.`;
+      return { wa: liveTxt, tg: liveTxt.replace(/\*/g, '') };
+    }
+
+    function getFilteredHistory() {
+      const { sport, period } = state.historyFilters;
+      const maxDays = period === '7d' ? 7 : period === '30d' ? 30 : 9999;
+      return historyData.filter(item => {
+        const okSport = sport === 'all' || item.sport === sport;
+        const okDays = item.daysAgo <= maxDays;
+        return okSport && okDays;
+      });
+    }
+
+    function computeHistoryStats(items) {
+      const total = items.length;
+      const greens = items.filter(i => i.status === 'Green').length;
+      const reds = items.filter(i => i.status === 'Red').length;
+      const profitPct = items.reduce((acc, i) => acc + i.profitPct, 0);
+      const winRate = total > 0 ? (greens / total) * 100 : 0;
+      const roi = total > 0 ? (profitPct / total) * 100 : 0; // each bet = 1% bankroll
+      return { total, greens, reds, profitPct, winRate, roi };
+    }
+
+    function computeEquitySeries(items) {
+      const ordered = [...items].sort((a, b) => b.daysAgo - a.daysAgo);
+      let acc = 0;
+      const labels = ['Início'];
+      const values = [0];
+      ordered.forEach(item => {
+        acc = Number((acc + item.profitPct).toFixed(2));
+        labels.push(item.date);
+        values.push(acc);
+      });
+      return { labels, values };
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderTopControls() {
+      document.querySelectorAll('.role-btn').forEach(btn => {
+        const r = btn.dataset.role;
+        const active = r === state.role;
+        let base = 'role-btn rounded-full font-semibold transition flex items-center gap-1 whitespace-nowrap ';
+        base += btn.closest('.lg\\:hidden') ? 'px-2.5 py-1 text-[11px] ' : 'px-3 py-1.5 text-xs ';
+        if (active) {
+          if (r === 'vip') base += 'bg-amber-500 text-slate-950 shadow-sm';
+          else if (r === 'free') base += 'bg-emerald-500 text-slate-950 shadow-sm';
+          else base += 'bg-slate-200 text-slate-950 shadow-sm';
+        } else {
+          base += 'text-slate-300 hover:text-white hover:bg-slate-800/80';
+        }
+        btn.className = base;
+      });
+
+      document.getElementById('navViewLanding').className = `px-2.5 py-1.5 rounded-md text-xs font-semibold transition ${state.view === 'landing' ? 'bg-emerald-500/20 text-emerald-300' : 'text-slate-400 hover:text-white'}`;
+      document.getElementById('navViewApp').className = `px-2.5 py-1.5 rounded-md text-xs font-semibold transition ${state.view === 'app' ? 'bg-emerald-500/20 text-emerald-300' : 'text-slate-400 hover:text-white'}`;
+      document.getElementById('authBtnLabel').textContent = state.role === 'vip' ? 'Membro VIP' : state.role === 'free' ? 'Grátis (1/d)' : 'Entrar / VIP';
+
+      document.getElementById('viewLanding').classList.toggle('hidden', state.view !== 'landing');
+      document.getElementById('viewApp').classList.toggle('hidden', state.view !== 'app');
+    }
+
+    function renderSidebarAndBanner() {
+      const activeCount = signalsData.filter(s => s.status === 'Ao Vivo' || s.status === 'Pré-jogo').length;
+      document.getElementById('liveCountBadge').textContent = String(activeCount);
+
+      document.querySelectorAll('.app-tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === state.tab;
+        btn.className = `app-tab-btn shrink-0 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${
+          active ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35' : 'text-slate-400 hover:text-white hover:bg-card border border-transparent'
+        }`;
+      });
+
+      document.querySelectorAll('.app-tab-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== `tab-${state.tab}`);
+      });
+
+      const card = document.getElementById('sidebarPlanCard');
+      if (state.role === 'vip') {
+        card.innerHTML = `
+          <div class="flex items-center gap-2 text-amber-400 font-bold text-xs"><i data-lucide="crown" class="w-4 h-4"></i> PLANO VIP ATIVO</div>
+          <p class="text-[11px] text-slate-300 leading-relaxed">Acesso total ao site + envios WhatsApp & Telegram (pré-jogo 10 ligas e ao vivo).</p>
+          <button type="button" onclick="setRole('free')" class="w-full py-2 rounded-lg text-[11px] font-semibold border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800 transition">Testar visão Grátis</button>
+        `;
+      } else if (state.role === 'free') {
+        card.innerHTML = `
+          <div class="flex items-center gap-2 text-emerald-400 font-bold text-xs"><i data-lucide="user-check" class="w-4 h-4"></i> PLANO GRÁTIS</div>
+          <p class="text-[11px] text-slate-300 leading-relaxed">1 sinal liberado por dia. Demais alertas e canais WhatsApp/Telegram são exclusivos VIP.</p>
+          <button type="button" onclick="openAuthModal('vip')" class="w-full py-2 rounded-lg text-[11px] font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">Desbloquear VIP</button>
+        `;
+      } else {
+        card.innerHTML = `
+          <div class="flex items-center gap-2 text-slate-200 font-bold text-xs"><i data-lucide="eye" class="w-4 h-4 text-emerald-400"></i> VISITANTE (TESTE)</div>
+          <p class="text-[11px] text-slate-400 leading-relaxed">2 exemplos abertos para demonstração (1 dupla pré-jogo + 1 sinal ao vivo).</p>
+          <button type="button" onclick="openAuthModal('free')" class="w-full py-2 rounded-lg text-[11px] font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">Ativar Grátis (1/dia)</button>
+        `;
+      }
+
+      const banner = document.getElementById('accessBanner');
+      if (state.role === 'visitor') {
+        banner.className = 'rounded-2xl p-4 sm:p-5 border border-emerald-500/30 bg-emerald-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+        banner.innerHTML = `
+          <div class="space-y-1">
+            <div class="text-sm font-bold text-white flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-emerald-400"></i> Modo Visitante (Teste Guiado)</div>
+            <p class="text-xs text-slate-300">2 exemplos abertos (faixa 1,45–1,65 • 1% da banca). Alterne para <strong>Grátis (1/dia)</strong> ou <strong>VIP</strong> no topo para testar o acesso fechado.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button type="button" onclick="openAuthModal('free')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">Grátis (1/dia)</button>
+            <button type="button" onclick="openAuthModal('vip')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">Simular VIP</button>
+          </div>
+        `;
+      } else if (state.role === 'free') {
+        banner.className = 'rounded-2xl p-4 sm:p-5 border border-amber-500/35 bg-amber-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+        banner.innerHTML = `
+          <div class="space-y-1">
+            <div class="text-sm font-bold text-white flex items-center gap-2"><i data-lucide="lock" class="w-4 h-4 text-amber-400"></i> Plano Grátis ativo — 1 sinal/dia liberado</div>
+            <p class="text-xs text-slate-300">Apenas a entrada diária gratuita está desbloqueada. No VIP você recebe pré-jogo (10 ligas), ao vivo (1º/2ºT) e alertas no WhatsApp/Telegram.</p>
+          </div>
+          <button type="button" onclick="openAuthModal('vip')" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition shrink-0">Liberar VIP (Demo)</button>
+        `;
+      } else {
+        banner.className = 'rounded-2xl p-4 sm:p-5 border border-amber-500/40 bg-gradient-to-r from-amber-500/15 via-card to-emerald-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+        banner.innerHTML = `
+          <div class="space-y-1">
+            <div class="text-sm font-bold text-amber-300 flex items-center gap-2"><i data-lucide="crown" class="w-4 h-4"></i> Plano VIP desbloqueado (Simulação completa)</div>
+            <p class="text-xs text-slate-300">Todas as entradas simples e duplas combinadas (1,45–1,65), canais WhatsApp/Telegram e Relatório Diário liberados.</p>
+          </div>
+          <button type="button" onclick="setRole('free')" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-700 bg-surface hover:bg-slate-800 text-slate-200 transition shrink-0">Testar Grátis (1/d)</button>
+        `;
+      }
+    }
+
+    function renderSignalCardHTML(sig) {
+      const unlocked = isSignalUnlocked(sig);
+      const isDouble = sig.entryType === 'Dupla' && Array.isArray(sig.legs);
+      const isArrival = state.newArrivalIds.has(sig.id);
+
+      const sportBadge = sig.sport === 'Futebol'
+        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">⚽ Futebol</span>`
+        : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-blue-500/15 text-blue-300 border border-blue-500/25">🏀 Basquete</span>`;
+
+      const entryBadge = isDouble
+        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35"><i data-lucide="layers" class="w-3 h-3"></i>Dupla Combinada</span>`
+        : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">Entrada Simples</span>`;
+
+      const statusMap = {
+        'Ao Vivo': `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/35"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span>Ao Vivo</span>`,
+        'Pré-jogo': `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-700/70 text-slate-200 border border-slate-600/60">Pré-jogo</span>`,
+        'Green': `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/25 text-emerald-300 border border-emerald-400/50">✓ Green</span>`,
+        'Red': `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-red-500/20 text-red-300 border border-red-500/40">✕ Red</span>`,
+      };
+
+      const channelTag = sig.phase === 'Pré-jogo'
+        ? (sig.sentToChannels
+            ? `<span class="text-[10px] font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-full px-2 py-0.5">Enviado WPP/TG</span>`
+            : `<span class="text-[10px] font-semibold text-slate-400 bg-slate-800/80 border border-slate-700 rounded-full px-2 py-0.5">Extra do site</span>`)
+        : '';
+
+      const confColor = sig.confidence >= 82 ? 'bg-emerald-400' : sig.confidence >= 74 ? 'bg-amber-400' : 'bg-blue-400';
+
+      const legsHtml = isDouble ? `
+        <div class="space-y-1.5">
+          ${sig.legs.map((l, idx) => `
+            <div class="bg-card/90 border border-slate-800 rounded-lg px-2.5 py-2 flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[10px] text-slate-400">Perna ${idx + 1} • ${escapeHtml(l.league)}</div>
+                <div class="text-xs font-bold text-white truncate">${escapeHtml(l.match)}</div>
+                <div class="text-[11px] font-semibold text-emerald-400">${escapeHtml(l.pick)}</div>
+              </div>
+              <span class="font-mono text-xs font-bold text-white shrink-0">@${formatPt(l.odd)}</span>
+            </div>
+          `).join('')}
+        </div>
+      ` : `
+        <div class="text-sm font-extrabold ${sig.status === 'Red' ? 'text-red-300' : 'text-emerald-400'}">${escapeHtml(sig.pick)}</div>
+      `;
+
+      return `
+        <article class="relative signal-card ${sig.freeDaily ? '' : 'vip-border'} ${isArrival ? 'new-arrival' : ''} rounded-2xl p-4 sm:p-5 overflow-hidden">
+          <div class="${unlocked ? '' : 'locked-blur'} space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${sportBadge}
+                ${entryBadge}
+                ${channelTag}
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-mono text-slate-400">${escapeHtml(sig.time)}</span>
+                ${statusMap[sig.status] || statusMap['Pré-jogo']}
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-medium text-slate-400">${escapeHtml(sig.league)}</span>
+                ${sig.freeDaily ? '<span class="text-[10px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 rounded-full px-2 py-0.5">1 Grátis/dia</span>' : '<span class="text-[10px] font-bold text-amber-300">VIP</span>'}
+              </div>
+              <h4 class="text-base font-bold text-white mt-0.5">${escapeHtml(sig.match)}</h4>
+              <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">${escapeHtml(sig.context)}</p>
+            </div>
+
+            <div class="bg-surface/90 border border-slate-800 rounded-xl p-3 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400">
+                <span>Mercado: <strong class="text-slate-200">${escapeHtml(sig.market)}</strong></span>
+                <span class="font-semibold text-emerald-400">${sig.confidence}% confiança</span>
+              </div>
+              ${legsHtml}
+              <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full ${confColor}" style="width: ${sig.confidence}%"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-0.5">
+                <div class="bg-card rounded-lg px-2.5 py-2 border border-slate-800 flex items-center justify-between">
+                  <span class="text-[10px] uppercase text-slate-400">${isDouble ? 'Odd Final' : 'Odd'}</span>
+                  <span class="text-sm font-extrabold text-white">${formatPt(sig.odd)}</span>
+                </div>
+                <div class="bg-card rounded-lg px-2.5 py-2 border border-slate-800 flex items-center justify-between">
+                  <span class="text-[10px] uppercase text-slate-400">Gestão</span>
+                  <span class="text-xs font-bold text-emerald-300">1% da banca</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" data-copy-id="${escapeHtml(sig.id)}" class="btn-copy-signal flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500 hover:text-slate-950 border border-emerald-500/35 text-emerald-300 transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copiar sinal</span>
+              </button>
+            </div>
+            <div class="text-[10px] text-slate-500 flex items-center justify-between">
+              <span>+18 • Jogue com responsabilidade</span>
+              <span>Faixa 1,45–1,65</span>
+            </div>
+          </div>
+
+          ${!unlocked ? `
+            <div class="absolute inset-0 bg-base/58 backdrop-blur-[2px] flex flex-col items-center justify-center p-5 text-center">
+              <div class="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-500/45 text-amber-400 flex items-center justify-center mb-3">
+                <i data-lucide="crown" class="w-5 h-5"></i>
+              </div>
+              <div class="text-sm font-extrabold text-white">Exclusivo do Plano VIP</div>
+              <p class="text-xs text-slate-300 mt-1 max-w-[240px]">${state.role === 'free' ? 'Seu 1 sinal gratuito do dia já está liberado. Faça upgrade para ver todos os demais.' : 'Desbloqueie todas as entradas 1,45–1,65 e os disparos no WhatsApp e Telegram.'}</p>
+              <button type="button" onclick="openAuthModal('vip')" class="mt-3.5 px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition shadow-lg">
+                Liberar com VIP (Demo)
+              </button>
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
+    function bindCopyButtons(scopeEl) {
+      scopeEl.querySelectorAll('.btn-copy-signal').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sig = signalsData.find(s => s.id === btn.dataset.copyId);
+          if (!sig) return;
+          copyText(buildSignalCopyText(sig), `Copiado: ${sig.match} (@${formatPt(sig.odd)})`);
+          const span = btn.querySelector('span');
+          if (span) {
+            const old = span.textContent;
+            span.textContent = 'Copiado!';
+            setTimeout(() => { span.textContent = old; }, 1600);
+          }
+        });
+      });
+    }
+
+    function renderOverview() {
+      const today = dailyClosings[0];
+      const todayTotal = today.greens + today.reds;
+      const todayRate = todayTotal > 0 ? (today.greens / todayTotal) * 100 : 0;
+      const unlockedCount = signalsData.filter(isSignalUnlocked).length;
+
+      document.getElementById('overviewKpis').innerHTML = `
+        <div class="bg-card border border-slate-800 rounded-2xl p-4">
+          <div class="text-[11px] font-semibold text-slate-400">Acerto Hoje (Demo)</div>
+          <div class="text-2xl font-extrabold text-emerald-400 mt-1">${formatPt(todayRate, 1)}%</div>
+          <div class="text-[11px] text-slate-400 mt-1">${today.greens} Greens • ${today.reds} Red</div>
+        </div>
+        <div class="bg-card border border-slate-800 rounded-2xl p-4">
+          <div class="text-[11px] font-semibold text-slate-400">Saldo Hoje (Gestão 1%)</div>
+          <div class="text-2xl font-extrabold ${today.balancePct >= 0 ? 'text-emerald-400' : 'text-red-400'} mt-1">${today.balancePct >= 0 ? '+' : ''}${formatPt(today.balancePct)}%</div>
+          <div class="text-[11px] text-slate-400 mt-1">${today.preCount} pré-jogo • ${today.liveCount} ao vivo</div>
+        </div>
+        <div class="bg-card border border-slate-800 rounded-2xl p-4">
+          <div class="text-[11px] font-semibold text-slate-400">Faixa de Odd Alvo</div>
+          <div class="text-2xl font-extrabold text-white mt-1">1,45–1,65</div>
+          <div class="text-[11px] text-amber-300 mt-1">Simples ou Dupla</div>
+        </div>
+        <div class="bg-card border border-slate-800 rounded-2xl p-4">
+          <div class="text-[11px] font-semibold text-slate-400">Liberados no Nível</div>
+          <div class="text-2xl font-extrabold text-amber-400 mt-1">${unlockedCount}/${signalsData.length}</div>
+          <div class="text-[11px] text-slate-400 mt-1">${state.role === 'vip' ? 'Plano VIP' : state.role === 'free' ? 'Grátis (1/dia)' : 'Visitante'}</div>
+        </div>
+      `;
+
+      const highlights = [signalsData.find(s => s.phase === 'Pré-jogo'), signalsData.find(s => s.phase === 'Ao vivo')].filter(Boolean);
+      const grid = document.getElementById('overviewSignalsGrid');
+      grid.innerHTML = highlights.map(renderSignalCardHTML).join('');
+      bindCopyButtons(grid);
+
+      document.getElementById('overviewBotSummary').innerHTML = `
+        <div class="flex items-center justify-between py-1.5 border-b border-slate-800/80"><span class="text-slate-400">Faixa de odd</span><span class="font-mono font-bold text-white">${formatPt(state.bot.minOdd)}–${formatPt(state.bot.maxOdd)}</span></div>
+        <div class="flex items-center justify-between py-1.5 border-b border-slate-800/80"><span class="text-slate-400">Gestão fixa</span><span class="font-bold text-emerald-400">1% da banca</span></div>
+        <div class="flex items-center justify-between py-1.5 border-b border-slate-800/80"><span class="text-slate-400">Teto pré-jogo/dia</span><span class="font-bold text-amber-300">${state.bot.preCap} enviados (máx. 3)</span></div>
+        <div class="flex items-center justify-between py-1.5"><span class="text-slate-400">Canais ativos</span><span class="font-semibold text-slate-200">${[state.bot.notifWhatsapp ? 'WhatsApp' : '', state.bot.notifTelegram ? 'Telegram' : ''].filter(Boolean).join(' + ') || 'Site'}</span></div>
+      `;
+
+      renderOverviewMiniChart();
+    }
+
+    function renderOverviewMiniChart() {
+      const ctx = document.getElementById('overviewMiniChart');
+      if (!ctx || typeof Chart === 'undefined') return;
+      const series = computeEquitySeries(historyData.filter(h => h.daysAgo <= 30));
+      if (overviewChartInstance) overviewChartInstance.destroy();
+      overviewChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: series.labels,
+          datasets: [{
+            label: '% da banca',
+            data: series.values,
+            borderColor: '#10B981',
+            backgroundColor: 'rgba(16, 185, 129, 0.14)',
+            borderWidth: 2.5,
+            fill: true,
+            tension: 0.32,
+            pointRadius: 2.5,
+            pointBackgroundColor: '#22C55E',
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0F172A',
+              borderColor: 'rgba(16,185,129,0.4)',
+              borderWidth: 1,
+              callbacks: { label: c => ` ${c.parsed.y >= 0 ? '+' : ''}${formatPt(c.parsed.y)}% da banca` }
+            }
+          },
+          scales: {
+            x: { grid: { color: 'rgba(148,163,184,0.06)' }, ticks: { color: '#94A3B8', font: { size: 10 }, maxTicksLimit: 8 } },
+            y: { grid: { color: 'rgba(148,163,184,0.08)' }, ticks: { color: '#94A3B8', font: { size: 10 }, callback: v => `${v}%` } }
+          }
+        }
+      });
+    }
+
+    function renderSignalsTab() {
+      document.querySelectorAll('.signal-sport-btn').forEach(btn => {
+        const active = btn.dataset.sport === state.signalFilters.sport;
+        btn.className = `signal-sport-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+          active ? (btn.dataset.sport === 'Basquete' ? 'bg-blue-500/20 text-blue-300 border border-blue-500/40' : 'bg-emerald-500 text-slate-950') : 'bg-surface text-slate-300 border border-slate-700/80 hover:text-white'
+        }`;
+      });
+      document.querySelectorAll('.signal-entry-btn').forEach(btn => {
+        const active = btn.dataset.entry === state.signalFilters.entry;
+        btn.className = `signal-entry-btn px-2.5 py-1 rounded-md text-xs font-semibold transition ${
+          active ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-surface text-slate-400 border border-slate-800 hover:text-white'
+        }`;
+      });
+      document.querySelectorAll('.signal-status-btn').forEach(btn => {
+        const active = btn.dataset.status === state.signalFilters.status;
+        btn.className = `signal-status-btn px-2.5 py-1 rounded-md text-xs font-semibold transition ${
+          active ? (btn.dataset.status === 'Red' ? 'bg-red-500/25 text-red-300 border border-red-500/45' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40') : 'bg-surface text-slate-400 border border-slate-800 hover:text-white'
+        }`;
+      });
+
+      const matchesFilter = s => {
+        const okSport = state.signalFilters.sport === 'all' || s.sport === state.signalFilters.sport;
+        const okStatus = state.signalFilters.status === 'all' || s.status === state.signalFilters.status;
+        const okMarket = state.signalFilters.market === 'all' || s.market === state.signalFilters.market;
+        const okEntry = state.signalFilters.entry === 'all' || s.entryType === state.signalFilters.entry;
+        return okSport && okStatus && okMarket && okEntry;
+      };
+
+      const preItems = signalsData.filter(s => s.phase === 'Pré-jogo' && matchesFilter(s));
+      const liveItems = signalsData.filter(s => s.phase === 'Ao vivo' && matchesFilter(s));
+      const sentPreCount = signalsData.filter(s => s.phase === 'Pré-jogo' && s.sentToChannels).length;
+
+      document.getElementById('preMatchDispatchBadge').textContent = `${sentPreCount}/${state.bot.preCap} enviados no WhatsApp & Telegram (teto máx. 3/dia)`;
+      document.getElementById('preMatchCount').textContent = String(preItems.length);
+      document.getElementById('liveSignalsCount').textContent = String(liveItems.length);
+
+      const preGrid = document.getElementById('preMatchGrid');
+      const liveGrid = document.getElementById('liveSignalsGrid');
+
+      preGrid.innerHTML = preItems.length ? preItems.map(renderSignalCardHTML).join('') : `<div class="md:col-span-2 bg-card border border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-400">Nenhum sinal pré-jogo para os filtros selecionados.</div>`;
+      liveGrid.innerHTML = liveItems.length ? liveItems.map(renderSignalCardHTML).join('') : `<div class="md:col-span-2 bg-card border border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-400">Nenhum sinal ao vivo para os filtros selecionados.</div>`;
+
+      bindCopyButtons(preGrid);
+      bindCopyButtons(liveGrid);
+    }
+
+    function renderDailyReportSection() {
+      const today = dailyClosings[0];
+      const total = today.greens + today.reds;
+      const pct = total > 0 ? (today.greens / total) * 100 : 0;
+
+      document.getElementById('dailyReportSummary').innerHTML = `
+        <div class="bg-surface border border-slate-800 rounded-xl p-3.5">
+          <div class="text-[10px] uppercase font-semibold text-slate-400">Enviados Hoje</div>
+          <div class="text-2xl font-extrabold text-white mt-1">${total}</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">${today.preCount} pré-jogo • ${today.liveCount} ao vivo</div>
+        </div>
+        <div class="bg-surface border border-emerald-500/30 rounded-xl p-3.5">
+          <div class="text-[10px] uppercase font-semibold text-emerald-400">Greens</div>
+          <div class="text-2xl font-extrabold text-emerald-400 mt-1">${today.greens}</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Faixa 1,45–1,65</div>
+        </div>
+        <div class="bg-surface border border-red-500/30 rounded-xl p-3.5">
+          <div class="text-[10px] uppercase font-semibold text-red-400">Reds</div>
+          <div class="text-2xl font-extrabold text-red-400 mt-1">${today.reds}</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Transparência total</div>
+        </div>
+        <div class="bg-surface border border-slate-800 rounded-xl p-3.5">
+          <div class="text-[10px] uppercase font-semibold text-slate-400">Taxa de Acerto</div>
+          <div class="text-2xl font-extrabold text-emerald-400 mt-1">${formatPt(pct, 1)}%</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Dia demonstrativo</div>
+        </div>
+        <div class="col-span-2 lg:col-span-1 bg-surface border ${today.balancePct >= 0 ? 'border-emerald-500/35' : 'border-red-500/35'} rounded-xl p-3.5">
+          <div class="text-[10px] uppercase font-semibold text-slate-400">Saldo (Gestão 1%)</div>
+          <div class="text-2xl font-extrabold ${today.balancePct >= 0 ? 'text-emerald-400' : 'text-red-400'} mt-1">${today.balancePct >= 0 ? '+' : ''}${formatPt(today.balancePct)}%</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">da banca total</div>
+        </div>
+      `;
+
+      document.getElementById('dailyClosingsList').innerHTML = dailyClosings.map(d => {
+        const tot = d.greens + d.reds;
+        const rate = tot > 0 ? (d.greens / tot) * 100 : 0;
+        const isPos = d.balancePct >= 0;
+        return `
+          <div class="bg-surface border ${isPos ? 'border-emerald-500/25' : 'border-red-500/35'} rounded-xl p-3 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-bold text-slate-200">${escapeHtml(d.date)}</span>
+              <span class="font-mono font-bold ${isPos ? 'text-emerald-400' : 'text-red-400'}">${isPos ? '+' : ''}${formatPt(d.balancePct)}%</span>
+            </div>
+            <div class="text-[11px] text-slate-400">
+              <span class="text-emerald-400 font-semibold">${d.greens}G</span> / <span class="text-red-400 font-semibold">${d.reds}R</span> • ${formatPt(rate, 0)}% acerto
+            </div>
+            <div class="text-[10px] text-slate-500">${d.preCount} pré-jogo + ${d.liveCount} ao vivo</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderHistoryTab() {
+      renderDailyReportSection();
+
+      document.querySelectorAll('.history-sport-btn').forEach(btn => {
+        btn.className = `history-sport-btn px-2.5 py-1.5 rounded-md text-xs font-semibold transition ${btn.dataset.hsport === state.historyFilters.sport ? 'bg-emerald-500 text-slate-950' : 'text-slate-400 hover:text-white'}`;
+      });
+      document.querySelectorAll('.history-period-btn').forEach(btn => {
+        btn.className = `history-period-btn px-2.5 py-1.5 rounded-md text-xs font-semibold transition ${btn.dataset.period === state.historyFilters.period ? 'bg-emerald-500/20 text-emerald-300' : 'text-slate-400 hover:text-white'}`;
+      });
+
+      const items = getFilteredHistory();
+      const st = computeHistoryStats(items);
+
+      document.getElementById('historyKpis').innerHTML = `
+        <div class="bg-card border border-slate-800 rounded-2xl p-4">
+          <div class="text-[11px] font-semibold text-slate-400">Taxa de Acerto</div>
+          <div class="text-2xl font-extrabold text-emerald-400 mt-1">${formatPt(st.winRate, 1)}%</div>
+          <div class="text-[11px] text-slate-400 mt-1">${st.total} entradas (1,45–1,65)</div>
+        </div>
+        <div class="bg-card border border-slate-800 rounded-2xl p-4">
+          <div class="text-[11px] font-semibold text-slate-400">ROI Médio</div>
+          <div class="text-2xl font-extrabold ${st.roi >= 0 ? 'text-emerald-400' : 'text-red-400'} mt-1">${st.roi >= 0 ? '+' : ''}${formatPt(st.roi, 1)}%</div>
+          <div class="text-[11px] text-slate-400 mt-1">Sobre o volume apostado</div>
+        </div>
+        <div class="bg-card border border-slate-800 rounded-2xl p-4">
+          <div class="text-[11px] font-semibold text-slate-400">Greens / Reds</div>
+          <div class="text-2xl font-extrabold text-white mt-1"><span class="text-emerald-400">${st.greens}</span> / <span class="text-red-400">${st.reds}</span></div>
+          <div class="text-[11px] text-slate-400 mt-1">Inclui dias negativos</div>
+        </div>
+        <div class="bg-card border border-slate-800 rounded-2xl p-4">
+          <div class="text-[11px] font-semibold text-slate-400">Saldo (% da banca)</div>
+          <div class="text-2xl font-extrabold ${st.profitPct >= 0 ? 'text-emerald-400' : 'text-red-400'} mt-1">${st.profitPct >= 0 ? '+' : ''}${formatPt(st.profitPct)}%</div>
+          <div class="text-[11px] text-slate-400 mt-1">Gestão fixa: 1%/sinal</div>
+        </div>
+      `;
+
+      const sportLabel = state.historyFilters.sport === 'all' ? 'Todos os esportes' : state.historyFilters.sport;
+      const periodLabel = state.historyFilters.period === '7d' ? 'Últimos 7 dias' : state.historyFilters.period === '30d' ? 'Últimos 30 dias' : 'Todo o período';
+      document.getElementById('historyChartSubtitle').textContent = `${sportLabel} • ${periodLabel} (gestão 1% • dados simulados)`;
+      document.getElementById('historyTableCount').textContent = `${items.length} registros`;
+
+      document.getElementById('historyTableBody').innerHTML = items.map(row => `
+        <tr class="hover:bg-surface/70 transition">
+          <td class="px-4 py-3 font-mono text-slate-400 whitespace-nowrap">${escapeHtml(row.date)}</td>
+          <td class="px-4 py-3 whitespace-nowrap">
+            <div class="flex items-center gap-1.5">
+              ${row.sport === 'Futebol'
+                ? '<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-semibold text-[10px]">Futebol</span>'
+                : '<span class="px-2 py-0.5 rounded bg-blue-500/15 text-blue-300 font-semibold text-[10px]">Basquete</span>'}
+              <span class="text-[10px] text-slate-400">${escapeHtml(row.phase)}</span>
+            </div>
+          </td>
+          <td class="px-4 py-3">
+            <div class="font-semibold text-white">${escapeHtml(row.match)}</div>
+            <div class="text-[10px] ${row.entryType === 'Dupla' ? 'text-amber-300' : 'text-slate-400'}">${escapeHtml(row.entryType)}</div>
+          </td>
+          <td class="px-4 py-3 text-slate-200">
+            <div>${escapeHtml(row.pick)}</div>
+            <div class="text-[10px] text-slate-400">${escapeHtml(row.market)}</div>
+          </td>
+          <td class="px-4 py-3 text-right font-mono font-semibold text-white">${formatPt(row.odd)}</td>
+          <td class="px-4 py-3 text-right font-mono text-emerald-300">1%</td>
+          <td class="px-4 py-3 text-center">
+            ${row.status === 'Green'
+              ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 text-[10px] font-bold">GREEN</span>'
+              : '<span class="px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-500/35 text-[10px] font-bold">RED</span>'}
+          </td>
+          <td class="px-4 py-3 text-right font-mono font-bold ${row.profitPct >= 0 ? 'text-emerald-400' : 'text-red-400'}">
+            ${row.profitPct >= 0 ? '+' : ''}${formatPt(row.profitPct)}%
+          </td>
+        </tr>
+      `).join('');
+
+      const ctx = document.getElementById('historyEvolutionChart');
+      if (!ctx || typeof Chart === 'undefined') return;
+      const series = computeEquitySeries(items);
+      if (historyChartInstance) historyChartInstance.destroy();
+      historyChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: series.labels,
+          datasets: [{
+            label: 'Lucro acumulado (% da banca)',
+            data: series.values,
+            borderColor: '#10B981',
+            backgroundColor: 'rgba(16, 185, 129, 0.16)',
+            borderWidth: 2.5,
+            fill: true,
+            tension: 0.3,
+            pointRadius: 3.5,
+            pointBackgroundColor: '#22C55E',
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0F172A',
+              borderColor: 'rgba(16, 185, 129, 0.45)',
+              borderWidth: 1,
+              callbacks: { label: c => ` ${c.parsed.y >= 0 ? '+' : ''}${formatPt(c.parsed.y)}% da banca` }
+            }
+          },
+          scales: {
+            x: { grid: { color: 'rgba(148,163,184,0.06)' }, ticks: { color: '#94A3B8', font: { size: 11 } } },
+            y: { grid: { color: 'rgba(148,163,184,0.08)' }, ticks: { color: '#94A3B8', font: { size: 11 }, callback: v => `${v}%` } }
+          }
+        }
+      });
+    }
+
+    function renderAutomationTab() {
+      document.getElementById('botMinOddVal').textContent = formatPt(state.bot.minOdd);
+      document.getElementById('botMaxOddVal').textContent = formatPt(state.bot.maxOdd);
+      document.getElementById('botPreCapVal').textContent = `${state.bot.preCap} / dia`;
+      document.getElementById('botMinConfVal').textContent = `${state.bot.minConf}%`;
+      document.getElementById('apiRangeText').textContent = `${formatPt(state.bot.minOdd)} – ${formatPt(state.bot.maxOdd)}`;
+      document.getElementById('apiPreCapText').textContent = `${state.bot.preCap} enviados (máx. 3)`;
+
+      document.querySelectorAll('.msg-preview-btn').forEach(btn => {
+        const active = btn.dataset.msg === state.msgPreview;
+        btn.className = `msg-preview-btn px-2.5 py-1.5 rounded-md text-[11px] font-semibold transition ${
+          active ? 'bg-emerald-500 text-slate-950' : 'text-slate-400 hover:text-white'
+        }`;
+      });
+      const tpl = getMessageTemplates(state.msgPreview);
+      document.getElementById('waPreviewBody').textContent = tpl.wa;
+      document.getElementById('tgPreviewBody').textContent = tpl.tg;
+
+      document.getElementById('botActivityLog').innerHTML = botLogs.map(log => {
+        const color = log.type === 'signal' ? 'text-emerald-400' : log.type === 'skip' ? 'text-amber-300' : 'text-slate-300';
+        return `<div class="flex gap-2 p-2 rounded-lg bg-surface/80 border border-slate-800/80"><span class="text-slate-500 shrink-0">${escapeHtml(log.time)}</span><span class="${color}">${escapeHtml(log.msg)}</span></div>`;
+      }).join('');
+    }
+
+    function renderPlansTab() {
+      document.querySelectorAll('.billing-btn').forEach(btn => {
+        btn.className = `billing-btn px-3 py-1.5 rounded-md text-xs font-semibold transition ${btn.dataset.billing === state.billing ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-white'}`;
+      });
+      const vipPrice = state.billing === 'quarterly' ? 'R$ 26,39' : 'R$ 32,99';
+      const vipSub = state.billing === 'quarterly' ? '/mês (R$ 79,17/trimestre — simulado)' : '/mês (simulado)';
+      document.getElementById('modalVipPrice').textContent = `${vipPrice}/mês`;
+
+      document.getElementById('dashboardPlansGrid').innerHTML = `
+        <div class="bg-card border ${state.role === 'free' ? 'border-emerald-500/60' : 'border-slate-800'} rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-white">Plano Grátis</h3>
+              ${state.role === 'free' ? '<span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">Ativo</span>' : ''}
+            </div>
+            <div class="mt-4 flex items-baseline gap-1"><span class="text-3xl font-extrabold text-white">R$ 0</span><span class="text-xs text-slate-400">/mês</span></div>
+            <ul class="mt-5 space-y-2.5 text-xs text-slate-300">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> <strong>1 sinal liberado/dia</strong> (faixa 1,45–1,65)</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Relatório Diário de Fechamento transparente</li>
+              <li class="flex items-center gap-2 text-slate-500"><i data-lucide="lock" class="w-4 h-4"></i> Demais alertas e envios WhatsApp/Telegram VIP</li>
+            </ul>
+          </div>
+          <button type="button" onclick="setRole('free')" class="mt-6 w-full py-2.5 rounded-xl text-xs font-bold border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10 transition">
+            ${state.role === 'free' ? 'Visualizando Plano Grátis (1/dia)' : 'Alternar para Plano Grátis'}
+          </button>
+        </div>
+
+        <div class="bg-card border-2 ${state.role === 'vip' ? 'border-amber-400' : 'border-amber-500/50'} rounded-2xl p-6 shadow-goldGlow flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-white flex items-center gap-1.5"><i data-lucide="crown" class="w-5 h-5 text-amber-400"></i> Plano VIP</h3>
+              ${state.role === 'vip' ? '<span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300">Ativo</span>' : '<span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950">Completo</span>'}
+            </div>
+            <div class="mt-4 flex items-baseline gap-1"><span class="text-3xl font-extrabold text-amber-400">${vipPrice}</span><span class="text-xs text-slate-400">${vipSub}</span></div>
+            <ul class="mt-5 space-y-2.5 text-xs text-slate-200">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> 2 pré-jogo/dia (máx. 3/dia) das 10 principais ligas</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Ao vivo (1º e 2ºT): gols, cartões e escanteios (5–8/dia)</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Envios automáticos WhatsApp + Telegram + Relatório Diário</li>
+            </ul>
+          </div>
+          <button type="button" onclick="${state.role === 'vip' ? "showToast('Você já está simulando o Plano VIP.', 'vip')" : "openAuthModal('vip')"}" class="mt-6 w-full py-2.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
+            ${state.role === 'vip' ? 'Plano VIP ativo (Demo)' : 'Simular Upgrade VIP'}
+          </button>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      renderTopControls();
+      if (state.view === 'app') {
+        renderSidebarAndBanner();
+        if (state.tab === 'overview') renderOverview();
+        if (state.tab === 'signals') renderSignalsTab();
+        if (state.tab === 'history') renderHistoryTab();
+        if (state.tab === 'automation') renderAutomationTab();
+        if (state.tab === 'plans') renderPlansTab();
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==================== ACTIONS ====================
+    function setRole(newRole, switchToApp = false) {
+      state.role = newRole;
+      if (switchToApp) state.view = 'app';
+      const labels = {
+        visitor: 'Modo Visitante (Teste): 2 sinais de exemplo liberados.',
+        free: 'Plano Grátis ativado: 1 sinal/dia liberado (faixa 1,45–1,65).',
+        vip: 'Plano VIP ativado: todos os sinais e envios WhatsApp/Telegram liberados!',
+      };
+      showToast(labels[newRole], newRole === 'vip' ? 'vip' : newRole === 'free' ? 'success' : 'info');
+      renderAll();
+    }
+
+    function setView(viewName, tabName) {
+      state.view = viewName;
+      if (tabName) state.tab = tabName;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function simulateIncomingSignal() {
+      const template = simulatedIncomingPool[state.simCounter % simulatedIncomingPool.length];
+      state.simCounter += 1;
+      const newId = `sig-sim-${Date.now()}`;
+      const newSig = { ...template, id: newId, demoVisibleForVisitor: true };
+      // Add after pre-match items or at top of ao vivo
+      const firstLiveIdx = signalsData.findIndex(s => s.phase === 'Ao vivo');
+      if (firstLiveIdx >= 0) signalsData.splice(firstLiveIdx, 0, newSig);
+      else signalsData.unshift(newSig);
+
+      state.newArrivalIds.add(newId);
+      setTimeout(() => state.newArrivalIds.delete(newId), 3000);
+
+      const nowStr = new Date().toTimeString().slice(0, 8);
+      botLogs.unshift({
+        time: nowStr,
+        msg: `Novo alerta WPP/TG: ${newSig.match} (${newSig.pick} @${formatPt(newSig.odd)} • 1%)`,
+        type: 'signal'
+      });
+      if (botLogs.length > 6) botLogs.pop();
+
+      showToast(`Novo sinal Ao Vivo (${newSig.market}): ${newSig.match} @${formatPt(newSig.odd)} • 1% da banca`, 'info');
+      renderAll();
+    }
+
+    function openAuthModal(defaultTab = 'login') {
+      document.getElementById('authModal').classList.remove('hidden');
+      switchModalTab(defaultTab);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+    }
+
+    function switchModalTab(tab) {
+      document.querySelectorAll('.modal-tab-btn').forEach(btn => {
+        const active = btn.dataset.mtab === tab;
+        btn.className = `modal-tab-btn py-2 rounded-lg transition flex items-center justify-center gap-1 ${
+          active ? (tab === 'vip' ? 'bg-amber-500 text-slate-950' : 'bg-emerald-500 text-slate-950') : 'text-slate-400 hover:text-white'
+        }`;
+      });
+      document.getElementById('formLogin').classList.toggle('hidden', tab !== 'login');
+      document.getElementById('formFree').classList.toggle('hidden', tab !== 'free');
+      document.getElementById('formVip').classList.toggle('hidden', tab !== 'vip');
+    }
+
+    // ==================== EVENT BINDINGS ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.role-btn').forEach(btn => btn.addEventListener('click', () => setRole(btn.dataset.role, false)));
+
+      document.getElementById('btnLogoHome').addEventListener('click', () => setView('landing'));
+      document.getElementById('navViewLanding').addEventListener('click', () => setView('landing'));
+      document.getElementById('navViewApp').addEventListener('click', () => setView('app'));
+      document.getElementById('btnOpenAuthModal').addEventListener('click', () => openAuthModal(state.role === 'free' ? 'vip' : 'login'));
+
+      const mobileDrawer = document.getElementById('mobileMenuDrawer');
+      document.getElementById('btnMobileMenu').addEventListener('click', () => mobileDrawer.classList.toggle('hidden'));
+      document.getElementById('mobileNavLanding').addEventListener('click', () => { mobileDrawer.classList.add('hidden'); setView('landing'); });
+      document.getElementById('mobileNavApp').addEventListener('click', () => { mobileDrawer.classList.add('hidden'); setView('app'); });
+
+      document.getElementById('btnHeroTryNow').addEventListener('click', () => { setRole('visitor', true); state.tab = 'signals'; renderAll(); });
+      document.getElementById('btnHeroGoLive').addEventListener('click', () => setView('app', 'signals'));
+      document.getElementById('btnLandingOpenDemo').addEventListener('click', () => setView('app', 'signals'));
+      document.getElementById('btnCopyHeroPreview').addEventListener('click', () => copyText(buildSignalCopyText(signalsData[0]), 'Dupla combinada copiada!'));
+      document.querySelectorAll('[data-select-plan]').forEach(btn => btn.addEventListener('click', () => setRole(btn.dataset.selectPlan, true)));
+
+      document.querySelectorAll('.app-tab-btn').forEach(btn => btn.addEventListener('click', () => { state.tab = btn.dataset.tab; renderAll(); }));
+
+      document.getElementById('btnGoToSignalsTab').addEventListener('click', () => { state.tab = 'signals'; renderAll(); });
+      document.getElementById('btnGoToHistoryTab').addEventListener('click', () => { state.tab = 'history'; renderAll(); });
+      document.getElementById('btnGoToAutomationTab').addEventListener('click', () => { state.tab = 'automation'; renderAll(); });
+
+      document.getElementById('btnSimulateSignalOverview').addEventListener('click', simulateIncomingSignal);
+      document.getElementById('btnSimulateSignalFeed').addEventListener('click', simulateIncomingSignal);
+
+      // Signal filters
+      document.querySelectorAll('.signal-sport-btn').forEach(btn => btn.addEventListener('click', () => { state.signalFilters.sport = btn.dataset.sport; renderSignalsTab(); if (window.lucide) lucide.createIcons(); }));
+      document.querySelectorAll('.signal-entry-btn').forEach(btn => btn.addEventListener('click', () => { state.signalFilters.entry = btn.dataset.entry; renderSignalsTab(); if (window.lucide) lucide.createIcons(); }));
+      document.querySelectorAll('.signal-status-btn').forEach(btn => btn.addEventListener('click', () => { state.signalFilters.status = btn.dataset.status; renderSignalsTab(); if (window.lucide) lucide.createIcons(); }));
+      document.getElementById('signalMarketSelect').addEventListener('change', e => { state.signalFilters.market = e.target.value; renderSignalsTab(); if (window.lucide) lucide.createIcons(); });
+
+      // Daily report copy
+      document.getElementById('btnCopyDailyReport').addEventListener('click', () => {
+        copyText(buildDailyReportText(), 'Relatório Diário copiado para WhatsApp/Telegram!');
+        const span = document.querySelector('#btnCopyDailyReport span');
+        if (span) {
+          const old = span.textContent;
+          span.textContent = 'Relatório Copiado!';
+          setTimeout(() => { span.textContent = old; }, 1800);
+        }
+      });
+
+      // History filters
+      document.querySelectorAll('.history-sport-btn').forEach(btn => btn.addEventListener('click', () => { state.historyFilters.sport = btn.dataset.hsport; renderHistoryTab(); }));
+      document.querySelectorAll('.history-period-btn').forEach(btn => btn.addEventListener('click', () => { state.historyFilters.period = btn.dataset.period; renderHistoryTab(); }));
+
+      // Automation message previews
+      document.querySelectorAll('.msg-preview-btn').forEach(btn => btn.addEventListener('click', () => { state.msgPreview = btn.dataset.msg; renderAutomationTab(); }));
+      document.getElementById('btnCopyWaPreview').addEventListener('click', () => copyText(getMessageTemplates(state.msgPreview).wa, 'Mensagem do WhatsApp copiada!'));
+      document.getElementById('btnCopyTgPreview').addEventListener('click', () => copyText(getMessageTemplates(state.msgPreview).tg, 'Mensagem do Telegram copiada!'));
+
+      // Automation controls
+      document.getElementById('botMinOdd').addEventListener('input', e => {
+        state.bot.minOdd = parseFloat(e.target.value);
+        if (state.bot.minOdd > state.bot.maxOdd) { state.bot.maxOdd = state.bot.minOdd; document.getElementById('botMaxOdd').value = String(state.bot.maxOdd); }
+        renderAutomationTab();
+      });
+      document.getElementById('botMaxOdd').addEventListener('input', e => {
+        state.bot.maxOdd = parseFloat(e.target.value);
+        if (state.bot.maxOdd < state.bot.minOdd) { state.bot.minOdd = state.bot.maxOdd; document.getElementById('botMinOdd').value = String(state.bot.minOdd); }
+        renderAutomationTab();
+      });
+      document.getElementById('botPreCap').addEventListener('input', e => {
+        state.bot.preCap = parseInt(e.target.value, 10);
+        renderAutomationTab();
+      });
+      document.getElementById('botMinConf').addEventListener('input', e => {
+        state.bot.minConf = parseInt(e.target.value, 10);
+        renderAutomationTab();
+      });
+      document.getElementById('toggleBotFootball').addEventListener('change', e => { state.bot.football = e.target.checked; renderAutomationTab(); });
+      document.getElementById('toggleBotBasketball').addEventListener('change', e => { state.bot.basketball = e.target.checked; renderAutomationTab(); });
+      document.getElementById('toggleAllowDouble').addEventListener('change', e => { state.bot.allowDouble = e.target.checked; showToast(`Duplas combinadas ${e.target.checked ? 'permitidas' : 'desativadas'} (simulado).`, 'info'); });
+      document.getElementById('notifWhatsapp').addEventListener('change', e => { state.bot.notifWhatsapp = e.target.checked; showToast(`WhatsApp ${e.target.checked ? 'ativado' : 'desativado'} (simulado).`, 'info'); });
+      document.getElementById('notifTelegram').addEventListener('change', e => { state.bot.notifTelegram = e.target.checked; showToast(`Telegram ${e.target.checked ? 'ativado' : 'desativado'} (simulado).`, 'info'); });
+      document.getElementById('notifDailyReport').addEventListener('change', e => { state.bot.notifDailyReport = e.target.checked; showToast(`Relatório diário automático ${e.target.checked ? 'ativado' : 'desativado'} (simulado).`, 'info'); });
+
+      document.getElementById('btnSaveBotSettings').addEventListener('click', () => showToast('Regras da automação salvas nesta sessão (demo).', 'success'));
+      document.getElementById('btnTestBotConnection').addEventListener('click', () => {
+        const latency = (0.9 + Math.random() * 0.5).toFixed(1).replace('.', ',');
+        document.getElementById('apiLatencyText').textContent = `${latency}s`;
+        const nowStr = new Date().toTimeString().slice(0, 8);
+        botLogs.unshift({ time: nowStr, msg: `Teste OK • WhatsApp + Telegram • Latência ${latency}s`, type: 'ok' });
+        if (botLogs.length > 6) botLogs.pop();
+        renderAutomationTab();
+        showToast(`Conexão simulada validada (${latency}s).`, 'success');
+      });
+
+      document.querySelectorAll('.billing-btn').forEach(btn => btn.addEventListener('click', () => { state.billing = btn.dataset.billing; renderPlansTab(); if (window.lucide) lucide.createIcons(); }));
+
+      // Modal
+      document.getElementById('btnCloseAuthModal').addEventListener('click', closeAuthModal);
+      document.getElementById('authModal').addEventListener('click', e => { if (e.target.id === 'authModal') closeAuthModal(); });
+      document.querySelectorAll('.modal-tab-btn').forEach(btn => btn.addEventListener('click', () => switchModalTab(btn.dataset.mtab)));
+
+      document.getElementById('formLogin').addEventListener('submit', e => { e.preventDefault(); closeAuthModal(); setRole('free', true); });
+      document.getElementById('formFree').addEventListener('submit', e => { e.preventDefault(); closeAuthModal(); setRole('free', true); });
+      document.getElementById('formVip').addEventListener('submit', e => { e.preventDefault(); closeAuthModal(); setRole('vip', true); });
+
+      renderAll();
+    });
+  </script>
+
+<script id="gm-json" type="application/json">{"schema_version": 2, "updated_at": null, "cards": [], "provider": "API-Football"}</script>
+<script>
+(function(){
+ "use strict";
+ const production=true;
+ const url="https://raw.githubusercontent.com/maurobattista/Greensinalpro-bot/main/destaques.json";
+ let data=JSON.parse(document.getElementById("gm-json").textContent),selected="next",loaded=false;
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const dt=(v,o)=>new Intl.DateTimeFormat("pt-BR",{timeZone:"America/New_York",...o}).format(new Date(v));
+ function day(v) {const a=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(v));return ["year","month","day"].map(k=>a.find(x=>x.type===k).value).join("-");}
+ function tomorrow(now){let [y,m,d]=day(now).split("-").map(Number);return new Date(Date.UTC(y,m-1,d+1)).toISOString().slice(0,10);}
+ const allowedLogo=v=>typeof v==="string" && (/^https:\/\/(?:persistent\.oaistatic\.com\/sonic\/logos\/soccer\/|media\.api-sports\.io\/football\/teams\/)/.test(v)||/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(v));
+ const allowedSource=v=>typeof v==="string" && /^https:\/\/(?:www\.premierleague\.com|www\.fcbarcelona\.com|www\.api-football\.com|www\.sportytrader\.com)\//.test(v);
+ function crest(t){return '<div class="gm-team"><div class="gm-crest">'+(allowedLogo(t.logo)?'<img alt="Escudo '+esc(t.name)+'" src="'+esc(t.logo)+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>'+esc(t.alias)+'</span>':'<span>'+esc(t.alias)+'</span>')+'</div><div class="gm-name">'+esc(t.name)+'</div></div>';}
+ function eligible(c,now){return c?.status==="scheduled"&&Number.isFinite(+new Date(c.scheduled))&&new Date(c.scheduled)>now&&c.home&&c.away;}
+ function q(label,obj,stale){const priceTime=obj?.provider_update_at?new Date(obj.provider_update_at):null; if(production&&(!priceTime||!Number.isFinite(+priceTime)||(new Date()-priceTime)>12*3600000))stale=true;const n=obj?.value,valid=typeof n==="number"&&Number.isFinite(n)&&n>1&&!stale;return '<div class="gm-quote" title="'+esc(valid&&obj.count?obj.count+' casas consultadas':'Cotação de referência')+'"><span>'+esc(label)+'</span><strong>'+ (valid?n.toFixed(2).replace(".",","):"—")+'</strong></div>';}
+ function render(now=new Date()){
+   const grid=document.getElementById("gm-grid"),meta=document.getElementById("gm-meta");
+   const u=new Date(data?.updated_at),validTime=!!data?.updated_at&&Number.isFinite(+u),old=!validTime||(now-u)>12*3600000;
+   const fixtureOld=production&&(!validTime||(now-u)>36*3600000);
+   meta.innerHTML='<b>'+(!production?"Prévia visual · consulta manual":!loaded?"Aguardando atualização":old?"Cotações desatualizadas":data?.coverage==="partial"?"Cobertura parcial":"Mercado consultado")+'</b>'+(validTime?'Consulta: '+esc(dt(u,{dateStyle:"short",timeStyle:"short"}))+' ET':'Nenhuma consulta confirmada');
+   let cards=(data?.cards||[]).filter(c=>eligible(c,now));
+   if(fixtureOld)cards=[];
+   if(selected==="today")cards=cards.filter(c=>day(c.scheduled)===day(now));
+   if(selected==="tomorrow")cards=cards.filter(c=>day(c.scheduled)===tomorrow(now));
+   cards.sort((a,b)=>new Date(a.scheduled)-new Date(b.scheduled));
+   cards=cards.slice(0,3);
+   document.querySelectorAll("#gsp-market .gm-tab").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===selected)));
+   if(!cards.length){grid.innerHTML='<div class="gm-empty">Nenhum jogo em destaque confirmado '+(selected==="today"?"para hoje":selected==="tomorrow"?"para amanhã":"nos próximos dias")+'. Sem dados, sem números inventados.</div>';return;}
+   grid.innerHTML=cards.map(c=>{
+      const ct=new Date(c.odds_consulted_at||data.updated_at),stale=old||!Number.isFinite(+ct)||(now-ct)>12*3600000;
+      const odds=c.odds||{};
+      return '<article class="gm-card '+(/cl[aá]ssico/i.test(c.badge||'')?"derby":"")+'"><div class="gm-top"><span class="gm-badge">'+esc(c.badge||"DESTAQUE")+'</span><span class="gm-league">'+esc(c.league)+'</span></div><div class="gm-match">'+crest(c.home)+'<div class="gm-vs">×</div>'+crest(c.away)+'</div><div class="gm-kick"><span>'+esc(dt(c.scheduled,{weekday:"short",day:"2-digit",month:"2-digit"}))+' · ET<strong>'+esc(dt(c.scheduled,{hour:"2-digit",minute:"2-digit",hour12:false}))+'</strong></span><span>'+esc(c.venue||"")+'</span></div><div class="gm-market-title">Resultado da partida • 1X2</div><div class="gm-three">'+q("Casa (1)",odds.home,stale)+q("Empate (X)",odds.draw,stale)+q("Fora (2)",odds.away,stale)+'</div><div class="gm-two">'+q("Ambas marcam · Sim",odds.btts,stale)+q("Mais de 2,5 gols",odds.over25,stale)+'</div><div class="gm-foot">'+(stale?"Cotações indisponíveis ou desatualizadas.":"Maior odd publicada na amostra; não é uma previsão.")+'<br>'+esc(c.odds_provider||data.provider||"")+(allowedSource(c.odds_url)?' · <a target="_blank" rel="noopener noreferrer" href="'+esc(c.odds_url)+'">Fonte de odds</a>':'')+(allowedSource(c.source_url)?' · <a target="_blank" rel="noopener noreferrer" href="'+esc(c.source_url)+'">Agenda</a>':'')+'</div></article>';
+   }).join("");
+ }
+ document.querySelectorAll("#gsp-market .gm-tab").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.filter;render();}));
+ async function refresh(){
+    if(!production)return;
+    try{const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw new Error("feed");const next=await r.json();
+       if(next.schema_version!==2||!Array.isArray(next.cards)||!Number.isFinite(+new Date(next.updated_at)))throw new Error("schema");
+       data=next;loaded=true;
+       if(!window.gmInitialFilter){const now=new Date();const f=data.cards.filter(x=>eligible(x,now));selected=f.some(x=>day(x.scheduled)===day(now))?"today":f.some(x=>day(x.scheduled)===tomorrow(now))?"tomorrow":"next";window.gmInitialFilter=true;}
+    }catch(e){/* no fallback to fictitious odds */}
+    render();
+ }
+ if(production){render();refresh();setInterval(refresh,15*60*1000);}else{render();setInterval(render,60000);}
+ window.gmRender=render; // local testing
+})();
+</script>
+
+</body>
+</html>
