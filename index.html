@@ -215,7 +215,11 @@ a{color:inherit}button{font:inherit}
  const allowedSource=v=>typeof v==="string" && /^https:\/\/(?:www\.premierleague\.com|www\.fcbarcelona\.com|www\.api-football\.com|www\.sportytrader\.com)\//.test(v);
  function crest(t){return '<div class="gm-team"><div class="gm-crest">'+(allowedLogo(t.logo)?'<img alt="Escudo '+esc(t.name)+'" src="'+esc(t.logo)+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>'+esc(t.alias)+'</span>':'<span>'+esc(t.alias)+'</span>')+'</div><div class="gm-name">'+esc(t.name)+'</div></div>';}
  function eligible(c,now){return c?.status==="scheduled"&&Number.isFinite(+new Date(c.scheduled))&&new Date(c.scheduled)>now&&c.home&&c.away;}
- function q(label,obj,stale){const priceTime=obj?.provider_update_at?new Date(obj.provider_update_at):null; if(production&&(!priceTime||!Number.isFinite(+priceTime)||(new Date()-priceTime)>12*3600000))stale=true;const n=obj?.value,valid=typeof n==="number"&&Number.isFinite(n)&&n>1&&!stale;return '<div class="gm-quote" title="'+esc(valid&&obj.count?obj.count+' casas consultadas':'Cotação de referência')+'"><span>'+esc(label)+'</span><strong>'+ (valid?n.toFixed(2).replace(".",","):"—")+'</strong></div>';}
+ const marketKeys=["home","draw","away","btts","over25"];
+ const fresh=(s,now)=>typeof s==="string"&&Number.isFinite(+new Date(s))&&(now-new Date(s))>=-120000&&(now-new Date(s))<=12*3600000;
+ function verifiedPrice(o,now){return typeof o?.value==="number"&&Number.isFinite(o.value)&&o.value>1&&Number.isInteger(o.count)&&o.count>0&&fresh(o.provider_update_at,now);}
+ function completeMarket(c,now){return eligible(c,now)&&fresh(data?.updated_at,now)&&fresh(c.odds_consulted_at,now)&&marketKeys.every(k=>verifiedPrice(c.odds?.[k],now));}
+ function q(label,obj,now){const valid=verifiedPrice(obj,now);return '<div class="gm-quote" title="'+esc(valid?obj.count+' casas consultadas · '+dt(obj.provider_update_at,{dateStyle:"short",timeStyle:"short"})+' ET':'Cotação indisponível')+'"><span>'+esc(label)+'</span><strong>'+(valid?obj.value.toFixed(2).replace(".",","):"—")+'</strong></div>';}
  // Contexto pré-jogo: informações verificadas manualmente para os dois primeiros jogos.
  // O registro é datado e só é associado ao ID e início exatos.
  const detailSnapshots={
@@ -321,18 +325,18 @@ a{color:inherit}button{font:inherit}
    const u=new Date(data?.updated_at),validTime=!!data?.updated_at&&Number.isFinite(+u),old=!validTime||(now-u)>12*3600000;
    const fixtureOld=production&&(!validTime||(now-u)>36*3600000);
    meta.innerHTML='<b>'+(!production?"Prévia visual · consulta manual":!loaded?"Aguardando atualização":old?"Cotações desatualizadas":data?.coverage==="partial"?"Cobertura parcial":"Mercado consultado")+'</b>'+(validTime?'Consulta: '+esc(dt(u,{dateStyle:"short",timeStyle:"short"}))+' ET':'Nenhuma consulta confirmada');
-   let cards=(data?.cards||[]).filter(c=>eligible(c,now));
+   let cards=(data?.cards||[]).filter(c=>completeMarket(c,now));
    if(fixtureOld)cards=[];
    if(selected==="today")cards=cards.filter(c=>day(c.scheduled)===day(now));
    if(selected==="tomorrow")cards=cards.filter(c=>day(c.scheduled)===tomorrow(now));
    cards.sort((a,b)=>new Date(a.scheduled)-new Date(b.scheduled));
    cards=cards.slice(0,3);
    document.querySelectorAll("#gsp-market .gm-tab").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===selected)));
-   if(!cards.length){grid.innerHTML='<div class="gm-empty">Nenhum jogo em destaque confirmado '+(selected==="today"?"para hoje":selected==="tomorrow"?"para amanhã":"nos próximos dias")+'. Sem dados, sem números inventados.</div>';return;}
+   if(!cards.length){grid.innerHTML='<div class="gm-empty">Nenhum destaque com as cinco cotações atuais confirmadas '+(selected==="today"?"para hoje":selected==="tomorrow"?"para amanhã":"nos próximos dias")+'. Aguardando nova consulta ao fornecedor. Os jogos sem cotações completas não aparecem nesta vitrine.</div>';return;}
    grid.innerHTML=cards.map(c=>{
-      const ct=new Date(c.odds_consulted_at||data.updated_at),stale=old||!Number.isFinite(+ct)||(now-ct)>12*3600000;
+      const oldest=new Date(Math.min(...marketKeys.map(k=>+new Date(c.odds[k].provider_update_at))));
       const odds=c.odds||{};
-      return '<article class="gm-card '+(/cl[aá]ssico/i.test(c.badge||'')?"derby":"")+'" data-gm-id="'+esc(c.id)+'"><div class="gm-top"><span class="gm-badge">'+esc(c.badge||"DESTAQUE")+'</span><span class="gm-league">'+esc(c.league)+'</span></div><div class="gm-match">'+crest(c.home)+'<div class="gm-vs">×</div>'+crest(c.away)+'</div><div class="gm-kick"><span>'+esc(dt(c.scheduled,{weekday:"short",day:"2-digit",month:"2-digit"}))+' · ET<strong>'+esc(dt(c.scheduled,{hour:"2-digit",minute:"2-digit",hour12:false}))+'</strong></span><span>'+esc(c.venue||"")+'</span></div><div class="gm-market-title">Resultado da partida • 1X2</div><div class="gm-three">'+q("Casa (1)",odds.home,stale)+q("Empate (X)",odds.draw,stale)+q("Fora (2)",odds.away,stale)+'</div><div class="gm-two">'+q("Ambas marcam · Sim",odds.btts,stale)+q("Mais de 2,5 gols",odds.over25,stale)+'</div><div class="gm-foot">'+(stale?"Cotações indisponíveis ou desatualizadas.":"Maior odd publicada na amostra; não é uma previsão.")+'<br>'+esc(c.odds_provider||data.provider||"")+(allowedSource(c.odds_url)?' · <a target="_blank" rel="noopener noreferrer" href="'+esc(c.odds_url)+'">Fonte de odds</a>':'')+(allowedSource(c.source_url)?' · <a target="_blank" rel="noopener noreferrer" href="'+esc(c.source_url)+'">Agenda</a>':'')+'</div><button type="button" class="gm-detail-btn" aria-haspopup="dialog">Ver detalhes da partida <span aria-hidden="true">→</span></button></article>';
+      return '<article class="gm-card '+(/cl[aá]ssico/i.test(c.badge||'')?"derby":"")+'" data-gm-id="'+esc(c.id)+'"><div class="gm-top"><span class="gm-badge">'+esc(c.badge||"DESTAQUE")+'</span><span class="gm-league">'+esc(c.league)+'</span></div><div class="gm-match">'+crest(c.home)+'<div class="gm-vs">×</div>'+crest(c.away)+'</div><div class="gm-kick"><span>'+esc(dt(c.scheduled,{weekday:"short",day:"2-digit",month:"2-digit"}))+' · ET<strong>'+esc(dt(c.scheduled,{hour:"2-digit",minute:"2-digit",hour12:false}))+'</strong></span><span>'+esc(c.venue||"")+'</span></div><div class="gm-market-title">Resultado da partida • 1X2</div><div class="gm-three">'+q("Casa (1)",odds.home,now)+q("Empate (X)",odds.draw,now)+q("Fora (2)",odds.away,now)+'</div><div class="gm-two">'+q("Ambas marcam · Sim",odds.btts,now)+q("Mais de 2,5 gols",odds.over25,now)+'</div><div class="gm-foot">'+("Maior odd publicada na amostra; não é uma previsão.<br>Cotação mais antiga: "+esc(dt(oldest,{dateStyle:"short",timeStyle:"short"}))+" ET")+'<br>'+esc(c.odds_provider||data.provider||"")+(allowedSource(c.odds_url)?' · <a target="_blank" rel="noopener noreferrer" href="'+esc(c.odds_url)+'">Fonte de odds</a>':'')+(allowedSource(c.source_url)?' · <a target="_blank" rel="noopener noreferrer" href="'+esc(c.source_url)+'">Agenda</a>':'')+'</div><button type="button" class="gm-detail-btn" aria-haspopup="dialog">Ver detalhes da partida <span aria-hidden="true">→</span></button></article>';
    }).join("");
  }
  document.querySelectorAll("#gsp-market .gm-tab").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.filter;render();}));
@@ -341,11 +345,11 @@ a{color:inherit}button{font:inherit}
     try{const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw new Error("feed");const next=await r.json();
        if(next.schema_version!==2||!Array.isArray(next.cards)||!Number.isFinite(+new Date(next.updated_at)))throw new Error("schema");
        data=next;loaded=true;
-       if(!window.gmInitialFilter){const now=new Date();const f=data.cards.filter(x=>eligible(x,now));selected=f.some(x=>day(x.scheduled)===day(now))?"today":f.some(x=>day(x.scheduled)===tomorrow(now))?"tomorrow":"next";window.gmInitialFilter=true;}
+       if(!window.gmInitialFilter){const now=new Date();const f=data.cards.filter(x=>completeMarket(x,now));selected=f.some(x=>day(x.scheduled)===day(now))?"today":f.some(x=>day(x.scheduled)===tomorrow(now))?"tomorrow":"next";window.gmInitialFilter=true;}
     }catch(e){/* no fallback to fictitious odds */}
     render();
  }
- if(production){render();refresh();setInterval(refresh,15*60*1000);}else{render();setInterval(render,60000);}
+ if(production){render();refresh();setInterval(refresh,15*60*1000);setInterval(render,60000);}else{render();setInterval(render,60000);}
  window.gmRender=render; // local testing
  window.gmDetailsHTML=detailsHTML; // local testing
 })();
