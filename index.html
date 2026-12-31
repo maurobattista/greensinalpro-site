@@ -171,6 +171,56 @@
 @media(max-width:950px){#gsp-market .gm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){#gsp-market{padding:26px 15px}#gsp-market .gm-grid{grid-template-columns:1fr}#gsp-market h1{letter-spacing:-1px}#gsp-market .gm-meta{text-align:left}#gsp-market .gm-card{padding:15px}}
 </style>
+<style>
+#gsp-market .gm-card[data-gm-id]{cursor:pointer;transition:border-color .15s,box-shadow .15s}
+#gsp-market .gm-card[data-gm-id]:hover{border-color:#69d7b3;box-shadow:0 12px 30px #0006}
+#gsp-market .gm-detail-btn{margin-top:12px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#183e37;border:1px solid #398772;color:#d0f9eb;font-weight:800;font-size:13px;padding:11px 14px;border-radius:9px;cursor:pointer;text-align:left}
+#gsp-market .gm-detail-btn:hover,#gsp-market .gm-detail-btn:focus-visible{background:#21594a;outline:2px solid #6de8bc;outline-offset:2px}
+#gm-details{position:fixed;inset:0;margin:auto;padding:0;width:min(850px,calc(100vw - 28px));max-height:calc(100dvh - 36px);overflow-y:auto;overscroll-behavior:contain;border:1px solid #435b6c;border-radius:20px;background:#0d1925;color:#edf5fa;box-shadow:0 24px 100px #000b;font:14px Inter,system-ui,sans-serif;z-index:10000}
+#gm-details::backdrop{background:#050b12d9;backdrop-filter:blur(5px)}
+#gm-details .gmd-top{position:sticky;top:0;z-index:2;padding:16px 20px;display:flex;align-items:center;gap:12px;justify-content:space-between;border-bottom:1px solid #2c4151;background:#101f2b}
+#gm-details .gmd-top small{display:block;color:#6ee7b7;font-size:10px;letter-spacing:.1em;font-weight:850;margin-bottom:3px}
+#gmd-title{font-size:clamp(17px,3vw,23px);margin:0;line-height:1.2;color:#fff;letter-spacing:-.025em}
+#gmd-close{flex:none;border:1px solid #3d5a68;color:#def8ed;border-radius:10px;background:#1c3f37;cursor:pointer;font-size:15px;font-weight:800;padding:10px 14px}
+#gmd-close:hover,#gmd-close:focus-visible{outline:2px solid #6de8bc}
+#gmd-content{padding:18px 22px 25px}
+#gm-details .gmd-headnote{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;font-size:11px;color:#9db6c8}
+#gm-details .gmd-headnote span:first-child{color:#6ee7b7;font-weight:900;letter-spacing:.08em}
+#gm-details .gmd-match{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);align-items:center;gap:4px;text-align:center;background:linear-gradient(145deg,#163a37,#122538);border:1px solid #2e524b;margin:12px 0 18px;padding:18px 10px;border-radius:14px}
+#gm-details .gm-team{min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+#gm-details .gm-crest{width:68px;height:68px;border-radius:50%;background:#e8edf3;display:grid;place-items:center;padding:7px;overflow:hidden}
+#gm-details .gm-crest img{width:100%;height:100%;object-fit:contain}
+#gm-details .gm-crest span{color:#172430;font-weight:900}
+#gm-details .gm-name{font-size:15px;font-weight:850;overflow-wrap:anywhere;line-height:1.25}
+#gm-details .gmd-vs{display:flex;flex-direction:column;gap:7px;color:#a0cebf;font-weight:850}
+#gm-details .gmd-vs span{font-size:28px}
+#gm-details .gmd-vs small{color:#b5c9d5;font-size:10px;line-height:1.35}
+#gm-details .gmd-section{border:1px solid #2a4050;background:#101e2b;border-radius:13px;padding:15px;margin:13px 0}
+#gm-details .gmd-section h3{font-size:16px;color:#e8f5ee;letter-spacing:-.02em;font-weight:800;margin:0 0 11px}
+#gm-details .gmd-info{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#gm-details .gmd-item{min-width:0;padding:10px;border-radius:8px;background:#162d3d}
+#gm-details .gmd-item span{display:block;color:#a3bbcb;font-size:11px;margin-bottom:4px}
+#gm-details .gmd-item b{font-size:13px;color:#e6f4fa;line-height:1.4;overflow-wrap:anywhere}
+#gm-details .gmd-caption,#gm-details .gmd-note,#gm-details .gmd-source,#gm-details .gmd-log p{font-size:11px;color:#a7bdcc;line-height:1.6;margin:7px 0 9px;overflow-wrap:anywhere}
+#gm-details .gmd-source a,#gm-details .gmd-log a{color:#7ae6c3;text-decoration:underline}
+#gm-details .gmd-compare{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0 5px}
+#gm-details .gmd-compare thead th{font-size:11px;color:#acbfcd;text-align:center;overflow-wrap:anywhere}
+#gm-details .gmd-compare td,#gm-details .gmd-compare th[scope="row"]{text-align:center;padding:9px 5px;vertical-align:middle}
+#gm-details .gmd-compare td{background:#173a47;color:#e5f4fa;font-size:14px;font-weight:850;width:30%}
+#gm-details .gmd-compare td:first-child{border-radius:8px 0 0 8px}
+#gm-details .gmd-compare td:last-child{border-radius:0 8px 8px 0}
+#gm-details .gmd-compare th[scope="row"]{background:#152a3a;font-size:11px;color:#c7d8e1;font-weight:650;width:40%}
+#gm-details .gmd-log{border-top:1px solid #294454;margin-top:9px;padding-top:9px}
+#gm-details .gmd-log summary{cursor:pointer;color:#c9f1e5;font-weight:700;font-size:12px}
+#gm-details .gmd-scroll{overflow-x:auto}
+#gm-details .gmd-log table{width:100%;border-collapse:collapse;font-size:11px;margin-top:9px;min-width:250px}
+#gm-details .gmd-log th,#gm-details .gmd-log td{text-align:left;padding:8px 3px;border-bottom:1px solid #243b4c}
+#gm-details .gmd-log th{color:#bfd2dc;font-size:10px}
+#gm-details .gmd-unavailable{color:#bacbd5;border-left:3px solid #c2ab6b;background:#25303b;padding:10px 12px;border-radius:6px;font-size:12px;line-height:1.6;margin:0}
+#gm-details .gmd-note{padding:9px 11px;background:#182c37;border-radius:8px}
+@media(max-width:640px){#gm-details{width:100%;max-width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0;margin:0}#gm-details .gmd-top{padding:12px 14px}#gmd-content{padding:12px 12px 24px}#gm-details .gmd-section{padding:11px}#gm-details .gmd-item{padding:8px}#gm-details .gmd-item b{font-size:12px}#gm-details .gm-crest{width:54px;height:54px}#gm-details .gm-name{font-size:13px}#gm-details .gmd-match{grid-template-columns:minmax(0,1fr) 65px minmax(0,1fr)}#gm-details .gmd-compare td{font-size:13px}}
+
+</style>
 </head>
 <body class="min-h-screen flex flex-col bg-base text-slate-100 antialiased">
 
@@ -262,6 +312,10 @@
   <p class="gm-note">As cotações são referências do mercado e variam por casa, região e momento; não são entradas recomendadas. Confira a cotação disponível no seu operador. +18. A sala de sinais permanece em demonstração até a validação do robô.</p>
  </div>
 </section>
+<dialog id="gm-details" aria-labelledby="gmd-title">
+ <div class="gmd-top"><div><small>GREENSINALPRO · DETALHES DA PARTIDA</small><h2 id="gmd-title">Detalhes</h2></div><button id="gmd-close" type="button" aria-label="Fechar detalhes">Fechar ×</button></div>
+ <div id="gmd-content"></div>
+</dialog>
 
       <!-- Hero legado (sala demonstrativa preservada) -->
       <div id="gsp-legacy-hero" class="relative overflow-hidden bg-grid-pattern border-b border-slate-800/70">
@@ -2510,6 +2564,72 @@ São Paulo x Corinthians (58' 2T)
  function crest(t){return '<div class="gm-team"><div class="gm-crest">'+(allowedLogo(t.logo)?'<img alt="Escudo '+esc(t.name)+'" src="'+esc(t.logo)+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>'+esc(t.alias)+'</span>':'<span>'+esc(t.alias)+'</span>')+'</div><div class="gm-name">'+esc(t.name)+'</div></div>';}
  function eligible(c,now){return c?.status==="scheduled"&&Number.isFinite(+new Date(c.scheduled))&&new Date(c.scheduled)>now&&c.home&&c.away;}
  function q(label,obj,stale){const priceTime=obj?.provider_update_at?new Date(obj.provider_update_at):null; if(production&&(!priceTime||!Number.isFinite(+priceTime)||(new Date()-priceTime)>12*3600000))stale=true;const n=obj?.value,valid=typeof n==="number"&&Number.isFinite(n)&&n>1&&!stale;return '<div class="gm-quote" title="'+esc(valid&&obj.count?obj.count+' casas consultadas':'Cotação de referência')+'"><span>'+esc(label)+'</span><strong>'+ (valid?n.toFixed(2).replace(".",","):"—")+'</strong></div>';}
+ // Contexto pré-jogo: informações verificadas manualmente para os dois primeiros jogos.
+ // O registro é datado e só é associado ao ID e início exatos.
+ const detailSnapshots={
+  1603120:{kickoff:"2026-12-31T12:00:00-05:00",round:"17ª rodada",city:"Jeddah, Arábia Saudita",season:"2026/27",standings:[[5,33,16,9,6,1,31,18],[16,12,16,2,6,8,11,24]],history:[[5,4,1,22,13,7,5,3,2],[2,3,5,8,18,5,5,3,3]],h2h:[14,6,6],fotmob:"https://www.fotmob.com/matches/al-ittihad-vs-al-taawoun/ajmh5b9",logs:[
+    [["21/12","Casa","Al Shabab",4,4],["17/12","Fora","Al Riyadh",2,0],["11/12","Casa","Al Ahli",1,1],["04/12","Fora","Al Khaleej",2,2],["27/11","Casa","NEOM",1,0],["30/10","Fora","Abha",1,1],["23/10","Casa","Diriyah",2,0],["20/10","Fora","Al Ettifaq",4,1],["10/10","Fora","Al Hilal",2,3],["11/09","Fora","Al Faisaly",3,1]],
+    [["18/12","Casa","Al Faisaly",2,0],["12/12","Fora","NEOM",0,0],["03/12","Casa","Abha",2,1],["28/11","Fora","Al Ahli",1,3],["31/10","Casa","Al Ettifaq",1,1],["24/10","Fora","Al Riyadh",1,2],["20/10","Casa","Al Qadsiah",0,1],["17/10","Fora","Diriyah",1,1],["11/10","Fora","Al Shabab",0,3],["12/09","Casa","Al Hilal",0,6]]],
+    sources:["https://saudimatches.com/al-ittihad-matches/?competition=saudi-pro-league","https://saudimatches.com/al-taawoun-matches/?competition=saudi-pro-league"]},
+  1603122:{kickoff:"2027-01-01T11:30:00-05:00",round:"17ª rodada",city:"Riyadh, Arábia Saudita",season:"2026/27",standings:[[2,40,16,13,1,2,37,17],[1,43,16,14,1,1,45,12]],history:[[null,null,null,null,null,6,6,null,null],[null,null,null,null,null,4,7,null,null]],h2h:[9,8,16],fotmob:"https://www.fotmob.com/pt-BR/matches/al-hilal-vs-al-nassr-fc/2i7jx7l",sources:["https://saudimatches.com/al-nassr-matches/?competition=saudi-pro-league","https://saudimatches.com/al-hilal-matches/?competition=saudi-pro-league"]}
+ };
+ const officialTable="https://www.spl.com.sa/en/standings";
+ const tableSource="https://leaguesmap.com/league/saudi-pro-league/";
+ const tableCrosscheck="https://scorehubio.com/league/saudi-league-649";
+ const officialSchedule="https://images.spl.com.sa/image/private/fl_attachment/prd/azyhwhq5kay9wqq335vy.pdf";
+ const detailDialog=document.getElementById("gm-details");
+ let detailsOpener=null;
+ const ext=(href,label)=>'<a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
+ const item=(label,value)=>'<div class="gmd-item"><span>'+esc(label)+'</span><b>'+esc(value??"Não informado")+'</b></div>';
+ function snapshot(c){const s=detailSnapshots[c.id];return s&&+new Date(s.kickoff)===+new Date(c.scheduled)?s:null;}
+ const num=v=>Number.isFinite(v)?String(v):"—";
+ const frac=(v,n)=>Number.isFinite(v)?v+"/"+n:"—";
+ function comparison(c,rows){
+  const row=([lab,a,b])=>'<tr><td>'+esc(a??"—")+'</td><th scope="row">'+esc(lab)+'</th><td>'+esc(b??"—")+'</td></tr>';
+  return '<table class="gmd-compare"><thead><tr><th scope="col">'+esc(c.home.name)+'</th><th scope="col">Indicador</th><th scope="col">'+esc(c.away.name)+'</th></tr></thead><tbody>'+rows.map(row).join("")+'</tbody></table>';
+ }
+ function logTable(rows,title,href){
+  return '<details class="gmd-log"><summary>'+esc(title)+'</summary><div class="gmd-scroll"><table><thead><tr><th>Data</th><th>Local</th><th>Adversário</th><th>Placar*</th></tr></thead><tbody>'+rows.map(([d,l,n,gf,ga])=>'<tr><td>'+esc(d)+'</td><td>'+esc(l)+'</td><td>'+esc(n)+'</td><td><b>'+esc(gf+"–"+ga)+'</b></td></tr>').join("")+'</tbody></table></div><p>*Gols a favor e contra na perspectiva da equipe. Ano 2026. '+ext(href,"Conferir resultados")+'</p></details>';
+ }
+ function detailsHTML(c,now=new Date()){
+   const s=snapshot(c),h=s?.history,st=s?.standings;
+   const title=c.home.name+" × "+c.away.name;
+   const feedTime=data?.updated_at&&Number.isFinite(+new Date(data.updated_at))?dt(data.updated_at,{dateStyle:"short",timeStyle:"short"}):"não informada";
+   const league=s?"Saudi Pro League (Roshn Saudi League)":c.league||"Não informado";
+   let body='<div class="gmd-headnote"><span>AGENDA PRÉ-JOGO</span><span>Consulta da vitrine: '+esc(feedTime)+' NJ</span></div><div class="gmd-match">'+crest(c.home)+'<div class="gmd-vs"><span>×</span><small>'+esc(dt(c.scheduled,{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}))+' NJ</small></div>'+crest(c.away)+'</div>';
+   body+='<section class="gmd-section"><h3>Informações da partida</h3><div class="gmd-info">'+item("Campeonato",league)+item("Rodada",s?.round||c.round||"Não informada")+item("Temporada",s?.season||c.season||"Não informada")+item("Estádio",c.venue||"Não informado")+item("Cidade",s?.city||c.venue_city||"Não informada")+item("Horário em Nova Jersey",dt(c.scheduled,{dateStyle:"full",timeStyle:"short"}))+'</div>'+(s?'<p class="gmd-source">'+ext(officialSchedule,"Calendário oficial da competição")+'</p>':"")+'</section>';
+   body+='<section class="gmd-section"><h3>Classificação no campeonato</h3>';
+   if(st){const a=st[0],b=st[1];body+='<p class="gmd-caption">Registro após 16 jogos, em 31/12/2026 às 01h36 NJ. Pode mudar durante a rodada.</p>'+comparison(c,[["Posição",a[0]+"º",b[0]+"º"],["Pontos",num(a[1]),num(b[1])],["Jogos",num(a[2]),num(b[2])],["Vitórias",num(a[3]),num(b[3])],["Empates",num(a[4]),num(b[4])],["Derrotas",num(a[5]),num(b[5])],["Gols pró / contra",a[6]+" / "+a[7],b[6]+" / "+b[7]]])+'<p class="gmd-source">'+ext(officialTable,"Tabela oficial atual")+' · '+ext(tableSource,"Registro consultado")+' · '+ext(tableCrosscheck,"Conferência")+'</p>';}
+   else body+='<p class="gmd-unavailable">Classificação ainda não recebida para esta partida.</p>';
+   body+='</section><section class="gmd-section"><h3>Últimos 10 jogos da liga</h3>';
+   if(h){const a=h[0],b=h[1];body+='<p class="gmd-caption">Histórico conferido antes dos jogos, 31/12 às 00h40 NJ. Frequências observadas, não probabilidades futuras.</p>'+comparison(c,[["Vitórias",num(a[0]),num(b[0])],["Empates",num(a[1]),num(b[1])],["Derrotas",num(a[2]),num(b[2])],["Gols pró",num(a[3]),num(b[3])],["Gols contra",num(a[4]),num(b[4])],["Ambas marcaram",frac(a[5],10),frac(b[5],10)],["Mais de 2,5 gols",frac(a[6],10),frac(b[6],10)],["Ambas (mando)*",frac(a[7],5),frac(b[7],5)],["+2,5 (mando)*",frac(a[8],5),frac(b[8],5)]])+'<p class="gmd-caption">*Últimos 5 em casa / fora, respectivamente. — significa dado não confirmado.</p>';if(s.logs)body+=logTable(s.logs[0],c.home.name+" · ver os resultados",s.sources[0])+logTable(s.logs[1],c.away.name+" · ver os resultados",s.sources[1]);body+='<p class="gmd-source">'+ext(s.sources[0],"Histórico "+c.home.name)+' · '+ext(s.sources[1],"Histórico "+c.away.name)+'</p>';}
+   else body+='<p class="gmd-unavailable">Os resultados recentes desta equipe ainda não foram fornecidos. Não substituímos números ausentes por dados fictícios.</p>';
+   body+='</section><section class="gmd-section"><h3>Confrontos diretos</h3>';
+   if(s?.h2h){body+='<p class="gmd-caption">Confrontos registrados no FotMob na consulta de 31/12, não necessariamente apenas nesta liga.</p>'+comparison(c,[["Vitórias",num(s.h2h[0]),num(s.h2h[2])],["Empates",num(s.h2h[1]),num(s.h2h[1])]])+'<p class="gmd-source">'+ext(s.fotmob,"Ver confrontos na fonte")+'</p>';}
+   else body+='<p class="gmd-unavailable">Confrontos diretos não integrados para esta partida.</p>';
+   body+='</section><section class="gmd-section"><h3>Escalações e acompanhamento ao vivo</h3><p class="gmd-unavailable">Escalações confirmadas, placar e estatísticas ao vivo ainda não estão integrados ao GreenSinalPro. Nenhuma escalação presumida nem números simulados nesta página.</p>'+(s?'<p class="gmd-source">'+ext(s.fotmob,"Acompanhar a partida no FotMob")+'</p>':"")+'</section><p class="gmd-note">Dados de contexto e históricos descritivos. Não são indicação de aposta. A agenda é atualizada pela vitrine; os dados adicionais dos dois primeiros jogos são registros datados.</p>';
+   return body;
+ }
+ function openDetails(c,opener){
+   if(!eligible(c,new Date()))return;
+   document.getElementById("gmd-title").textContent=c.home.name+" × "+c.away.name;
+   document.getElementById("gmd-content").innerHTML=detailsHTML(c);
+   detailsOpener=opener;
+   if(!detailDialog.open)detailDialog.showModal();
+   document.getElementById("gmd-close").focus();
+ }
+ if(detailDialog){
+   document.getElementById("gmd-close").addEventListener("click",()=>detailDialog.close());
+   detailDialog.addEventListener("click",ev=>{if(ev.target===detailDialog)detailDialog.close();});
+   detailDialog.addEventListener("close",()=>{if(detailsOpener?.isConnected)detailsOpener.focus();detailsOpener=null;});
+   document.getElementById("gm-grid").addEventListener("click",ev=>{
+      const btn=ev.target.closest(".gm-detail-btn"),card=ev.target.closest(".gm-card[data-gm-id]");
+      if(!card||(!btn&&ev.target.closest("a,button")))return;
+      const c=(data?.cards||[]).find(c=>String(c.id)===card.dataset.gmId);
+      if(c)openDetails(c,btn||card.querySelector(".gm-detail-btn"));
+   });
+ }
+
  function render(now=new Date()){
    const grid=document.getElementById("gm-grid"),meta=document.getElementById("gm-meta");
    const u=new Date(data?.updated_at),validTime=!!data?.updated_at&&Number.isFinite(+u),old=!validTime||(now-u)>12*3600000;
@@ -2526,7 +2646,7 @@ São Paulo x Corinthians (58' 2T)
    grid.innerHTML=cards.map(c=>{
       const ct=new Date(c.odds_consulted_at||data.updated_at),stale=old||!Number.isFinite(+ct)||(now-ct)>12*3600000;
       const odds=c.odds||{};
-      return '<article class="gm-card '+(/cl[aá]ssico/i.test(c.badge||'')?"derby":"")+'"><div class="gm-top"><span class="gm-badge">'+esc(c.badge||"DESTAQUE")+'</span><span class="gm-league">'+esc(c.league)+'</span></div><div class="gm-match">'+crest(c.home)+'<div class="gm-vs">×</div>'+crest(c.away)+'</div><div class="gm-kick"><span>'+esc(dt(c.scheduled,{weekday:"short",day:"2-digit",month:"2-digit"}))+' · ET<strong>'+esc(dt(c.scheduled,{hour:"2-digit",minute:"2-digit",hour12:false}))+'</strong></span><span>'+esc(c.venue||"")+'</span></div><div class="gm-market-title">Resultado da partida • 1X2</div><div class="gm-three">'+q("Casa (1)",odds.home,stale)+q("Empate (X)",odds.draw,stale)+q("Fora (2)",odds.away,stale)+'</div><div class="gm-two">'+q("Ambas marcam · Sim",odds.btts,stale)+q("Mais de 2,5 gols",odds.over25,stale)+'</div><div class="gm-foot">'+(stale?"Cotações indisponíveis ou desatualizadas.":"Maior odd publicada na amostra; não é uma previsão.")+'<br>'+esc(c.odds_provider||data.provider||"")+(allowedSource(c.odds_url)?' · <a target="_blank" rel="noopener noreferrer" href="'+esc(c.odds_url)+'">Fonte de odds</a>':'')+(allowedSource(c.source_url)?' · <a target="_blank" rel="noopener noreferrer" href="'+esc(c.source_url)+'">Agenda</a>':'')+'</div></article>';
+      return '<article class="gm-card '+(/cl[aá]ssico/i.test(c.badge||'')?"derby":"")+'" data-gm-id="'+esc(c.id)+'"><div class="gm-top"><span class="gm-badge">'+esc(c.badge||"DESTAQUE")+'</span><span class="gm-league">'+esc(c.league)+'</span></div><div class="gm-match">'+crest(c.home)+'<div class="gm-vs">×</div>'+crest(c.away)+'</div><div class="gm-kick"><span>'+esc(dt(c.scheduled,{weekday:"short",day:"2-digit",month:"2-digit"}))+' · ET<strong>'+esc(dt(c.scheduled,{hour:"2-digit",minute:"2-digit",hour12:false}))+'</strong></span><span>'+esc(c.venue||"")+'</span></div><div class="gm-market-title">Resultado da partida • 1X2</div><div class="gm-three">'+q("Casa (1)",odds.home,stale)+q("Empate (X)",odds.draw,stale)+q("Fora (2)",odds.away,stale)+'</div><div class="gm-two">'+q("Ambas marcam · Sim",odds.btts,stale)+q("Mais de 2,5 gols",odds.over25,stale)+'</div><div class="gm-foot">'+(stale?"Cotações indisponíveis ou desatualizadas.":"Maior odd publicada na amostra; não é uma previsão.")+'<br>'+esc(c.odds_provider||data.provider||"")+(allowedSource(c.odds_url)?' · <a target="_blank" rel="noopener noreferrer" href="'+esc(c.odds_url)+'">Fonte de odds</a>':'')+(allowedSource(c.source_url)?' · <a target="_blank" rel="noopener noreferrer" href="'+esc(c.source_url)+'">Agenda</a>':'')+'</div><button type="button" class="gm-detail-btn" aria-haspopup="dialog">Ver detalhes da partida <span aria-hidden="true">→</span></button></article>';
    }).join("");
  }
  document.querySelectorAll("#gsp-market .gm-tab").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.filter;render();}));
@@ -2541,6 +2661,7 @@ São Paulo x Corinthians (58' 2T)
  }
  if(production){render();refresh();setInterval(refresh,15*60*1000);}else{render();setInterval(render,60000);}
  window.gmRender=render; // local testing
+ window.gmDetailsHTML=detailsHTML; // local testing
 })();
 </script>
 
