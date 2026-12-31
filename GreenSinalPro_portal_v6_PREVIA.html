@@ -1,0 +1,352 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="GreenSinalPro — central esportiva, agenda e análises em fase de validação."><title>GreenSinalPro — Central esportiva</title><style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0b121b;--panel:#111f2a;--border:#304653;--text:#e9f2f6;--muted:#9eb5c5;--green:#62e2b9;--gold:#f2c477}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px Inter,system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
+a{color:inherit}button{font:inherit}
+.portal-wrap{max-width:1240px;margin:auto;padding:0 24px}
+.portal-nav{position:sticky;top:0;z-index:40;background:#0c1721f5;border-bottom:1px solid #263d4b;padding:13px 0;backdrop-filter:blur(10px)}
+.portal-nav .portal-wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand-logo{text-decoration:none;display:flex;align-items:center;gap:10px;font-size:23px;font-weight:900;letter-spacing:-.7px;white-space:nowrap}
+.brand-logo .mark{display:grid;place-items:center;width:35px;height:35px;background:#163b35;border:1px solid #376c5c;border-radius:10px;font-size:18px;color:#79efc9}
+.brand-logo span span{color:var(--green)}.brand-logo em{font-style:normal;color:#ffb76a}
+.brand-logo small{display:block;font-size:9px;color:#b4c6d1;font-weight:700;letter-spacing:.1em;margin-top:2px}
+.portal-links{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap}
+.portal-links a{text-decoration:none;font-weight:700;color:#bdcdd9;border-radius:7px;padding:8px 12px;font-size:13px}
+.portal-links a:hover,.portal-links a:focus-visible{background:#1f3442;color:#fff}
+.portal-links a.vip-nav{border:1px solid #b68b4f;background:#3a3125;color:#ffe1ad}
+.portal-hero{padding:44px 0 28px;background:radial-gradient(ellipse at 16% 5%,#153b33,transparent 65%)}
+.portal-hero .portal-wrap{display:grid;grid-template-columns:1.6fr 1fr;gap:23px;align-items:center}
+.eyebrow{font-size:11px;font-weight:850;color:var(--green);letter-spacing:.13em;text-transform:uppercase}
+.portal-hero h1{font-size:clamp(31px,5vw,57px);line-height:1.08;letter-spacing:-.055em;margin:11px 0 13px;color:#f3f9fc}
+.portal-hero h1 span{color:var(--green)}
+.portal-hero p{color:#b0c5d1;font-size:16px;line-height:1.7;max-width:660px;margin-bottom:20px}
+.hero-buttons{display:flex;gap:9px;flex-wrap:wrap}
+.portal-btn,.portal-btn-secondary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:13px;font-weight:850;border-radius:9px;padding:12px 16px;cursor:pointer}
+.portal-btn{background:#6be3ba;color:#0d211d;border:1px solid #82e8c5}
+.portal-btn-secondary{background:#182933;color:#e2efe9;border:1px solid #3b5968}
+.portal-feature{background:linear-gradient(145deg,#173831,#152733);border:1px solid #3a5b54;border-radius:16px;padding:23px}
+.portal-feature .feature-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:16px}
+.portal-feature .feature-top strong{font-size:17px}
+.portal-pill{font-size:10px;font-weight:850;letter-spacing:.08em;padding:5px 8px;background:#3b3329;color:#ffe0a1;border:1px solid #755d37;border-radius:6px;white-space:nowrap}
+.portal-feature ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.portal-feature li{padding:9px 10px;border-radius:9px;background:#132b31;color:#dbeae8;font-size:13px}
+.portal-feature li span{color:var(--green);font-weight:900;margin-right:6px}
+.portal-notice{padding:11px 14px;border-radius:8px;background:#1c2b35;border:1px solid #394b53;color:#b9c7d1;font-size:12px;line-height:1.55}
+.portal-section{padding:38px 0;border-top:1px solid #243946}
+.portal-section h2{font-size:clamp(23px,4vw,36px);letter-spacing:-.035em;margin:6px 0 8px}
+.portal-section .intro{color:var(--muted);line-height:1.65;font-size:14px;margin:0 0 22px;max-width:750px}
+.results-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:17px 0}
+.result-stat{padding:17px;border:1px solid #304a5b;border-radius:13px;background:#132333;min-width:0}
+.result-stat small{font-size:12px;color:#b9ccda;display:block}
+.result-stat strong{display:block;font-size:31px;color:#e9f6f2;line-height:1.3;letter-spacing:-.03em}
+.result-stat.green strong{color:#6ce2ba}
+.result-stat.red strong{color:#eea7ac}
+.result-stat p{font-size:11px;margin:3px 0 0;color:#9eb4c4;line-height:1.35}
+.public-history{border:1px solid #2c4656;background:#101e2b;border-radius:13px;padding:18px}
+.public-history h3{font-size:16px;margin:0 0 7px}
+.history-empty{padding:24px 10px;text-align:center;border:1px dashed #44606b;border-radius:10px;color:#c0d1db;font-size:14px}
+.history-empty small{display:block;font-size:12px;color:#94aebf;margin-top:7px}
+.portal-plan-grid{display:grid;grid-template-columns:1fr 1.12fr;gap:15px;align-items:stretch}
+.portal-plan{padding:23px;background:#10212f;border:1px solid #344b5b;border-radius:15px;display:flex;flex-direction:column;gap:10px}
+.portal-plan.vip{border-color:#b68a4d;background:linear-gradient(160deg,#302c27,#15293a 65%)}
+.portal-plan h3{margin:3px 0;font-size:27px}
+.portal-plan .price-note{font-size:13px;color:#b8cbd7;font-weight:650}
+.portal-plan ul{list-style:none;padding:0;margin:12px 0;line-height:1.4;display:grid;gap:12px}
+.portal-plan li{display:flex;gap:9px}
+.portal-plan li::before{content:"✓";font-weight:900;color:var(--green)}
+.portal-plan .sub-note{font-size:12px;line-height:1.6;color:#c4d1d9;margin:0}
+.portal-plan .portal-btn,.portal-plan .portal-btn-secondary{margin-top:auto;align-self:flex-start}
+.vip-preview{margin-top:20px;background:#122634;border-radius:12px;border:1px solid #3d5261;padding:16px}
+.vip-preview summary{color:var(--gold);font-weight:800;cursor:pointer}
+.vip-preview p{font-size:13px;color:#b8cbd5;line-height:1.6}
+.vip-preview .history-empty{text-align:left;padding:15px 12px}
+.portal-footer{border-top:1px solid #2b4352;color:#a5bac9;font-size:12px;line-height:1.7;padding:25px 0}
+.portal-footer strong{color:#dcecec}
+#gm-details .gmd-tile{border:1px solid #375260;background:#142c3b;border-radius:9px;padding:12px;margin:8px 0}
+#gm-details .gmd-tile b{display:block;color:#e4f6fb;font-size:13px;margin-bottom:5px}
+#gm-details .gmd-tile p{margin:4px 0;font-size:12px;color:#b9cfdc;line-height:1.55}
+#gm-details .gmd-tile a{color:#7ae6c3;text-decoration:underline;font-size:12px}
+#gm-details .gmd-tile small{display:block;font-size:10px;color:#a6bfce;letter-spacing:.06em;font-weight:750;margin-bottom:4px}
+@media(max-width:800px){.portal-hero .portal-wrap,.portal-plan-grid{grid-template-columns:1fr}.portal-nav .portal-wrap{justify-content:space-between}.portal-links{justify-content:flex-start}.portal-links a{padding:7px 8px}.portal-wrap{padding:0 15px}.portal-hero{padding:25px 0 22px}.results-overview{grid-template-columns:1fr 1fr}.portal-section{padding:30px 0}}
+@media(max-width:400px){.portal-nav .portal-wrap{gap:7px}.brand-logo{font-size:20px}.portal-links a{font-size:11px;padding:7px}.portal-feature,.portal-plan{padding:15px}.portal-hero p{font-size:14px}.result-stat{padding:13px}.result-stat strong{font-size:25px}}
+#gsp-market{--accent:#48e6b2;position:relative;padding:35px 24px 46px;background:radial-gradient(ellipse at 18% 0%,#12392f 0%,#0c1620 38%,#0b0f14 80%);border-bottom:1px solid #23303c;color:#f1f5f9;font-family:Inter,system-ui,sans-serif}
+#gsp-market .gm-wrap{max-width:1240px;margin:auto}
+#gsp-market .gm-kicker{color:#6ee7b7;font-size:11px;font-weight:850;letter-spacing:1.2px;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+#gsp-market .gm-kicker:before{content:"";width:8px;height:8px;border-radius:50%;background:#44dcab;box-shadow:0 0 14px #44dcab}
+#gsp-market .gm-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px;margin:9px 0 20px}
+#gsp-market h1{font-size:clamp(32px,4.9vw,51px);font-weight:850;line-height:1.05;letter-spacing:-2px;margin:0 0 9px}
+#gsp-market h1 span{color:var(--accent)}
+#gsp-market .gm-desc{color:#a5b8cc;font-size:14px;line-height:1.55;max-width:670px;margin:0}
+#gsp-market .gm-meta{text-align:right;font-size:11px;color:#9caebf;line-height:1.5}
+#gsp-market .gm-meta b{color:#ffce79;display:block;font-size:11px;letter-spacing:.4px;text-transform:uppercase}
+#gsp-market .gm-controls{display:flex;gap:8px;margin-bottom:14px;align-items:center;flex-wrap:wrap}
+#gsp-market .gm-tab{cursor:pointer;border:1px solid #344757;color:#a9bccd;background:#111e29;font-weight:700;font-size:12px;border-radius:8px;padding:8px 14px}
+#gsp-market .gm-tab[aria-pressed=true]{color:#d7fff0;background:#174a3a;border-color:#43bb8b}
+#gsp-market .gm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+#gsp-market .gm-card{border:1px solid #2c4050;border-radius:16px;background:linear-gradient(155deg,#172b35,#111b28 40%,#111720);padding:16px;display:flex;flex-direction:column;box-shadow:0 10px 25px #0003}
+#gsp-market .gm-card.derby{background:linear-gradient(155deg,#2d2724,#161e2b 44%,#111720);border-color:#86613c}
+#gsp-market .gm-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:15px}
+#gsp-market .gm-badge{font-size:10px;font-weight:850;letter-spacing:.4px;background:#164436;border:1px solid #36735e;color:#a7f3d0;border-radius:7px;padding:5px 7px;white-space:nowrap}
+#gsp-market .derby .gm-badge{background:#493521;border-color:#8b6637;color:#ffda96}
+#gsp-market .gm-league{font-weight:750;font-size:11px;color:#becbd7;text-align:right}
+#gsp-market .gm-match{display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;text-align:center;gap:4px}
+#gsp-market .gm-team{min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+#gsp-market .gm-crest{width:72px;height:72px;border-radius:50%;background:#e8edf3;display:grid;place-items:center;padding:7px;box-shadow:0 5px 23px #0005;overflow:hidden}
+#gsp-market .gm-crest img{width:100%;height:100%;object-fit:contain}
+#gsp-market .gm-crest span{color:#182330;font-size:17px;font-weight:900}
+#gsp-market .gm-name{font-weight:800;font-size:14px;line-height:1.25;min-height:34px;display:flex;align-items:center;justify-content:center}
+#gsp-market .gm-vs{font-weight:900;font-size:16px;color:#7990a4}
+#gsp-market .gm-kick{margin:13px 0 14px;display:flex;justify-content:space-between;align-items:center;gap:7px;color:#9cadc0;font-size:11px;border-top:1px solid #293d4c;border-bottom:1px solid #293d4c;padding:10px 0}
+#gsp-market .gm-kick strong{font-weight:800;color:white;font-size:14px;margin-left:4px}
+#gsp-market .gm-market-title{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#9eafc2;margin:0 0 7px}
+#gsp-market .gm-three{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#gsp-market .gm-two{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+#gsp-market .gm-quote{background:#0b1520;border:1px solid #2d4151;border-radius:9px;padding:9px 6px;text-align:center;min-width:0}
+#gsp-market .gm-quote span{font-size:10px;color:#9aadc2;font-weight:650;display:block;line-height:1.3}
+#gsp-market .gm-quote strong{font-size:21px;display:block;font-weight:850;color:#eef7f4;margin-top:3px;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+#gsp-market .gm-foot{font-size:10px;line-height:1.5;color:#a1b2c2;margin-top:13px;padding-top:11px;border-top:1px solid #2b3d4b}
+#gsp-market .gm-foot a{color:#95decb;text-decoration:underline}
+#gsp-market .gm-note{font-size:11px;color:#94a7bb;margin:16px 0 0;line-height:1.45}
+#gsp-market .gm-empty{grid-column:1/-1;border:1px dashed #395163;border-radius:14px;padding:36px 20px;text-align:center;color:#bccdde}
+#gsp-legacy-hero{display:none!important}
+@media(max-width:950px){#gsp-market .gm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){#gsp-market{padding:26px 15px}#gsp-market .gm-grid{grid-template-columns:1fr}#gsp-market h1{letter-spacing:-1px}#gsp-market .gm-meta{text-align:left}#gsp-market .gm-card{padding:15px}}
+
+#gsp-market .gm-card[data-gm-id]{cursor:pointer;transition:border-color .15s,box-shadow .15s}
+#gsp-market .gm-card[data-gm-id]:hover{border-color:#69d7b3;box-shadow:0 12px 30px #0006}
+#gsp-market .gm-detail-btn{margin-top:12px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#183e37;border:1px solid #398772;color:#d0f9eb;font-weight:800;font-size:13px;padding:11px 14px;border-radius:9px;cursor:pointer;text-align:left}
+#gsp-market .gm-detail-btn:hover,#gsp-market .gm-detail-btn:focus-visible{background:#21594a;outline:2px solid #6de8bc;outline-offset:2px}
+#gm-details{position:fixed;inset:0;margin:auto;padding:0;width:min(850px,calc(100vw - 28px));max-height:calc(100dvh - 36px);overflow-y:auto;overscroll-behavior:contain;border:1px solid #435b6c;border-radius:20px;background:#0d1925;color:#edf5fa;box-shadow:0 24px 100px #000b;font:14px Inter,system-ui,sans-serif;z-index:10000}
+#gm-details::backdrop{background:#050b12d9;backdrop-filter:blur(5px)}
+#gm-details .gmd-top{position:sticky;top:0;z-index:2;padding:16px 20px;display:flex;align-items:center;gap:12px;justify-content:space-between;border-bottom:1px solid #2c4151;background:#101f2b}
+#gm-details .gmd-top small{display:block;color:#6ee7b7;font-size:10px;letter-spacing:.1em;font-weight:850;margin-bottom:3px}
+#gmd-title{font-size:clamp(17px,3vw,23px);margin:0;line-height:1.2;color:#fff;letter-spacing:-.025em}
+#gmd-close{flex:none;border:1px solid #3d5a68;color:#def8ed;border-radius:10px;background:#1c3f37;cursor:pointer;font-size:15px;font-weight:800;padding:10px 14px}
+#gmd-close:hover,#gmd-close:focus-visible{outline:2px solid #6de8bc}
+#gmd-content{padding:18px 22px 25px}
+#gm-details .gmd-headnote{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;font-size:11px;color:#9db6c8}
+#gm-details .gmd-headnote span:first-child{color:#6ee7b7;font-weight:900;letter-spacing:.08em}
+#gm-details .gmd-match{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);align-items:center;gap:4px;text-align:center;background:linear-gradient(145deg,#163a37,#122538);border:1px solid #2e524b;margin:12px 0 18px;padding:18px 10px;border-radius:14px}
+#gm-details .gm-team{min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+#gm-details .gm-crest{width:68px;height:68px;border-radius:50%;background:#e8edf3;display:grid;place-items:center;padding:7px;overflow:hidden}
+#gm-details .gm-crest img{width:100%;height:100%;object-fit:contain}
+#gm-details .gm-crest span{color:#172430;font-weight:900}
+#gm-details .gm-name{font-size:15px;font-weight:850;overflow-wrap:anywhere;line-height:1.25}
+#gm-details .gmd-vs{display:flex;flex-direction:column;gap:7px;color:#a0cebf;font-weight:850}
+#gm-details .gmd-vs span{font-size:28px}
+#gm-details .gmd-vs small{color:#b5c9d5;font-size:10px;line-height:1.35}
+#gm-details .gmd-section{border:1px solid #2a4050;background:#101e2b;border-radius:13px;padding:15px;margin:13px 0}
+#gm-details .gmd-section h3{font-size:16px;color:#e8f5ee;letter-spacing:-.02em;font-weight:800;margin:0 0 11px}
+#gm-details .gmd-info{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#gm-details .gmd-item{min-width:0;padding:10px;border-radius:8px;background:#162d3d}
+#gm-details .gmd-item span{display:block;color:#a3bbcb;font-size:11px;margin-bottom:4px}
+#gm-details .gmd-item b{font-size:13px;color:#e6f4fa;line-height:1.4;overflow-wrap:anywhere}
+#gm-details .gmd-caption,#gm-details .gmd-note,#gm-details .gmd-source,#gm-details .gmd-log p{font-size:11px;color:#a7bdcc;line-height:1.6;margin:7px 0 9px;overflow-wrap:anywhere}
+#gm-details .gmd-source a,#gm-details .gmd-log a{color:#7ae6c3;text-decoration:underline}
+#gm-details .gmd-compare{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0 5px}
+#gm-details .gmd-compare thead th{font-size:11px;color:#acbfcd;text-align:center;overflow-wrap:anywhere}
+#gm-details .gmd-compare td,#gm-details .gmd-compare th[scope="row"]{text-align:center;padding:9px 5px;vertical-align:middle}
+#gm-details .gmd-compare td{background:#173a47;color:#e5f4fa;font-size:14px;font-weight:850;width:30%}
+#gm-details .gmd-compare td:first-child{border-radius:8px 0 0 8px}
+#gm-details .gmd-compare td:last-child{border-radius:0 8px 8px 0}
+#gm-details .gmd-compare th[scope="row"]{background:#152a3a;font-size:11px;color:#c7d8e1;font-weight:650;width:40%}
+#gm-details .gmd-log{border-top:1px solid #294454;margin-top:9px;padding-top:9px}
+#gm-details .gmd-log summary{cursor:pointer;color:#c9f1e5;font-weight:700;font-size:12px}
+#gm-details .gmd-scroll{overflow-x:auto}
+#gm-details .gmd-log table{width:100%;border-collapse:collapse;font-size:11px;margin-top:9px;min-width:250px}
+#gm-details .gmd-log th,#gm-details .gmd-log td{text-align:left;padding:8px 3px;border-bottom:1px solid #243b4c}
+#gm-details .gmd-log th{color:#bfd2dc;font-size:10px}
+#gm-details .gmd-unavailable{color:#bacbd5;border-left:3px solid #c2ab6b;background:#25303b;padding:10px 12px;border-radius:6px;font-size:12px;line-height:1.6;margin:0}
+#gm-details .gmd-note{padding:9px 11px;background:#182c37;border-radius:8px}
+@media(max-width:640px){#gm-details{width:100%;max-width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0;margin:0}#gm-details .gmd-top{padding:12px 14px}#gmd-content{padding:12px 12px 24px}#gm-details .gmd-section{padding:11px}#gm-details .gmd-item{padding:8px}#gm-details .gmd-item b{font-size:12px}#gm-details .gm-crest{width:54px;height:54px}#gm-details .gm-name{font-size:13px}#gm-details .gmd-match{grid-template-columns:minmax(0,1fr) 65px minmax(0,1fr)}#gm-details .gmd-compare td{font-size:13px}}
+
+</style></head><body>
+<header class="portal-nav"><div class="portal-wrap">
+<a class="brand-logo" href="#inicio" aria-label="GreenSinalPro início"><span class="mark" aria-hidden="true">G</span><span>Green<span>Sinal</span><em>Pro</em><small>CENTRAL ESPORTIVA · BETA</small></span></a>
+<nav class="portal-links" aria-label="Navegação principal"><a href="#gsp-market">Jogos</a><a href="#resultados">Resultados</a><a href="#vip" class="vip-nav">Área VIP</a></nav>
+</div></header>
+<main id="inicio">
+<section class="portal-hero"><div class="portal-wrap"><div><div class="eyebrow">INFORMAÇÃO · ANÁLISE · TRANSPARÊNCIA</div><h1>Seu futebol, <span>em um só lugar.</span></h1><p>Explore as partidas e conheça o desempenho das equipes. Estamos construindo uma área VIP com análises fundamentadas, histórico de resultados e entrega pelo Telegram.</p><div class="hero-buttons"><a class="portal-btn" href="#gsp-market">Explorar partidas →</a><a class="portal-btn-secondary" href="#vip">Conhecer o VIP</a></div></div>
+<aside class="portal-feature"><div class="feature-top"><strong>Uma central que vai além do placar</strong><span class="portal-pill">EM TESTE</span></div><ul><li><span>✓</span>Detalhes, campeonato e classificação</li><li><span>✓</span>Histórico e confrontos das equipes</li><li><span>✓</span>Notícias e onde assistir nos jogos em destaque</li><li><span>○</span>Estatísticas ao vivo em validação</li></ul></aside></div></section>
+<div class="portal-wrap"><p class="portal-notice"><strong>Fase piloto:</strong> informações esportivas e referências verificadas estão disponíveis quando a fonte fornece os dados. O serviço de assinatura ainda não está ativo. Não há promessa de lucro ou aposta automática.</p></div>
+<section id="gsp-market" aria-labelledby="gm-title">
+ <div class="gm-wrap">
+  <div class="gm-kicker">GreenSinalPro • futebol em destaque</div>
+  <div class="gm-head"><div><h1 id="gm-title">Grandes jogos. <span>Odds do mercado.</span></h1><p class="gm-desc">Explore os confrontos em destaque. Toque no jogo para ver os detalhes. Cotações de referência, não palpites do GreenSinalPro.</p></div><div id="gm-meta" class="gm-meta" aria-live="polite"></div></div>
+  <div class="gm-controls" role="group" aria-label="Filtrar data"><button type="button" class="gm-tab" data-filter="today" aria-pressed="false">Hoje</button><button type="button" class="gm-tab" data-filter="tomorrow" aria-pressed="false">Amanhã</button><button type="button" class="gm-tab" data-filter="next" aria-pressed="true">Próximos jogos</button></div>
+  <div id="gm-grid" class="gm-grid" aria-live="polite"></div>
+  <p class="gm-note">As cotações são referências do mercado e variam por casa, região e momento; não são entradas recomendadas. Confira a cotação disponível no seu operador. +18. A área VIP ainda está em preparação.</p>
+ </div>
+</section>
+<dialog id="gm-details" aria-labelledby="gmd-title">
+ <div class="gmd-top"><div><small>GREENSINALPRO · DETALHES DA PARTIDA</small><h2 id="gmd-title">Detalhes</h2></div><button id="gmd-close" type="button" aria-label="Fechar detalhes">Fechar ×</button></div>
+ <div id="gmd-content"></div>
+</dialog>
+<section class="portal-section" id="resultados"><div class="portal-wrap">
+<div class="eyebrow">HISTÓRICO PÚBLICO</div><h2>Transparência em cada resultado.</h2><p class="intro">Queremos que você acompanhe os resultados completos, não apenas os positivos. Todos os testes qualificados serão registrados antes dos jogos e conferidos depois do apito final, separando simulação de resultados reais.</p>
+<div class="results-overview">
+<div class="result-stat"><small>Jogos registrados</small><strong>2</strong><p>Registro inicial do piloto</p></div>
+<div class="result-stat"><small>Avaliações qualificadas</small><strong>0</strong><p>Quatro avaliações registradas; nenhuma passou pelo critério.</p></div>
+<div class="result-stat green"><small>Greens confirmados</small><strong>—</strong><p>Sem amostra de sinais encerrados.</p></div>
+<div class="result-stat red"><small>Reds confirmados</small><strong>—</strong><p>Sem amostra de sinais encerrados.</p></div>
+</div><div class="public-history"><h3>Histórico dos testes</h3><div class="history-empty">A validação está em andamento.<small>Registro inicial: 31/12/2026, 01h20 NJ · Sem dinheiro real. Os dados do piloto não são resultados de apostas nem prova de lucro.</small></div></div>
+</div></section>
+<section class="portal-section" id="vip"><div class="portal-wrap">
+<div class="eyebrow">ÁREA DE ASSINANTES</div><h2>Escolha como acompanhar.</h2><p class="intro">O objetivo é oferecer informação esportiva gratuitamente e, quando o serviço estiver validado e ativo, análises exclusivas de pré-jogo e ao vivo para membros VIP.</p>
+<div class="portal-plan-grid">
+<article class="portal-plan"><span class="eyebrow">ACESSO PÚBLICO</span><h3>Central gratuita</h3><div class="price-note">Informações esportivas abertas</div><ul><li>Agenda dos jogos e informações das partidas</li><li>Classificação, notícias e onde assistir quando disponíveis</li><li>Histórico público dos resultados encerrados</li></ul><a class="portal-btn-secondary" href="#gsp-market">Explorar jogos</a></article>
+<article class="portal-plan vip"><span class="portal-pill">VIP · EM PREPARAÇÃO</span><h3>GreenSinalPro VIP</h3><div class="price-note">Assinatura ainda não disponível</div><ul><li>Análises pré-jogo e ao vivo, após validação</li><li>Acesso privado à área do assinante no site</li><li>Entrega exclusiva pelo Telegram, com adesão voluntária</li><li>Histórico integral das avaliações</li></ul><p class="sub-note">O login seguro, a ativação de membros e pagamentos ainda serão implementados. Nenhuma cobrança está habilitada.</p><a class="portal-btn" href="#vip-preview">Ver como vai funcionar →</a></article>
+</div><details class="vip-preview" id="vip-preview"><summary>Prévia da área exclusiva VIP</summary><p>Esta é uma demonstração da estrutura, não uma sessão autenticada. Não há palpites exclusivos ou conteúdo pago embutidos nesta página pública.</p><div class="history-empty">🔒 Análises exclusivas indisponíveis nesta fase.<small>Após o lançamento, apenas assinantes autenticados acessarão o conteúdo protegido. Avisos do Telegram estarão vinculados à assinatura.</small></div></details>
+<p class="portal-notice">O serviço será disponibilizado somente após validação e confirmação das permissões de uso comercial dos dados, das imagens e dos canais de distribuição.</p>
+</div></section>
+</main><footer class="portal-footer"><div class="portal-wrap"><strong>GreenSinalPro · Beta</strong><br>Central de informações esportivas em desenvolvimento. +18. Apostas envolvem risco financeiro; frequências históricas não garantem resultados futuros. Não efetua apostas. Fontes e datas são indicadas junto de cada informação.</div></footer>
+<script id="gm-json" type="application/json">{"schema_version": 2, "updated_at": null, "cards": [], "provider": "API-Football"}</script>
+<script>
+(function(){
+ "use strict";
+ const production=true;
+ const url="https://raw.githubusercontent.com/maurobattista/Greensinalpro-bot/main/destaques.json";
+ let data=JSON.parse(document.getElementById("gm-json").textContent),selected="next",loaded=false;
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const dt=(v,o)=>new Intl.DateTimeFormat("pt-BR",{timeZone:"America/New_York",...o}).format(new Date(v));
+ function day(v) {const a=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(v));return ["year","month","day"].map(k=>a.find(x=>x.type===k).value).join("-");}
+ function tomorrow(now){let [y,m,d]=day(now).split("-").map(Number);return new Date(Date.UTC(y,m-1,d+1)).toISOString().slice(0,10);}
+ const allowedLogo=v=>typeof v==="string" && (/^https:\/\/(?:persistent\.oaistatic\.com\/sonic\/logos\/soccer\/|media\.api-sports\.io\/football\/teams\/)/.test(v)||/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(v));
+ const allowedSource=v=>typeof v==="string" && /^https:\/\/(?:www\.premierleague\.com|www\.fcbarcelona\.com|www\.api-football\.com|www\.sportytrader\.com)\//.test(v);
+ function crest(t){return '<div class="gm-team"><div class="gm-crest">'+(allowedLogo(t.logo)?'<img alt="Escudo '+esc(t.name)+'" src="'+esc(t.logo)+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>'+esc(t.alias)+'</span>':'<span>'+esc(t.alias)+'</span>')+'</div><div class="gm-name">'+esc(t.name)+'</div></div>';}
+ function eligible(c,now){return c?.status==="scheduled"&&Number.isFinite(+new Date(c.scheduled))&&new Date(c.scheduled)>now&&c.home&&c.away;}
+ function q(label,obj,stale){const priceTime=obj?.provider_update_at?new Date(obj.provider_update_at):null; if(production&&(!priceTime||!Number.isFinite(+priceTime)||(new Date()-priceTime)>12*3600000))stale=true;const n=obj?.value,valid=typeof n==="number"&&Number.isFinite(n)&&n>1&&!stale;return '<div class="gm-quote" title="'+esc(valid&&obj.count?obj.count+' casas consultadas':'Cotação de referência')+'"><span>'+esc(label)+'</span><strong>'+ (valid?n.toFixed(2).replace(".",","):"—")+'</strong></div>';}
+ // Contexto pré-jogo: informações verificadas manualmente para os dois primeiros jogos.
+ // O registro é datado e só é associado ao ID e início exatos.
+ const detailSnapshots={
+  1603120:{kickoff:"2026-12-31T12:00:00-05:00",round:"17ª rodada",city:"Jeddah, Arábia Saudita",season:"2026/27",standings:[[5,33,16,9,6,1,31,18],[16,12,16,2,6,8,11,24]],history:[[5,4,1,22,13,7,5,3,2],[2,3,5,8,18,5,5,3,3]],h2h:[14,6,6],fotmob:"https://www.fotmob.com/matches/al-ittihad-vs-al-taawoun/ajmh5b9",logs:[
+    [["21/12","Casa","Al Shabab",4,4],["17/12","Fora","Al Riyadh",2,0],["11/12","Casa","Al Ahli",1,1],["04/12","Fora","Al Khaleej",2,2],["27/11","Casa","NEOM",1,0],["30/10","Fora","Abha",1,1],["23/10","Casa","Diriyah",2,0],["20/10","Fora","Al Ettifaq",4,1],["10/10","Fora","Al Hilal",2,3],["11/09","Fora","Al Faisaly",3,1]],
+    [["18/12","Casa","Al Faisaly",2,0],["12/12","Fora","NEOM",0,0],["03/12","Casa","Abha",2,1],["28/11","Fora","Al Ahli",1,3],["31/10","Casa","Al Ettifaq",1,1],["24/10","Fora","Al Riyadh",1,2],["20/10","Casa","Al Qadsiah",0,1],["17/10","Fora","Diriyah",1,1],["11/10","Fora","Al Shabab",0,3],["12/09","Casa","Al Hilal",0,6]]],
+    sources:["https://saudimatches.com/al-ittihad-matches/?competition=saudi-pro-league","https://saudimatches.com/al-taawoun-matches/?competition=saudi-pro-league"]},
+  1603122:{kickoff:"2027-01-01T11:30:00-05:00",round:"17ª rodada",city:"Riyadh, Arábia Saudita",season:"2026/27",standings:[[2,40,16,13,1,2,37,17],[1,43,16,14,1,1,45,12]],history:[[null,null,null,null,null,6,6,null,null],[null,null,null,null,null,4,7,null,null]],h2h:[9,8,16],fotmob:"https://www.fotmob.com/pt-BR/matches/al-hilal-vs-al-nassr-fc/2i7jx7l",sources:["https://saudimatches.com/al-nassr-matches/?competition=saudi-pro-league","https://saudimatches.com/al-hilal-matches/?competition=saudi-pro-league"]}
+ };
+ const officialTable="https://www.spl.com.sa/en/standings";
+ const tableSource="https://leaguesmap.com/league/saudi-pro-league/";
+ const tableCrosscheck="https://scorehubio.com/league/saudi-league-649";
+ const officialSchedule="https://images.spl.com.sa/image/private/fl_attachment/prd/azyhwhq5kay9wqq335vy.pdf";
+ const detailDialog=document.getElementById("gm-details");
+ let detailsOpener=null;
+ const ext=(href,label)=>'<a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
+ const item=(label,value)=>'<div class="gmd-item"><span>'+esc(label)+'</span><b>'+esc(value??"Não informado")+'</b></div>';
+ function snapshot(c){const s=detailSnapshots[c.id];return s&&+new Date(s.kickoff)===+new Date(c.scheduled)?s:null;}
+ const num=v=>Number.isFinite(v)?String(v):"—";
+ const frac=(v,n)=>Number.isFinite(v)?v+"/"+n:"—";
+ function comparison(c,rows){
+  const row=([lab,a,b])=>'<tr><td>'+esc(a??"—")+'</td><th scope="row">'+esc(lab)+'</th><td>'+esc(b??"—")+'</td></tr>';
+  return '<table class="gmd-compare"><thead><tr><th scope="col">'+esc(c.home.name)+'</th><th scope="col">Indicador</th><th scope="col">'+esc(c.away.name)+'</th></tr></thead><tbody>'+rows.map(row).join("")+'</tbody></table>';
+ }
+ function logTable(rows,title,href){
+  return '<details class="gmd-log"><summary>'+esc(title)+'</summary><div class="gmd-scroll"><table><thead><tr><th>Data</th><th>Local</th><th>Adversário</th><th>Placar*</th></tr></thead><tbody>'+rows.map(([d,l,n,gf,ga])=>'<tr><td>'+esc(d)+'</td><td>'+esc(l)+'</td><td>'+esc(n)+'</td><td><b>'+esc(gf+"–"+ga)+'</b></td></tr>').join("")+'</tbody></table></div><p>*Gols a favor e contra na perspectiva da equipe. Ano 2026. '+ext(href,"Conferir resultados")+'</p></details>';
+ }
+ const editorialSnapshots={
+  1603120:{
+    updated:"31/12/2026 · 02h31 NJ",
+    news:[
+     {day:"30/12/2026",source:"Saudi Pro League",title:"Hamdallah volta a enfrentar o antigo clube",summary:"O atacante do Al-Taawon chega à rodada com 161 gols na liga, empatado no recorde histórico.",url:"https://www.spl.com.sa/en/news/the-rsl-returns-what-to-look-out-for-as-league-bounds-back-with-a-bang"},
+     {day:"25/12/2026",source:"Saudi Pro League",title:"Rajkovic é destaque de dezembro",summary:"O goleiro do Al-Ittihad recebeu a premiação mensal da competição.",url:"https://www.spl.com.sa/en/news/toney-buckingham-rajkovic-and-al-ghamdi-scoop-december-awards"}
+    ],watch:[
+     {country:"BRASIL",channels:"Canal GOAT",url:"https://canalgoat.com.br/programacao/"},
+     {country:"ESTADOS UNIDOS",channels:"FOX Deportes · FOX Soccer Plus via Fubo",url:"https://www.fubo.tv/news/soccer/saudi-pro-league/al-ittihad-vs-al-taawoun-live-stream-how-to-watch-saudi-league-dec-31-2026/"},
+     {country:"ESTADOS UNIDOS",channels:"FOX One via Prime Video (assinatura)",url:"https://www.primevideo.com/detail/0OVH71KZY7FVSZNJ64UVD03RCL?jic=8%7CEgNhbGw%3D"}
+    ]},
+  1603122:{
+    updated:"31/12/2026 · 02h31 NJ",
+    news:[
+     {day:"30/12/2026",source:"Saudi Pro League",title:"Clássico de Riyadh reúne líder e vice-líder",summary:"O Al-Hilal chega à rodada três pontos à frente do Al-Nassr.",url:"https://www.spl.com.sa/en/news/the-rsl-returns-what-to-look-out-for-as-league-bounds-back-with-a-bang"},
+     {day:"25/12/2026",source:"Saudi Pro League",title:"Rakan Al Ghamdi recebe prêmio da liga",summary:"O jovem do Al-Nassr foi escolhido como melhor jogador jovem de dezembro, após marcar na final da Supercopa.",url:"https://www.spl.com.sa/en/news/toney-buckingham-rajkovic-and-al-ghamdi-scoop-december-awards"}
+    ],watch:[
+     {country:"BRASIL",channels:"Band · BandSports · Bandplay · Esporte na Band (YouTube)",url:"https://www.band.com.br/esportes/futebol/futebol-internacional/campeonato-saudita/al-nassr-x-al-hilal-assista-ao-vivo-e-com-imagens-jogo-do-saudita-2"},
+     {country:"BRASIL",channels:"Canal GOAT",url:"https://canalgoat.com.br/transmissoes/al-nassr-x-al-hilal-saudi-pro-league-01-01-2027/"},
+     {country:"ESTADOS UNIDOS",channels:"FOX Sports 2 · FOX Deportes via Fubo",url:"https://www.fubo.tv/welcome/matches/EP012010551158"}
+    ]}
+ };
+ function extraDetails(c,s) {
+   const e=s?editorialSnapshots[c.id]:null;
+   let out='<section class="gmd-section"><h3>Últimas notícias</h3>';
+   if(e){out+='<p class="gmd-caption">Seleção editorial consultada em '+esc(e.updated)+'.</p>'+e.news.map(n=>'<div class="gmd-tile"><small>'+esc(n.day+" · "+n.source)+'</small><b>'+esc(n.title)+'</b><p>'+esc(n.summary)+'</p>'+ext(n.url,"Ler na fonte oficial")+'</div>').join("");}
+   else out+='<p class="gmd-unavailable">Notícias ainda não selecionadas para este jogo.</p>';
+   out+='</section><section class="gmd-section"><h3>Onde assistir</h3>';
+   if(e){out+='<p class="gmd-caption">Programação consultada em '+esc(e.updated)+'. A disponibilidade depende do país e do pacote. Confira perto do jogo.</p>'+e.watch.map(w=>'<div class="gmd-tile"><small>'+esc(w.country)+'</small><b>'+esc(w.channels)+'</b>'+ext(w.url,"Conferir programação / transmissão")+'</div>').join("");}
+   else out+='<p class="gmd-unavailable">Transmissões ainda não verificadas para esta partida.</p>';
+   out+='</section>';
+   return out;
+ }
+
+ function detailsHTML(c,now=new Date()){
+   const s=snapshot(c),h=s?.history,st=s?.standings;
+   const title=c.home.name+" × "+c.away.name;
+   const feedTime=data?.updated_at&&Number.isFinite(+new Date(data.updated_at))?dt(data.updated_at,{dateStyle:"short",timeStyle:"short"}):"não informada";
+   const league=s?"Saudi Pro League (Roshn Saudi League)":c.league||"Não informado";
+   let body='<div class="gmd-headnote"><span>AGENDA PRÉ-JOGO</span><span>Consulta da vitrine: '+esc(feedTime)+' NJ</span></div><div class="gmd-match">'+crest(c.home)+'<div class="gmd-vs"><span>×</span><small>'+esc(dt(c.scheduled,{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}))+' NJ</small></div>'+crest(c.away)+'</div>';
+   body+='<section class="gmd-section"><h3>Informações da partida</h3><div class="gmd-info">'+item("Campeonato",league)+item("Rodada",s?.round||c.round||"Não informada")+item("Temporada",s?.season||c.season||"Não informada")+item("Estádio",c.venue||"Não informado")+item("Cidade",s?.city||c.venue_city||"Não informada")+item("Horário em Nova Jersey",dt(c.scheduled,{dateStyle:"full",timeStyle:"short"}))+'</div>'+(s?'<p class="gmd-source">'+ext(officialSchedule,"Calendário oficial da competição")+'</p>':"")+'</section>';
+   body+='<section class="gmd-section"><h3>Classificação no campeonato</h3>';
+   if(st){const a=st[0],b=st[1];body+='<p class="gmd-caption">Registro após 16 jogos, em 31/12/2026 às 01h36 NJ. Pode mudar durante a rodada.</p>'+comparison(c,[["Posição",a[0]+"º",b[0]+"º"],["Pontos",num(a[1]),num(b[1])],["Jogos",num(a[2]),num(b[2])],["Vitórias",num(a[3]),num(b[3])],["Empates",num(a[4]),num(b[4])],["Derrotas",num(a[5]),num(b[5])],["Gols pró / contra",a[6]+" / "+a[7],b[6]+" / "+b[7]]])+'<p class="gmd-source">'+ext(officialTable,"Tabela oficial atual")+' · '+ext(tableSource,"Registro consultado")+' · '+ext(tableCrosscheck,"Conferência")+'</p>';}
+   else body+='<p class="gmd-unavailable">Classificação ainda não recebida para esta partida.</p>';
+   body+='</section><section class="gmd-section"><h3>Últimos 10 jogos da liga</h3>';
+   if(h){const a=h[0],b=h[1];body+='<p class="gmd-caption">Histórico conferido antes dos jogos, 31/12 às 00h40 NJ. Frequências observadas, não probabilidades futuras.</p>'+comparison(c,[["Vitórias",num(a[0]),num(b[0])],["Empates",num(a[1]),num(b[1])],["Derrotas",num(a[2]),num(b[2])],["Gols pró",num(a[3]),num(b[3])],["Gols contra",num(a[4]),num(b[4])],["Ambas marcaram",frac(a[5],10),frac(b[5],10)],["Mais de 2,5 gols",frac(a[6],10),frac(b[6],10)],["Ambas (mando)*",frac(a[7],5),frac(b[7],5)],["+2,5 (mando)*",frac(a[8],5),frac(b[8],5)]])+'<p class="gmd-caption">*Últimos 5 em casa / fora, respectivamente. — significa dado não confirmado.</p>';if(s.logs)body+=logTable(s.logs[0],c.home.name+" · ver os resultados",s.sources[0])+logTable(s.logs[1],c.away.name+" · ver os resultados",s.sources[1]);body+='<p class="gmd-source">'+ext(s.sources[0],"Histórico "+c.home.name)+' · '+ext(s.sources[1],"Histórico "+c.away.name)+'</p>';}
+   else body+='<p class="gmd-unavailable">Os resultados recentes desta equipe ainda não foram fornecidos. Não substituímos números ausentes por dados fictícios.</p>';
+   body+='</section><section class="gmd-section"><h3>Confrontos diretos</h3>';
+   if(s?.h2h){body+='<p class="gmd-caption">Confrontos registrados no FotMob na consulta de 31/12, não necessariamente apenas nesta liga.</p>'+comparison(c,[["Vitórias",num(s.h2h[0]),num(s.h2h[2])],["Empates",num(s.h2h[1]),num(s.h2h[1])]])+'<p class="gmd-source">'+ext(s.fotmob,"Ver confrontos na fonte")+'</p>';}
+   else body+='<p class="gmd-unavailable">Confrontos diretos não integrados para esta partida.</p>';
+   body+='</section>'; body+=extraDetails(c,s);body+='<section class="gmd-section"><h3>Escalações e acompanhamento ao vivo</h3><p class="gmd-unavailable">Escalações confirmadas, placar e estatísticas ao vivo ainda não estão integrados ao GreenSinalPro. Nenhuma escalação presumida nem números simulados nesta página.</p>'+(s?'<p class="gmd-source">'+ext(s.fotmob,"Acompanhar a partida no FotMob")+'</p>':"")+'</section><p class="gmd-note">Dados de contexto e históricos descritivos. Não são indicação de aposta. A agenda é atualizada pela vitrine; os dados adicionais dos dois primeiros jogos são registros datados.</p>';
+   return body;
+ }
+ function openDetails(c,opener){
+   if(!eligible(c,new Date()))return;
+   document.getElementById("gmd-title").textContent=c.home.name+" × "+c.away.name;
+   document.getElementById("gmd-content").innerHTML=detailsHTML(c);
+   detailsOpener=opener;
+   if(!detailDialog.open)detailDialog.showModal();
+   document.getElementById("gmd-close").focus();
+ }
+ if(detailDialog){
+   document.getElementById("gmd-close").addEventListener("click",()=>detailDialog.close());
+   detailDialog.addEventListener("click",ev=>{if(ev.target===detailDialog)detailDialog.close();});
+   detailDialog.addEventListener("close",()=>{if(detailsOpener?.isConnected)detailsOpener.focus();detailsOpener=null;});
+   document.getElementById("gm-grid").addEventListener("click",ev=>{
+      const btn=ev.target.closest(".gm-detail-btn"),card=ev.target.closest(".gm-card[data-gm-id]");
+      if(!card||(!btn&&ev.target.closest("a,button")))return;
+      const c=(data?.cards||[]).find(c=>String(c.id)===card.dataset.gmId);
+      if(c)openDetails(c,btn||card.querySelector(".gm-detail-btn"));
+   });
+ }
+
+ function render(now=new Date()){
+   const grid=document.getElementById("gm-grid"),meta=document.getElementById("gm-meta");
+   const u=new Date(data?.updated_at),validTime=!!data?.updated_at&&Number.isFinite(+u),old=!validTime||(now-u)>12*3600000;
+   const fixtureOld=production&&(!validTime||(now-u)>36*3600000);
+   meta.innerHTML='<b>'+(!production?"Prévia visual · consulta manual":!loaded?"Aguardando atualização":old?"Cotações desatualizadas":data?.coverage==="partial"?"Cobertura parcial":"Mercado consultado")+'</b>'+(validTime?'Consulta: '+esc(dt(u,{dateStyle:"short",timeStyle:"short"}))+' ET':'Nenhuma consulta confirmada');
+   let cards=(data?.cards||[]).filter(c=>eligible(c,now));
+   if(fixtureOld)cards=[];
+   if(selected==="today")cards=cards.filter(c=>day(c.scheduled)===day(now));
+   if(selected==="tomorrow")cards=cards.filter(c=>day(c.scheduled)===tomorrow(now));
+   cards.sort((a,b)=>new Date(a.scheduled)-new Date(b.scheduled));
+   cards=cards.slice(0,3);
+   document.querySelectorAll("#gsp-market .gm-tab").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===selected)));
+   if(!cards.length){grid.innerHTML='<div class="gm-empty">Nenhum jogo em destaque confirmado '+(selected==="today"?"para hoje":selected==="tomorrow"?"para amanhã":"nos próximos dias")+'. Sem dados, sem números inventados.</div>';return;}
+   grid.innerHTML=cards.map(c=>{
+      const ct=new Date(c.odds_consulted_at||data.updated_at),stale=old||!Number.isFinite(+ct)||(now-ct)>12*3600000;
+      const odds=c.odds||{};
+      return '<article class="gm-card '+(/cl[aá]ssico/i.test(c.badge||'')?"derby":"")+'" data-gm-id="'+esc(c.id)+'"><div class="gm-top"><span class="gm-badge">'+esc(c.badge||"DESTAQUE")+'</span><span class="gm-league">'+esc(c.league)+'</span></div><div class="gm-match">'+crest(c.home)+'<div class="gm-vs">×</div>'+crest(c.away)+'</div><div class="gm-kick"><span>'+esc(dt(c.scheduled,{weekday:"short",day:"2-digit",month:"2-digit"}))+' · ET<strong>'+esc(dt(c.scheduled,{hour:"2-digit",minute:"2-digit",hour12:false}))+'</strong></span><span>'+esc(c.venue||"")+'</span></div><div class="gm-market-title">Resultado da partida • 1X2</div><div class="gm-three">'+q("Casa (1)",odds.home,stale)+q("Empate (X)",odds.draw,stale)+q("Fora (2)",odds.away,stale)+'</div><div class="gm-two">'+q("Ambas marcam · Sim",odds.btts,stale)+q("Mais de 2,5 gols",odds.over25,stale)+'</div><div class="gm-foot">'+(stale?"Cotações indisponíveis ou desatualizadas.":"Maior odd publicada na amostra; não é uma previsão.")+'<br>'+esc(c.odds_provider||data.provider||"")+(allowedSource(c.odds_url)?' · <a target="_blank" rel="noopener noreferrer" href="'+esc(c.odds_url)+'">Fonte de odds</a>':'')+(allowedSource(c.source_url)?' · <a target="_blank" rel="noopener noreferrer" href="'+esc(c.source_url)+'">Agenda</a>':'')+'</div><button type="button" class="gm-detail-btn" aria-haspopup="dialog">Ver detalhes da partida <span aria-hidden="true">→</span></button></article>';
+   }).join("");
+ }
+ document.querySelectorAll("#gsp-market .gm-tab").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.filter;render();}));
+ async function refresh(){
+    if(!production)return;
+    try{const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw new Error("feed");const next=await r.json();
+       if(next.schema_version!==2||!Array.isArray(next.cards)||!Number.isFinite(+new Date(next.updated_at)))throw new Error("schema");
+       data=next;loaded=true;
+       if(!window.gmInitialFilter){const now=new Date();const f=data.cards.filter(x=>eligible(x,now));selected=f.some(x=>day(x.scheduled)===day(now))?"today":f.some(x=>day(x.scheduled)===tomorrow(now))?"tomorrow":"next";window.gmInitialFilter=true;}
+    }catch(e){/* no fallback to fictitious odds */}
+    render();
+ }
+ if(production){render();refresh();setInterval(refresh,15*60*1000);}else{render();setInterval(render,60000);}
+ window.gmRender=render; // local testing
+ window.gmDetailsHTML=detailsHTML; // local testing
+})();
+</script><script>document.querySelector('a[href="#vip-preview"]').addEventListener("click",()=>{document.getElementById("vip-preview").open=true;});</script></body></html>
