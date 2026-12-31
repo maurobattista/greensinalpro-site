@@ -127,6 +127,50 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
+<style>
+#gsp-market{--accent:#48e6b2;position:relative;padding:35px 24px 46px;background:radial-gradient(ellipse at 18% 0%,#12392f 0%,#0c1620 38%,#0b0f14 80%);border-bottom:1px solid #23303c;color:#f1f5f9;font-family:Inter,system-ui,sans-serif}
+#gsp-market .gm-wrap{max-width:1240px;margin:auto}
+#gsp-market .gm-kicker{color:#6ee7b7;font-size:11px;font-weight:850;letter-spacing:1.2px;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+#gsp-market .gm-kicker:before{content:"";width:8px;height:8px;border-radius:50%;background:#44dcab;box-shadow:0 0 14px #44dcab}
+#gsp-market .gm-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px;margin:9px 0 20px}
+#gsp-market h1{font-size:clamp(32px,4.9vw,51px);font-weight:850;line-height:1.05;letter-spacing:-2px;margin:0 0 9px}
+#gsp-market h1 span{color:var(--accent)}
+#gsp-market .gm-desc{color:#a5b8cc;font-size:14px;line-height:1.55;max-width:670px;margin:0}
+#gsp-market .gm-meta{text-align:right;font-size:11px;color:#9caebf;line-height:1.5}
+#gsp-market .gm-meta b{color:#ffce79;display:block;font-size:11px;letter-spacing:.4px;text-transform:uppercase}
+#gsp-market .gm-controls{display:flex;gap:8px;margin-bottom:14px;align-items:center;flex-wrap:wrap}
+#gsp-market .gm-tab{cursor:pointer;border:1px solid #344757;color:#a9bccd;background:#111e29;font-weight:700;font-size:12px;border-radius:8px;padding:8px 14px}
+#gsp-market .gm-tab[aria-pressed=true]{color:#d7fff0;background:#174a3a;border-color:#43bb8b}
+#gsp-market .gm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+#gsp-market .gm-card{border:1px solid #2c4050;border-radius:16px;background:linear-gradient(155deg,#172b35,#111b28 40%,#111720);padding:16px;display:flex;flex-direction:column;box-shadow:0 10px 25px #0003}
+#gsp-market .gm-card.derby{background:linear-gradient(155deg,#2d2724,#161e2b 44%,#111720);border-color:#86613c}
+#gsp-market .gm-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:15px}
+#gsp-market .gm-badge{font-size:10px;font-weight:850;letter-spacing:.4px;background:#164436;border:1px solid #36735e;color:#a7f3d0;border-radius:7px;padding:5px 7px;white-space:nowrap}
+#gsp-market .derby .gm-badge{background:#493521;border-color:#8b6637;color:#ffda96}
+#gsp-market .gm-league{font-weight:750;font-size:11px;color:#becbd7;text-align:right}
+#gsp-market .gm-match{display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;text-align:center;gap:4px}
+#gsp-market .gm-team{min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+#gsp-market .gm-crest{width:72px;height:72px;border-radius:50%;background:#e8edf3;display:grid;place-items:center;padding:7px;box-shadow:0 5px 23px #0005;overflow:hidden}
+#gsp-market .gm-crest img{width:100%;height:100%;object-fit:contain}
+#gsp-market .gm-crest span{color:#182330;font-size:17px;font-weight:900}
+#gsp-market .gm-name{font-weight:800;font-size:14px;line-height:1.25;min-height:34px;display:flex;align-items:center;justify-content:center}
+#gsp-market .gm-vs{font-weight:900;font-size:16px;color:#7990a4}
+#gsp-market .gm-kick{margin:13px 0 14px;display:flex;justify-content:space-between;align-items:center;gap:7px;color:#9cadc0;font-size:11px;border-top:1px solid #293d4c;border-bottom:1px solid #293d4c;padding:10px 0}
+#gsp-market .gm-kick strong{font-weight:800;color:white;font-size:14px;margin-left:4px}
+#gsp-market .gm-market-title{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#9eafc2;margin:0 0 7px}
+#gsp-market .gm-three{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#gsp-market .gm-two{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+#gsp-market .gm-quote{background:#0b1520;border:1px solid #2d4151;border-radius:9px;padding:9px 6px;text-align:center;min-width:0}
+#gsp-market .gm-quote span{font-size:10px;color:#9aadc2;font-weight:650;display:block;line-height:1.3}
+#gsp-market .gm-quote strong{font-size:21px;display:block;font-weight:850;color:#eef7f4;margin-top:3px;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+#gsp-market .gm-foot{font-size:10px;line-height:1.5;color:#a1b2c2;margin-top:13px;padding-top:11px;border-top:1px solid #2b3d4b}
+#gsp-market .gm-foot a{color:#95decb;text-decoration:underline}
+#gsp-market .gm-note{font-size:11px;color:#94a7bb;margin:16px 0 0;line-height:1.45}
+#gsp-market .gm-empty{grid-column:1/-1;border:1px dashed #395163;border-radius:14px;padding:36px 20px;text-align:center;color:#bccdde}
+#gsp-legacy-hero{display:none!important}
+@media(max-width:950px){#gsp-market .gm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){#gsp-market{padding:26px 15px}#gsp-market .gm-grid{grid-template-columns:1fr}#gsp-market h1{letter-spacing:-1px}#gsp-market .gm-meta{text-align:left}#gsp-market .gm-card{padding:15px}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col bg-base text-slate-100 antialiased">
 
@@ -208,8 +252,19 @@
 
     <!-- ==================== VIEW 1: LANDING PAGE ==================== -->
     <section id="viewLanding" class="block">
-      <!-- Hero -->
-      <div class="relative overflow-hidden bg-grid-pattern border-b border-slate-800/70">
+
+<section id="gsp-market" aria-labelledby="gm-title">
+ <div class="gm-wrap">
+  <div class="gm-kicker">GreenSinalPro • futebol em destaque</div>
+  <div class="gm-head"><div><h1 id="gm-title">Grandes jogos. <span>Odds do mercado.</span></h1><p class="gm-desc">Confira os confrontos mais relevantes e os preços publicados para os mercados principais. Cotação de referência, não palpite do GreenSinalPro.</p></div><div id="gm-meta" class="gm-meta" aria-live="polite"></div></div>
+  <div class="gm-controls" role="group" aria-label="Filtrar data"><button type="button" class="gm-tab" data-filter="today" aria-pressed="false">Hoje</button><button type="button" class="gm-tab" data-filter="tomorrow" aria-pressed="false">Amanhã</button><button type="button" class="gm-tab" data-filter="next" aria-pressed="true">Próximos jogos</button></div>
+  <div id="gm-grid" class="gm-grid" aria-live="polite"></div>
+  <p class="gm-note">As cotações são referências do mercado e variam por casa, região e momento; não são entradas recomendadas. Confira a cotação disponível no seu operador. +18. A sala de sinais permanece em demonstração até a validação do robô.</p>
+ </div>
+</section>
+
+      <!-- Hero legado (sala demonstrativa preservada) -->
+      <div id="gsp-legacy-hero" class="relative overflow-hidden bg-grid-pattern border-b border-slate-800/70">
         <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full bg-emerald-500/10 blur-3xl"></div>
         <div class="pointer-events-none absolute top-40 -right-24 w-[420px] h-[320px] rounded-full bg-amber-500/5 blur-3xl"></div>
 
@@ -2438,5 +2493,56 @@ São Paulo x Corinthians (58' 2T)
       renderAll();
     });
   </script>
+
+<script id="gm-json" type="application/json">{"schema_version": 2, "updated_at": null, "cards": [], "provider": "API-Football"}</script>
+<script>
+(function(){
+ "use strict";
+ const production=true;
+ const url="https://raw.githubusercontent.com/maurobattista/Greensinalpro-bot/main/destaques.json";
+ let data=JSON.parse(document.getElementById("gm-json").textContent),selected="next",loaded=false;
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const dt=(v,o)=>new Intl.DateTimeFormat("pt-BR",{timeZone:"America/New_York",...o}).format(new Date(v));
+ function day(v) {const a=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(v));return ["year","month","day"].map(k=>a.find(x=>x.type===k).value).join("-");}
+ function tomorrow(now){let [y,m,d]=day(now).split("-").map(Number);return new Date(Date.UTC(y,m-1,d+1)).toISOString().slice(0,10);}
+ const allowedLogo=v=>typeof v==="string" && (/^https:\/\/(?:persistent\.oaistatic\.com\/sonic\/logos\/soccer\/|media\.api-sports\.io\/football\/teams\/)/.test(v)||/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(v));
+ const allowedSource=v=>typeof v==="string" && /^https:\/\/(?:www\.premierleague\.com|www\.fcbarcelona\.com|www\.api-football\.com|www\.sportytrader\.com)\//.test(v);
+ function crest(t){return '<div class="gm-team"><div class="gm-crest">'+(allowedLogo(t.logo)?'<img alt="Escudo '+esc(t.name)+'" src="'+esc(t.logo)+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>'+esc(t.alias)+'</span>':'<span>'+esc(t.alias)+'</span>')+'</div><div class="gm-name">'+esc(t.name)+'</div></div>';}
+ function eligible(c,now){return c?.status==="scheduled"&&Number.isFinite(+new Date(c.scheduled))&&new Date(c.scheduled)>now&&c.home&&c.away;}
+ function q(label,obj,stale){const priceTime=obj?.provider_update_at?new Date(obj.provider_update_at):null; if(production&&(!priceTime||!Number.isFinite(+priceTime)||(new Date()-priceTime)>12*3600000))stale=true;const n=obj?.value,valid=typeof n==="number"&&Number.isFinite(n)&&n>1&&!stale;return '<div class="gm-quote" title="'+esc(valid&&obj.count?obj.count+' casas consultadas':'Cotação de referência')+'"><span>'+esc(label)+'</span><strong>'+ (valid?n.toFixed(2).replace(".",","):"—")+'</strong></div>';}
+ function render(now=new Date()){
+   const grid=document.getElementById("gm-grid"),meta=document.getElementById("gm-meta");
+   const u=new Date(data?.updated_at),validTime=!!data?.updated_at&&Number.isFinite(+u),old=!validTime||(now-u)>12*3600000;
+   const fixtureOld=production&&(!validTime||(now-u)>36*3600000);
+   meta.innerHTML='<b>'+(!production?"Prévia visual · consulta manual":!loaded?"Aguardando atualização":old?"Cotações desatualizadas":data?.coverage==="partial"?"Cobertura parcial":"Mercado consultado")+'</b>'+(validTime?'Consulta: '+esc(dt(u,{dateStyle:"short",timeStyle:"short"}))+' ET':'Nenhuma consulta confirmada');
+   let cards=(data?.cards||[]).filter(c=>eligible(c,now));
+   if(fixtureOld)cards=[];
+   if(selected==="today")cards=cards.filter(c=>day(c.scheduled)===day(now));
+   if(selected==="tomorrow")cards=cards.filter(c=>day(c.scheduled)===tomorrow(now));
+   cards.sort((a,b)=>new Date(a.scheduled)-new Date(b.scheduled));
+   cards=cards.slice(0,3);
+   document.querySelectorAll("#gsp-market .gm-tab").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===selected)));
+   if(!cards.length){grid.innerHTML='<div class="gm-empty">Nenhum jogo em destaque confirmado '+(selected==="today"?"para hoje":selected==="tomorrow"?"para amanhã":"nos próximos dias")+'. Sem dados, sem números inventados.</div>';return;}
+   grid.innerHTML=cards.map(c=>{
+      const ct=new Date(c.odds_consulted_at||data.updated_at),stale=old||!Number.isFinite(+ct)||(now-ct)>12*3600000;
+      const odds=c.odds||{};
+      return '<article class="gm-card '+(/cl[aá]ssico/i.test(c.badge||'')?"derby":"")+'"><div class="gm-top"><span class="gm-badge">'+esc(c.badge||"DESTAQUE")+'</span><span class="gm-league">'+esc(c.league)+'</span></div><div class="gm-match">'+crest(c.home)+'<div class="gm-vs">×</div>'+crest(c.away)+'</div><div class="gm-kick"><span>'+esc(dt(c.scheduled,{weekday:"short",day:"2-digit",month:"2-digit"}))+' · ET<strong>'+esc(dt(c.scheduled,{hour:"2-digit",minute:"2-digit",hour12:false}))+'</strong></span><span>'+esc(c.venue||"")+'</span></div><div class="gm-market-title">Resultado da partida • 1X2</div><div class="gm-three">'+q("Casa (1)",odds.home,stale)+q("Empate (X)",odds.draw,stale)+q("Fora (2)",odds.away,stale)+'</div><div class="gm-two">'+q("Ambas marcam · Sim",odds.btts,stale)+q("Mais de 2,5 gols",odds.over25,stale)+'</div><div class="gm-foot">'+(stale?"Cotações indisponíveis ou desatualizadas.":"Maior odd publicada na amostra; não é uma previsão.")+'<br>'+esc(c.odds_provider||data.provider||"")+(allowedSource(c.odds_url)?' · <a target="_blank" rel="noopener noreferrer" href="'+esc(c.odds_url)+'">Fonte de odds</a>':'')+(allowedSource(c.source_url)?' · <a target="_blank" rel="noopener noreferrer" href="'+esc(c.source_url)+'">Agenda</a>':'')+'</div></article>';
+   }).join("");
+ }
+ document.querySelectorAll("#gsp-market .gm-tab").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.filter;render();}));
+ async function refresh(){
+    if(!production)return;
+    try{const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw new Error("feed");const next=await r.json();
+       if(next.schema_version!==2||!Array.isArray(next.cards)||!Number.isFinite(+new Date(next.updated_at)))throw new Error("schema");
+       data=next;loaded=true;
+       if(!window.gmInitialFilter){const now=new Date();const f=data.cards.filter(x=>eligible(x,now));selected=f.some(x=>day(x.scheduled)===day(now))?"today":f.some(x=>day(x.scheduled)===tomorrow(now))?"tomorrow":"next";window.gmInitialFilter=true;}
+    }catch(e){/* no fallback to fictitious odds */}
+    render();
+ }
+ if(production){render();refresh();setInterval(refresh,15*60*1000);}else{render();setInterval(render,60000);}
+ window.gmRender=render; // local testing
+})();
+</script>
+
 </body>
 </html>
